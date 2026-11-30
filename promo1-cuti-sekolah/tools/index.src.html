@@ -49,7 +49,7 @@
       .cta h1 .o { color: #ffc06a; }
       .cta .box { margin: 56px 100px 0; background: #1b4f4b; border-radius: 30px; padding: 44px 40px; text-align: left; }
       .cta .it { font-weight: 700; font-size: 46px; line-height: 1.25; display: flex; gap: 22px; align-items: baseline; margin: 14px 0; }
-      .cta .it b { font-family: var(--font-mono); font-size: 30px; color: #ffc06a; min-width: 150px; letter-spacing: .08em; }
+      .cta .it b { font-family: var(--font-mono); font-size: 28px; color: #ffc06a; min-width: 190px; letter-spacing: .08em; }
       .cta .ph { color: #ffd9a8; }
       .wa { position: absolute; left: 100px; right: 100px; top: 1580px; height: 150px; border-radius: 75px; background: #e0761f; color: #fffaf3; font-weight: 900; font-size: 58px; white-space: nowrap; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 0 #93421f; }
     </style>
@@ -321,21 +321,21 @@
               <circle cx="-130" cy="150" r="46" fill="#1a110d"/><circle cx="130" cy="150" r="46" fill="#1a110d"/><circle cx="-130" cy="150" r="18" fill="#7a6352"/><circle cx="130" cy="150" r="18" fill="#7a6352"/>
               <g id="s10-z"><text x="60" y="-80" font-family="Inter Display, sans-serif" font-weight="900" font-size="64" fill="#fffaf3">z</text><text x="110" y="-140" font-family="Inter Display, sans-serif" font-weight="900" font-size="84" fill="#fffaf3">z</text></g>
             </g></g>` },
-        { id: "s11", svg: () => `<rect width="1080" height="1920" fill="url(#g-teal)"/>
+        { id: "s11", svg: () => `<rect width="1080" height="1920" fill="url(#g-teal)" opacity=".62"/>
             <g opacity=".12" fill="#fffaf3">${P("0,1920 0,1760 200,1680 420,1740 700,1660 1080,1740 1080,1920")}</g>`,
           html: `<div class="cta"><div class="eb" id="s11-eb">CUTI SEKOLAH INI</div><h1 id="s11-h">PERKAMPUNGAN<br><span class="o">AL-HIJRAH</span></h1>
             <div class="box" id="s11-box">
               <div class="it"><b>LOKASI</b>Lenggeng-Pantai, Seremban</div>
               <div class="it"><b>WAKTU</b>9 pagi – 6 petang</div>
-              <div class="it"><b>WAZE</b><span class="ph">[Perkampungan Al-Hijrah]</span></div>
-              <div class="it"><b>IKUTI</b><span class="ph">[@handle FB / TikTok]</span></div>
+              <div class="it"><b>WAZE</b>Perkampungan Al-Hijrah</div>
+              <div class="it"><b>FB/TIKTOK</b>Perkampungan Al Hijrah</div>
             </div></div>
             <div class="wa" id="s11-wa">WhatsApp 011-5686 6203</div>` },
       ];
 
       /* ---------- build DOM ---------- */
       const root = document.getElementById("root");
-      let html = "";
+      let html = `<video id="s11-bg" class="clip" src="assets/drone_blur.mp4" muted playsinline data-start="${S("s11")}" data-duration="${Math.min(SD("s11"), 9.6).toFixed(3)}" data-track-index="0" style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video>`;
       SCENES.forEach((s) => {
         html += `<div class="clip scene" id="${s.id}" data-start="${S(s.id)}" data-duration="${SD(s.id)}" data-track-index="0"><div class="cam" id="${s.id}-cam"><svg class="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">${s.svg()}</svg>${s.html || ""}</div></div>`;
       });
