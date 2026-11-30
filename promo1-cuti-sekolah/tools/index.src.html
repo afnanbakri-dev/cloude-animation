@@ -268,6 +268,28 @@
               <circle cx="300" cy="1290" r="28" fill="#fffaf3"/><circle cx="780" cy="1290" r="28" fill="#fffaf3"/>
             </g>`,
           html: `<div class="tag teal" id="s5-tag" style="left:80px;top:180px"><div class="p">20 MIN</div><div class="l">PADDLE BOAT</div></div>` },
+        { id: "s5b", svg: () => {
+            let bars = ""; for (let x = 120; x <= 960; x += 120) bars += `<rect x="${x-8}" y="420" width="16" height="680" fill="#f2c230"/>`;
+            let net = ""; for (let x = 120; x < 960; x += 40) net += `<line x1="${x}" y1="430" x2="${x}" y2="1090" stroke="#fff3b8" stroke-width="2" opacity=".5"/>`;
+            const cols = ["#e5483c","#2f8fd8","#f2c230","#3fb36a","#f08a2a","#c45ab0"]; let balls = "";
+            for (let i = 0; i < 60; i++) { const x = 90 + (i * 53) % 900, y = 1640 + ((i * 37) % 5) * 26 - Math.floor(i / 17) * 6; balls += `<circle cx="${x}" cy="${y}" r="26" fill="${cols[i % 6]}"/>`; }
+            return `<rect width="1080" height="1920" fill="#f6dfb4"/>${P("0,0 1080,0 1080,300 0,360","#efcf98")}
+            <g fill="#fffaf3" opacity=".6"><rect x="80" y="120" width="160" height="16" rx="8"/><rect x="460" y="100" width="160" height="16" rx="8"/><rect x="840" y="120" width="160" height="16" rx="8"/></g>
+            ${P("0,1100 1080,1100 1080,1920 0,1920","#4fa3c9")}${P("0,1100 1080,1100 1080,1130 0,1130","#3d88ad")}
+            <g id="s5b-cage">${P("100,400 980,400 980,440 100,440","#e5483c")}${P("100,700 980,700 980,730 100,730","#2f8fd8")}${P("100,1080 980,1080 980,1110 100,1110","#e5483c")}${bars}${net}
+              ${P("140,700 420,700 420,740 140,740","#3fb36a")}${P("600,520 900,520 900,560 600,560","#f08a2a")}</g>
+            <g id="s5b-slide">${P("640,560 720,560 330,1060 230,1060","#e5483c")}${P("720,560 760,560 370,1060 330,1060","#b8332a")}</g>
+            <g id="s5b-sw"><line x1="840" y1="730" x2="820" y2="960" stroke="#2b1d14" stroke-width="6"/><line x1="920" y1="730" x2="940" y2="960" stroke="#2b1d14" stroke-width="6"/>
+              ${P("800,960 960,960 950,985 810,985","#2f8fd8")}<g transform="translate(880,900) scale(.38)">${kidSVG("k5w","#3fb36a",false)}</g></g>
+            <g id="s5b-ball">${balls}${P("60,1300 1020,1300 1040,1460 40,1460","#f2c230",'opacity=".0"')}</g>
+            ${P("40,1750 1040,1750 1040,1790 40,1790","#f2c230")}
+            <g id="s5b-k1"><g transform="translate(600,620) scale(.4) rotate(-38)">${kidSVG("k5s","#c45a8a",true)}</g></g>
+            <g id="s5b-k2"><g transform="translate(260,1650) scale(.4)">${kidSVG("k5p","#f2a54a",false)}</g></g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>`; },
+          html: `<div class="chip" id="s5b-chip">DURIA PLAYGROUND</div>
+                 <div class="tag teal" id="s5b-tag" style="left:620px;top:200px"><div class="p">&lt;40KG</div><div class="l">KANAK-KANAK</div></div>
+                 <div class="lab" id="s5b-l1" style="left:330px;top:900px">GELONGSOR</div><div class="lab" id="s5b-l2" style="left:880px;top:1010px">BUAIAN</div>
+                 <div class="lab" id="s5b-l3" style="left:540px;top:1815px">KOLAM BOLA</div>` },
         { id: "s6", svg: () => `<rect width="1080" height="1920" fill="url(#g-teal)"/>`,
           html: `<div class="pk"><div class="lbl">PAKEJ SEORANG</div><div class="num">RM<span id="s6-num">0</span></div>
             <div class="rows"><div class="row" id="s6-r1">Duria Playground</div><div class="row" id="s6-r2">Farm &amp; Petting Zoo</div><div class="row" id="s6-r3">1 Paddle Boat</div></div>
@@ -348,7 +370,7 @@
       const out = ["s3","s4","s5","s7"];
       const AUD = [
         ...(TIMING.estimate ? [] : TIMING.lines.map(l => [`vo/${l.id}.mp3`, l.start, l.end - l.start + 0.05, 1.0])),
-        ["sfx/music_bed.mp3", 0, Math.min(T, 60), 0.16],
+        ["sfx/music_bed.mp3", 0, Math.min(T, 66), 0.16],
         ...out.map(id => ["sfx/birds_loop.mp3", S(id), Math.min(SD(id), 22), 0.3]),
         sf("kids", S("s1") + 0.05, 0.45),
         sf("ring", S("s2") - 0.35, 0.85, Math.min(2.5, LN.L2.start - S("s2") + 0.3)),
@@ -357,6 +379,8 @@
         sf("pop", S("s4") + 0.15, 0.5), sf("pop", S("s4") + 0.5, 0.5), sf("peacock", S("s4") + 0.6, 0.6), sf("goat", S("s4") + 1.0, 0.7),
         ...[0,1,2,3].map(i => sf("pop", LN.L5.start + 0.3 + i*0.45, 0.35)),
         sf("water", S("s5"), 0.55, SD("s5")), sf("pop", S("s5") + 0.4, 0.5),
+        sf("kids", S("s5b") + 0.1, 0.4, Math.min(3, SD("s5b"))), sf("kids", S("s5b") + 2.6, 0.3, Math.min(3, SD("s5b") - 2.6)), sf("whoosh", S("s5b") - 0.25, 0.45), sf("whoosh", S("s5b") + 0.5, 0.35),
+        sf("pop", S("s5b") + 0.2, 0.5), sf("pop", EV.kg - 0.05, 0.55), ...[0,1,2].map(i => sf("pop", EV.mainan + i*0.4, 0.35)),
         sf("kaching", EV.rm20, 0.85), ...[0,1,2].map(i => sf("drop", EV.rm20 + 0.8 + i*0.32, 0.6)), sf("pop", EV.rm20 + 1.7, 0.5),
         sf("pop", S("s7") + 0.15, 0.5), sf("reel", EV.ikan7 - 0.4, 0.85), sf("pop", EV.ikan7 + 0.8, 0.5),
         ...[0,1,2].map(i => sf("spot", S("s8") + 0.2 + i*0.4, 0.6)), sf("pop", S("s8") + 1.4, 0.5),
@@ -428,6 +452,17 @@
         tl.set("#d5-mc", { opacity: 0 }, LN.L6.end); tl.set("#d5-ms", { opacity: 1 }, LN.L6.end);
         pop("#s5-tag", s + 0.4);
         cam("s5", 1, 1.05); }
+
+      // S5b Duria Playground
+      { const s = S("s5b"), d = SD("s5b");
+        tl.fromTo("#s5b-k1", { x: 0, y: 0 }, { x: -300, y: 380, duration: 0.9, ease: "power2.in", repeat: rep(d, 1.6), repeatDelay: 0.7 }, s + 0.4);
+        tl.fromTo("#s5b-sw", { rotation: -10, svgOrigin: "880 730" }, { rotation: 10, duration: 0.8, yoyo: true, repeat: rep(d, 0.8), ease: "sine.inOut" }, s);
+        tl.fromTo("#s5b-k2", { y: 0 }, { y: -30, duration: 0.3, yoyo: true, repeat: rep(d, 0.3), ease: "power1.out" }, s + 0.2);
+        tl.fromTo("#s5b-ball", { y: 0 }, { y: -8, duration: 0.25, yoyo: true, repeat: rep(d, 0.25), ease: "sine.inOut" }, s);
+        pop("#s5b-chip", s + 0.2); pop("#s5b-tag", EV.kg - 0.05);
+        tl.to("#s5b-tag", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, EV.kg + 0.35);
+        ["#s5b-l1","#s5b-l2","#s5b-l3"].forEach((l,i)=>pop(l, EV.mainan + i*0.4));
+        cam("s5b", 1.04, 1); }
 
       // S6 RM20
       { const s = S("s6"), d = SD("s6"), k = EV.rm20;

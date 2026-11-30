@@ -15,8 +15,11 @@ if '--estimate' in sys.argv:
         c=list(TAG.sub('',txt).replace('*','')); dt=1/15.5
         out[lid]={"chars":c,"st":[i*dt for i in range(len(c))],"et":[(i+1)*dt for i in range(len(c))],"est":True}
     json.dump(out,open('tools/align.json','w')); print('estimate written'); sys.exit()
+ONLY=sys.argv[sys.argv.index('--only')+1].split(',') if '--only' in sys.argv else None
+if ONLY: out=json.load(open('tools/align.json'))
 K=os.environ.get("ELEVENLABS_API_KEY") or open(os.environ["ELEVEN_KEY_FILE"]).read().strip()
 for lid,sc,who,txt in L:
+    if ONLY and lid not in ONLY: continue
     clean=TAG.sub('',txt).replace('*','')   # teks caption (tanpa tag emosi)
     spoken=txt.replace('*','')              # teks dihantar (dengan tag emosi v3)
     body=json.dumps({"text":spoken,"model_id":M[who],"language_code":"ms","voice_settings":S[who]}).encode()
