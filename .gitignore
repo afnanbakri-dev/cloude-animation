@@ -2,3 +2,4 @@ node_modules/
 .hyperframes/
 *.mp4
 .el_key
+.*.hf-transaction-*/
