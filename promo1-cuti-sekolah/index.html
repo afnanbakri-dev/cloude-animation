@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-SemiBold.otf"); font-weight: 600; }
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-ExtraBold.otf"); font-weight: 800; }
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Bold.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-ExtraBold.ttf"); font-weight: 800; }
+      :root {
+        --ground: #1e1411;
+        --ink: #fffaf3;
+        --accent: #ff9a3c;
+        --font-display: "Inter Display", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); background: var(--ground); }
+      .clip { position: absolute; inset: 0; }
+      .scene svg.stage { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      .cam { width: 1080px; height: 1920px; position: absolute; inset: 0; }
+      .cap { position: absolute; left: 0; right: 0; top: 1250px; height: 260px; bottom: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+      .cap .who { font-family: var(--font-mono); font-weight: 700; font-size: 30px; letter-spacing: .14em; color: #f3e2c7; background: rgba(30,20,17,.78); padding: 4px 16px; border-radius: 8px; margin-bottom: 14px; }
+      .cap .txt { font-weight: 900; font-size: 88px; line-height: 1.02; text-transform: uppercase; color: var(--ink); letter-spacing: -0.01em;
+        text-shadow: 0 0 2px #1e1411, 0 5px 0 #1e1411, 0 -3px 0 #1e1411, 4px 0 0 #1e1411, -4px 0 0 #1e1411, 3px 3px 0 #1e1411, -3px 3px 0 #1e1411, 3px -3px 0 #1e1411, -3px -3px 0 #1e1411, 0 10px 24px rgba(0,0,0,.45); }
+      .cap .txt em { font-style: normal; color: var(--accent); }
+      .tag { position: absolute; background: #e0761f; color: #fffaf3; border-radius: 26px; padding: 18px 34px; text-align: center; box-shadow: 0 10px 0 #93421f; }
+      .tag .p { font-weight: 900; font-size: 96px; line-height: 1; }
+      .tag .l { font-family: var(--font-mono); font-weight: 700; font-size: 30px; letter-spacing: .08em; margin-top: 6px; }
+      .tag.teal { background: #2f7f7a; box-shadow: 0 10px 0 #1b4f4b; }
+      .chip { position: absolute; left: 60px; top: 110px; background: #fffaf3; color: #2b1d14; border-radius: 18px; padding: 14px 28px; font-family: var(--font-mono); font-weight: 800; font-size: 40px; letter-spacing: .06em; box-shadow: 0 8px 0 rgba(30,20,17,.35); }
+      .lab { position: absolute; background: #2b1d14; color: #fffaf3; border-radius: 12px; padding: 6px 18px; font-weight: 800; font-size: 40px; transform: translateX(-50%); }
+      .pk { position: absolute; left: 0; right: 0; top: 170px; text-align: center; color: #fffaf3; }
+      .pk .lbl { font-family: var(--font-mono); font-weight: 700; font-size: 40px; letter-spacing: .16em; color: #bfe6e3; }
+      .pk .num { font-weight: 900; font-size: 260px; line-height: 1; margin-top: 10px; font-variant-numeric: tabular-nums; text-shadow: 0 12px 0 #1b4f4b; }
+      .pk .rows { margin: 50px 140px 0; display: flex; flex-direction: column; gap: 26px; }
+      .pk .row { background: #fffaf3; color: #2b1d14; border-radius: 22px; padding: 26px 30px; font-weight: 800; font-size: 54px; box-shadow: 0 8px 0 #1b4f4b; }
+      .pk .puas { margin-top: 44px; font-weight: 900; font-size: 64px; color: #ffc06a; }
+      .gal { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+      .gal .eb { font-family: var(--font-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; color: #f2a54a; }
+      .gal .h { font-weight: 900; font-size: 120px; color: #fffaf3; line-height: 1; margin-top: 18px; }
+      .cta { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: #fffaf3; }
+      .cta .eb { font-family: var(--font-mono); font-weight: 700; font-size: 38px; letter-spacing: .16em; color: #bfe6e3; }
+      .cta h1 { font-weight: 900; font-size: 108px; line-height: .98; margin-top: 26px; letter-spacing: -0.02em; }
+      .cta h1 .o { color: #ffc06a; }
+      .cta .box { margin: 56px 100px 0; background: #1b4f4b; border-radius: 30px; padding: 44px 40px; text-align: left; }
+      .cta .it { font-weight: 700; font-size: 46px; line-height: 1.25; display: flex; gap: 22px; align-items: baseline; margin: 14px 0; }
+      .cta .it b { font-family: var(--font-mono); font-size: 28px; color: #ffc06a; min-width: 190px; letter-spacing: .08em; }
+      .cta .ph { color: #ffd9a8; }
+      .wa { position: absolute; left: 100px; right: 100px; top: 1580px; height: 150px; border-radius: 75px; background: #e0761f; color: #fffaf3; font-weight: 900; font-size: 58px; white-space: nowrap; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 0 #93421f; }
+    </style>
+  </head>
+    <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.19" data-width="1080" data-height="1920"></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc6d6"/><stop offset=".7" stop-color="#cfe9e2"/><stop offset="1" stop-color="#f6e6c4"/></linearGradient>
+        <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3b0"/><stop offset="1" stop-color="#22615d"/></linearGradient>
+        <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a5a"/><stop offset=".55" stop-color="#e07a45"/><stop offset="1" stop-color="#f8c988"/></linearGradient>
+        <linearGradient id="g-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7f7a"/><stop offset="1" stop-color="#1f5f5b"/></linearGradient>
+        <linearGradient id="g-gal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a110d"/><stop offset="1" stop-color="#3b2a20"/></linearGradient>
+        <radialGradient id="g-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0"/><stop offset=".4" stop-color="#ffe9a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g-spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g-vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+      </defs>
+    </svg>
+
+    <script>
+      const TIMING = {"total": 62.19, "scenes": {"s1": [0, 4.622], "s2": [4.622, 5.667], "s3": [10.289, 4.81], "s4": [15.099, 5.182], "s5": [20.281, 4.33], "s5b": [24.611, 5.7], "s6": [30.311, 5.0], "s7": [35.311, 4.8], "s8": [40.111, 4.4], "s9": [44.511, 5.709], "s10": [50.219, 3.4], "s11": [53.619, 8.568]}, "lines": [{"id": "L1", "who": "DAUS", "scene": "s1", "start": 0.15, "end": 4.372}, {"id": "L2", "who": "AMIR", "scene": "s2", "start": 5.622, "end": 10.089}, {"id": "L3", "who": "AMIR", "scene": "s3", "start": 10.789, "end": 12.618}, {"id": "L4", "who": "DAUS", "scene": "s3", "start": 12.738, "end": 14.749}, {"id": "L5", "who": "AMIR", "scene": "s4", "start": 15.399, "end": 19.981}, {"id": "L6", "who": "DAUS", "scene": "s5", "start": 20.581, "end": 24.211}, {"id": "L6b", "who": "AMIR", "scene": "s5b", "start": 24.911, "end": 29.711}, {"id": "L7", "who": "AMIR", "scene": "s6", "start": 30.561, "end": 34.924}, {"id": "L8", "who": "AMIR", "scene": "s7", "start": 35.611, "end": 39.424}, {"id": "L9", "who": "AMIR", "scene": "s8", "start": 40.461, "end": 43.152}, {"id": "L10", "who": "DAUS", "scene": "s9", "start": 44.811, "end": 47.867}, {"id": "L11", "who": "AMIR", "scene": "s9", "start": 48.017, "end": 49.819}, {"id": "L12", "who": "DAUS", "scene": "s10", "start": 50.519, "end": 52.519}, {"id": "L13", "who": "AMIR", "scene": "s11", "start": 53.969, "end": 59.788}], "caps": [{"t0": 0.359, "t1": 1.415, "who": "DAUS", "html": "Baru hari pertama"}, {"t0": 1.415, "t1": 2.804, "who": "DAUS", "html": "<em>cuti sekolah...</em>"}, {"t0": 2.804, "t1": 4.622, "who": "DAUS", "html": "budak-budak dah bosan!"}, {"t0": 5.724, "t1": 6.596, "who": "AMIR", "html": "Alaa, bawak je"}, {"t0": 6.596, "t1": 7.803, "who": "AMIR", "html": "ke <em>Perkampungan Al-Hijrah,</em>"}, {"t0": 7.803, "t1": 8.439, "who": "AMIR", "html": "Seremban!"}, {"t0": 8.439, "t1": 9.439, "who": "AMIR", "html": "Sehari pun tak"}, {"t0": 9.439, "t1": 10.339, "who": "AMIR", "html": "cukup."}, {"t0": 10.8, "t1": 11.331, "who": "AMIR", "html": "Kat sana ada"}, {"t0": 11.331, "t1": 12.868, "who": "AMIR", "html": "<em>unta,</em> tau!"}, {"t0": 12.951, "t1": 13.292, "who": "DAUS", "html": "Unta?!"}, {"t0": 13.292, "t1": 14.999, "who": "DAUS", "html": "Kat <em>Seremban?</em>"}, {"t0": 15.622, "t1": 16.658, "who": "AMIR", "html": "Kuda, rusa,"}, {"t0": 16.658, "t1": 17.822, "who": "AMIR", "html": "arnab, merak pun"}, {"t0": 17.822, "t1": 18.283, "who": "AMIR", "html": "ada!"}, {"t0": 18.283, "t1": 19.262, "who": "AMIR", "html": "Anak boleh <em>bagi makan</em>"}, {"t0": 19.262, "t1": 20.231, "who": "AMIR", "html": "sendiri."}, {"t0": 20.72, "t1": 22.198, "who": "DAUS", "html": "Naik <em>paddle boat?</em>"}, {"t0": 22.198, "t1": 23.247, "who": "DAUS", "html": "Okey..."}, {"t0": 23.247, "t1": 23.765, "who": "DAUS", "html": "ni aku pun"}, {"t0": 23.765, "t1": 24.461, "who": "DAUS", "html": "suka!"}, {"t0": 24.984, "t1": 26.406, "who": "AMIR", "html": "Budak bawah <em>empat puluh kilo,</em>"}, {"t0": 26.406, "t1": 28.188, "who": "AMIR", "html": "terus serbu <em>Duria Playground!</em>"}, {"t0": 28.188, "t1": 29.961, "who": "AMIR", "html": "Banyak mainan best!"}, {"t0": 30.634, "t1": 32.143, "who": "AMIR", "html": "Ambik pakej <em>dua puluh ringgit!</em>"}, {"t0": 32.143, "t1": 32.638, "who": "AMIR", "html": "Playground,"}, {"t0": 32.638, "t1": 33.842, "who": "AMIR", "html": "zoo, paddle boat."}, {"t0": 33.842, "t1": 35.174, "who": "AMIR", "html": "Main sampai puas!"}, {"t0": 35.561, "t1": 37.338, "who": "AMIR", "html": "Ada kolam <em>pancing tilapia.</em>"}, {"t0": 37.338, "t1": 38.465, "who": "AMIR", "html": "Dapat ikan,"}, {"t0": 38.465, "t1": 39.674, "who": "AMIR", "html": "bawak balik masak!"}, {"t0": 40.476, "t1": 41.196, "who": "AMIR", "html": "Sambil main,"}, {"t0": 41.196, "t1": 42.411, "who": "AMIR", "html": "sempat <em>kenal sirah Nabi</em>"}, {"t0": 42.411, "t1": 43.402, "who": "AMIR", "html": "kat galeri."}, {"t0": 44.832, "t1": 45.802, "who": "DAUS", "html": "Perut kenyang,"}, {"t0": 45.802, "t1": 47.076, "who": "DAUS", "html": "anak penat..."}, {"t0": 47.076, "t1": 48.117, "who": "DAUS", "html": "<em>aku tenang.</em>"}, {"t0": 48.515, "t1": 49.024, "who": "AMIR", "html": "Kan aku dah"}, {"t0": 49.024, "t1": 50.069, "who": "AMIR", "html": "cakap."}, {"t0": 50.656, "t1": 51.451, "who": "DAUS", "html": "Minggu depan..."}, {"t0": 51.451, "t1": 52.769, "who": "DAUS", "html": "<em>datang lagi?</em>"}, {"t0": 54.049, "t1": 54.938, "who": "AMIR", "html": "Cuti sekolah ni,"}, {"t0": 54.938, "t1": 56.938, "who": "AMIR", "html": "jom ke <em>Perkampungan Al-Hijrah!</em>"}, {"t0": 56.938, "t1": 57.934, "who": "AMIR", "html": "Buka sembilan pagi"}, {"t0": 57.934, "t1": 60.038, "who": "AMIR", "html": "sampai enam petang."}], "ev": {"kerja3": 12.738, "rm20": 31.179, "ikan7": 37.388, "kg": 25.541, "mainan": 28.238}, "estimate": false};
+      const S = (id) => TIMING.scenes[id][0];
+      const SD = (id) => TIMING.scenes[id][1];
+      const LN = Object.fromEntries(TIMING.lines.map(l => [l.id, l]));
+      const EV = TIMING.ev;
+      const P = (pts, fill, extra = "") => `<polygon points="${pts}" fill="${fill}" ${extra}/>`;
+
+      const SK = { amir: ["#c99067","#b07a54","#a06a46"], daus: ["#d6a07a","#bf8a64","#ad7854"] };
+      function charSVG(p, kind) {
+        const [sk, sk2, sk3] = SK[kind];
+        const amir = kind === "amir";
+        const cloth = amir ? ["#b5532b","#93421f","#7d3618"] : ["#2f7f7a","#24655f","#1b4f4b"];
+        const torso = `
+          ${P("-210,700 210,700 180,70 70,25 -70,25 -180,70", cloth[0])}
+          ${P("0,25 70,25 180,70 210,700 30,700", cloth[1])}
+          ${P("-180,70 -120,300 -210,700", cloth[1], 'opacity=".5"')}
+          ${amir
+            ? P("-44,25 44,25 0,120", cloth[2]) + '<circle cx="0" cy="160" r="9" fill="#f2c26b"/><circle cx="0" cy="215" r="9" fill="#f2c26b"/>'
+            : P("-120,28 120,28 90,100 -90,100", cloth[1]) + '<line x1="-34" y1="90" x2="-40" y2="250" stroke="#e8efe9" stroke-width="7" stroke-linecap="round"/><line x1="34" y1="90" x2="40" y2="250" stroke="#e8efe9" stroke-width="7" stroke-linecap="round"/>'}`;
+        const hat = amir
+          ? P("-102,-248 102,-248 92,-302 -92,-302","#f3efe6") + P("0,-302 92,-302 102,-248 0,-248","#ddd6c8")
+          : P("-108,-200 -102,-245 -84,-235 -96,-180","#2b1d14") + P("108,-200 102,-245 84,-235 96,-180","#2b1d14")
+            + P("-106,-232 -92,-290 0,-306 92,-290 106,-232","#2b1d14") + P("0,-306 92,-290 106,-232 0,-232","#3a2a20")
+            + P("-106,-232 106,-232 106,-218 -106,-218","#140d0a") + P("70,-286 168,-300 160,-276 78,-268","#1a110d");
+        const beard = amir ? P("-84,-66 -52,-34 0,-14 52,-34 84,-66 42,-52 0,-58 -42,-52","#3a2a20") : "";
+        const star = (cx, cy) => { let s = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 11 : 28, a = -Math.PI/2 + i*Math.PI/5; s.push((cx + r*Math.cos(a)).toFixed(1)+","+(cy + r*Math.sin(a)).toFixed(1)); } return P(s.join(" "), "#ffb35c"); };
+        return `
+          <g id="${p}">
+            <g id="${p}-body">${torso}</g>
+            ${P("-38,-40 38,-40 34,35 -34,35", sk3)}
+            <g id="${p}-head">
+              ${P("-110,-170 -134,-150 -112,-110", sk2)}${P("110,-170 134,-150 112,-110", sk3)}
+              ${P("-110,-160 -95,-255 0,-262 0,-18 -80,-55", sk)}
+              ${P("0,-262 95,-255 110,-160 80,-55 0,-18", sk2)}
+              ${P("-110,-160 -80,-55 -44,-108", sk2, 'opacity=".55"')}
+              ${beard}
+              ${P("0,-150 -15,-110 12,-110", sk3)}
+              <g id="${p}-brows"><rect x="-64" y="-196" width="42" height="10" rx="4" fill="#2b1d14"/><rect x="22" y="-196" width="42" height="10" rx="4" fill="#2b1d14"/></g>
+              <g id="${p}-ew"><g id="${p}-eyes"><ellipse cx="-42" cy="-156" rx="11" ry="15" fill="#2b1d14"/><ellipse cx="42" cy="-156" rx="11" ry="15" fill="#2b1d14"/></g></g>
+              <g id="${p}-weyes" opacity="0"><circle cx="-42" cy="-158" r="25" fill="#fffaf3"/><circle cx="42" cy="-158" r="25" fill="#fffaf3"/><circle cx="-42" cy="-156" r="10" fill="#2b1d14"/><circle cx="42" cy="-156" r="10" fill="#2b1d14"/></g>
+              <g id="${p}-seyes" opacity="0">${star(-42,-158)}${star(42,-158)}</g>
+              <path id="${p}-mc" d="M-22,-84 Q0,-76 22,-84" stroke="#4a1f17" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <g id="${p}-mo" opacity="0"><ellipse cx="0" cy="-82" rx="19" ry="14" fill="#4a1f17"/><ellipse cx="0" cy="-74" rx="10" ry="5" fill="#c2564a"/></g>
+              <ellipse id="${p}-mO" cx="0" cy="-78" rx="16" ry="23" fill="#4a1f17" opacity="0"/>
+              <path id="${p}-ms" d="M-36,-94 Q0,-46 36,-94 Z" fill="#4a1f17" opacity="0"/>
+              ${hat}
+            </g>
+          </g>`;
+      }
+
+      function cupSVG(p, hand) {
+        return `<g id="${p}">
+          <path id="${p}-steam" d="M14,-20 q14,-30 0,-60 q-14,-30 0,-60" stroke="#f3e2c7" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55" stroke-dasharray="40 30"/>
+          ${P("-28,0 56,0 48,92 -20,92","#f3e2c7")}${P("14,0 56,0 48,92 14,92","#dcc7a6")}
+          ${P("-25,14 53,14 50,44 -22,44","#c47a3a")}
+          ${hand ? P(`-48,40 -10,30 -6,80 -44,86`, hand) : ""}
+        </g>`;
+      }
+
+      function tableSVG() {
+        return `${P("30,1240 1050,1240 1010,1322 70,1322","#8a5a36")}${P("540,1240 1050,1240 1010,1322 540,1322","#7a4c2c")}
+          ${P("70,1322 1010,1322 1010,1356 70,1356","#5a3a26")}
+          <rect x="170" y="1356" width="34" height="400" fill="#4a3020"/><rect x="876" y="1356" width="34" height="400" fill="#4a3020"/>`;
+      }
+
+
+
+      /* ---------- set & props ---------- */
+      function bgPadang(p) {
+        return `<rect width="1080" height="1920" fill="url(#g-sky)"/>
+          <circle id="${p}-sun" cx="820" cy="300" r="260" fill="url(#g-sun)"/><circle cx="820" cy="300" r="70" fill="#fff6d0"/>
+          <g id="${p}-cl" opacity=".9">${P("120,260 200,220 290,240 330,290 90,300","#ffffff")}${P("560,170 630,140 700,160 730,200 540,205","#ffffff")}</g>
+          ${P("0,980 240,860 480,940 760,830 1080,920 1080,1920 0,1920","#8fb866")}
+          ${P("0,1080 360,1010 700,1070 1080,990 1080,1920 0,1920","#79a352")}
+          ${P("0,1200 540,1130 1080,1210 1080,1920 0,1920","#5f8a3f")}
+          ${P("0,1200 540,1130 300,1920 0,1920","#6a9746")}
+          <g fill="#3f6b2c">${P("60,1000 110,820 160,1000")}${P("130,1010 170,880 210,1010")}${P("900,960 950,780 1000,960")}${P("980,980 1020,860 1060,980")}</g>
+          <g fill="#5a3a26"><rect x="104" y="1000" width="12" height="40"/><rect x="944" y="960" width="12" height="40"/></g>`;
+      }
+      function bgRumah() {
+        return `<rect width="1080" height="1920" fill="#efd9b8"/>
+          ${P("0,0 1080,0 1080,90 0,90","#e3c89f")}
+          <rect x="640" y="220" width="340" height="380" fill="#8a5a36"/><rect x="660" y="240" width="300" height="340" fill="#9fd6df"/>
+          <rect x="802" y="240" width="16" height="340" fill="#8a5a36"/><rect x="660" y="402" width="300" height="16" fill="#8a5a36"/>
+          ${P("700,580 760,480 820,560 880,470 960,580","#8fb866")}
+          <rect x="90" y="300" width="300" height="190" rx="10" fill="#2b1d14"/><rect x="108" y="318" width="264" height="154" fill="#3b4f5c"/>
+          ${P("0,1300 1080,1300 1080,1920 0,1920","#b98a5c")}${P("0,1300 1080,1300 1080,1330 0,1330","#a2774c")}
+          ${P("0,1500 540,1460 1080,1500 1080,1920 0,1920","#a87c50")}`;
+      }
+      function sofa() {
+        return `${P("20,1000 1060,1000 1060,1120 20,1120","#93421f")}${P("0,1100 1080,1100 1080,1300 0,1300","#b5532b")}
+          ${P("0,1100 80,1100 80,1320 0,1320","#7d3618")}${P("1000,1100 1080,1100 1080,1320 1000,1320","#7d3618")}`;
+      }
+      function kidSVG(p, shirt, girl) {
+        const sk = ["#d6a07a","#bf8a64"];
+        const hair = girl
+          ? P("-118,-150 -100,-262 0,-280 100,-262 118,-150 120,40 -120,40","#f3efe6") + P("0,-280 100,-262 118,-150 120,40 0,40","#e2dccf")
+          : P("-104,-196 -92,-262 0,-276 92,-262 104,-196 70,-226 -70,-226","#2b1d14");
+        return `<g id="${p}">
+          <g id="${p}-body">${P("-120,380 120,380 96,40 -96,40", shirt)}${P("0,40 96,40 120,380 0,380", "#000", 'opacity=".12"')}
+            <rect x="-90" y="380" width="64" height="120" fill="#2b3a4a"/><rect x="26" y="380" width="64" height="120" fill="#2b3a4a"/></g>
+          <g id="${p}-head">
+            ${girl ? hair : ""}
+            ${P("-92,-150 -80,-236 0,-244 0,-30 -66,-56", sk[0])}${P("0,-244 80,-236 92,-150 66,-56 0,-30", sk[1])}
+            ${girl ? "" : hair}
+            <g id="${p}-eyes"><ellipse cx="-34" cy="-140" rx="10" ry="13" fill="#2b1d14"/><ellipse cx="34" cy="-140" rx="10" ry="13" fill="#2b1d14"/></g>
+            <circle cx="-56" cy="-96" r="12" fill="#e98a7a" opacity=".5"/><circle cx="56" cy="-96" r="12" fill="#e98a7a" opacity=".5"/>
+            <path d="M-26,-86 Q0,-62 26,-86 Z" fill="#4a1f17"/>
+          </g></g>`;
+      }
+      function unta(p) {
+        const leg = (x, c) => `<rect x="${x}" y="-130" width="26" height="250" fill="${c}"/>${P(`${x-6},110 ${x+32},110 ${x+32},126 ${x-6},126`, "#5a3a26")}`;
+        return `<g id="${p}">${leg(-200,"#a8763f")}${leg(-110,"#b7844c")}${leg(80,"#a8763f")}${leg(160,"#b7844c")}
+          ${P("-260,-120 -230,-250 -150,-380 -60,-280 20,-400 120,-290 190,-200 200,-110 -260,-110","#c9965c")}
+          ${P("-60,-280 20,-400 120,-290 190,-200 200,-110 -20,-110","#b7844c")}
+          <g id="${p}-neck">${P("170,-210 230,-520 300,-520 270,-200","#c9965c")}${P("230,-520 300,-520 270,-200 240,-260","#b7844c")}
+          <g id="${p}-head">${P("220,-560 370,-580 390,-510 300,-490 230,-500","#c9965c")}${P("300,-570 370,-580 390,-510 300,-490","#b7844c")}
+            ${P("240,-560 250,-610 268,-562","#9a6b3a")}<circle id="${p}-eye" cx="320" cy="-548" r="11" fill="#1a110d"/>
+            <g id="${p}-jaw">${P("330,-505 392,-512 386,-488 334,-486","#a8763f")}</g></g></g></g>`;
+      }
+      function kambing(p, c = "#f3efe6") {
+        return `<g id="${p}"><rect x="-70" y="-40" width="18" height="80" fill="#cfc6b6"/><rect x="40" y="-40" width="18" height="80" fill="#cfc6b6"/>
+          ${P("-100,-120 80,-130 100,-40 -100,-40", c)}${P("0,-126 80,-130 100,-40 0,-40","#000",'opacity=".08"')}
+          <g id="${p}-h">${P("70,-130 140,-190 170,-120 120,-90", c)}${P("125,-190 116,-240 142,-196","#7a6352")}<circle cx="138" cy="-160" r="7" fill="#1a110d"/></g></g>`;
+      }
+      function arnab(p) {
+        return `<g id="${p}">${P("-70,0 60,0 80,-60 30,-110 -60,-90","#fffaf3")}${P("30,-110 80,-60 60,0 20,0","#e6dfd2")}
+          ${P("40,-110 30,-230 60,-120","#fffaf3")}${P("60,-110 70,-220 84,-110","#efe4d4")}<circle cx="64" cy="-80" r="6" fill="#c2564a"/><circle cx="-74" cy="-40" r="18" fill="#fffaf3"/></g>`;
+      }
+      function rusa(p) {
+        const leg = (x) => `<rect x="${x}" y="-70" width="16" height="170" fill="#8a5a36"/>`;
+        return `<g id="${p}">${leg(-110)}${leg(-60)}${leg(60)}${leg(100)}
+          ${P("-140,-160 120,-170 140,-70 -140,-60","#b0743e")}${P("-140,-160 120,-170 80,-120 -120,-110","#c4874c")}
+          <g id="${p}-h">${P("100,-170 160,-300 200,-290 160,-150","#b0743e")}${P("150,-310 240,-320 230,-270 170,-270","#b0743e")}<circle cx="200" cy="-298" r="7" fill="#1a110d"/>
+          <g stroke="#6e4730" stroke-width="9" stroke-linecap="round" fill="none"><path d="M170,-310 L150,-390 M160,-350 L120,-370"/><path d="M190,-315 L210,-400 M204,-360 L240,-380"/></g></g></g>`;
+      }
+      function merak(p) {
+        let fan = ""; for (let i = 0; i < 9; i++) { const a = -Math.PI + 0.15 + i * (Math.PI - 0.3) / 8, x = Math.cos(a) * 230, y = Math.sin(a) * 230;
+          fan += `<line x1="0" y1="-40" x2="${x.toFixed(1)}" y2="${(y-40).toFixed(1)}" stroke="#2f7f4a" stroke-width="18"/><circle cx="${x.toFixed(1)}" cy="${(y-40).toFixed(1)}" r="34" fill="#3fa36a"/><circle cx="${x.toFixed(1)}" cy="${(y-40).toFixed(1)}" r="16" fill="#1d3f8a"/><circle cx="${x.toFixed(1)}" cy="${(y-40).toFixed(1)}" r="7" fill="#f2c26b"/>`; }
+        return `<g id="${p}"><g id="${p}-fan">${fan}</g>
+          ${P("-40,40 40,40 34,-60 0,-90 -34,-60","#1f4fa8")}${P("0,-90 34,-60 40,40 0,40","#183f88")}
+          ${P("-10,-80 10,-80 14,-170 -6,-170","#1f4fa8")}${P("-6,-170 14,-170 40,-158 8,-150","#1f4fa8")}<circle cx="6" cy="-162" r="5" fill="#fffaf3"/>
+          <line x1="-14" y1="40" x2="-14" y2="100" stroke="#7a6352" stroke-width="7"/><line x1="14" y1="40" x2="14" y2="100" stroke="#7a6352" stroke-width="7"/></g>`;
+      }
+      function fence(y) {
+        let f = `<rect x="0" y="${y}" width="1080" height="22" fill="#8a5a36"/><rect x="0" y="${y+70}" width="1080" height="22" fill="#8a5a36"/>`;
+        for (let x = 30; x < 1080; x += 170) f += `<rect x="${x}" y="${y-40}" width="26" height="190" fill="#6e4730"/>`;
+        return f;
+      }
+      function plate(x, y) { return `${P(`${x-90},${y} ${x+90},${y} ${x+70},${y+24} ${x-70},${y+24}`,"#fffaf3")}${P(`${x-46},${y} ${x+46},${y} ${x},${y-56}`,"#f6efe0")}<circle cx="${x+40}" cy="${y-10}" r="16" fill="#c2564a"/><circle cx="${x-46}" cy="${y-8}" r="14" fill="#f2c26b"/>`; }
+
+      /* ---------- scenes ---------- */
+      const SCENES = [
+        { id: "s1", svg: () => `${bgRumah()}${sofa()}
+            <g transform="translate(540,1060) scale(1.5)">${charSVG("d1","daus")}</g>
+            <g transform="translate(150,830) scale(.85)"><g id="k1a">${kidSVG("k1a-c","#f2a54a",false)}</g></g>
+            <g transform="translate(930,850) scale(.8)"><g id="k1b">${kidSVG("k1b-c","#c45a8a",true)}</g></g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>` },
+        { id: "s2", svg: () => `${bgRumah()}${sofa()}
+            <g transform="translate(270,1070) scale(.95)">${charSVG("d2","daus")}</g>
+            <g id="s2-ph">
+              <rect x="560" y="420" width="460" height="880" rx="56" fill="#140d0a"/>
+              <clipPath id="cp-ph"><rect x="590" y="470" width="400" height="780" rx="30"/></clipPath>
+              <g clip-path="url(#cp-ph)"><rect x="590" y="470" width="400" height="780" fill="url(#g-sky)"/>
+                ${P("590,1000 760,940 990,990 990,1250 590,1250","#79a352")}
+                <g transform="translate(790,1040) scale(.78)">${charSVG("a2","amir")}</g></g>
+              <rect x="740" y="440" width="100" height="14" rx="7" fill="#2b1d14"/>
+            </g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>` },
+        { id: "s3", svg: () => `${bgPadang("p3")}
+            <g transform="translate(470,1250) scale(1.25)">${unta("u3")}</g>
+            ${fence(1300)}
+            <g id="s3-q"><text x="160" y="560" font-family="Inter Display, sans-serif" font-weight="900" font-size="190" fill="#ffb35c" stroke="#1e1411" stroke-width="10" paint-order="stroke">?!</text></g>`,
+          html: `<div class="chip" id="s3-chip">HIJRAH VILLAGE FARM</div>` },
+        { id: "s4", svg: () => `${bgPadang("p4")}
+            <g transform="translate(250,1020) scale(.9)"><g id="r4">${rusa("r4c")}</g></g>
+            <g transform="translate(830,1000) scale(.85)"><g id="m4">${merak("m4c")}</g></g>
+            <g transform="translate(700,1300)"><g id="g4">${kambing("g4c")}</g></g>
+            <g transform="translate(860,1330) scale(.9)"><g id="a4">${arnab("a4c")}</g></g>
+            <g transform="translate(330,1060) scale(.75)"><g id="k4">${kidSVG("k4c","#f2a54a",false)}</g></g>
+            <g id="s4-food">${P("420,1150 470,1140 476,1170 426,1178","#c47a3a")}<circle cx="450" cy="1140" r="10" fill="#8fb866"/></g>` ,
+          html: `<div class="chip" id="s4-chip">PETTING ZOO</div><div class="tag" id="s4-tag" style="left:640px;top:330px"><div class="p">RM7</div><div class="l">TIKET ZOO</div></div>
+                 <div class="lab" id="s4-l1" style="left:300px;top:1130px">RUSA</div><div class="lab" id="s4-l2" style="left:840px;top:1130px">MERAK</div>
+                 <div class="lab" id="s4-l3" style="left:900px;top:1560px">ARNAB</div><div class="lab" id="s4-l4" style="left:640px;top:1560px">KAMBING</div>` },
+        { id: "s5", svg: () => `<rect width="1080" height="1920" fill="url(#g-sky)"/>
+            <circle cx="200" cy="320" r="220" fill="url(#g-sun)"/>
+            ${P("0,780 300,700 640,760 1080,690 1080,880 0,900","#79a352")}<g fill="#3f6b2c">${P("700,760 750,600 800,760")}${P("820,740 860,620 900,740")}</g>
+            <rect x="0" y="880" width="1080" height="1040" fill="url(#g-water)"/>
+            <g id="s5-rip" stroke="#bfe6e3" stroke-width="8" stroke-linecap="round" opacity=".7"><line x1="80" y1="1500" x2="240" y2="1500"/><line x1="700" y1="1620" x2="900" y2="1620"/><line x1="300" y1="1760" x2="460" y2="1760"/><line x1="820" y1="1040" x2="960" y2="1040"/><line x1="1180" y1="1500" x2="1340" y2="1500"/><line x1="1600" y1="1620" x2="1800" y2="1620"/></g>
+            <g id="s5-boat">
+              <g transform="translate(450,1000) scale(.62)">${charSVG("d5","daus")}</g>
+              <g transform="translate(680,1110) scale(.5)">${kidSVG("k5","#c45a8a",true)}</g>
+              ${P("170,1220 910,1220 840,1360 240,1360","#f2a54a")}${P("540,1220 910,1220 840,1360 540,1360","#d98a33")}
+              ${P("240,1360 840,1360 820,1390 260,1390","#b5532b")}
+              <circle cx="300" cy="1290" r="28" fill="#fffaf3"/><circle cx="780" cy="1290" r="28" fill="#fffaf3"/>
+            </g>`,
+          html: `<div class="tag teal" id="s5-tag" style="left:80px;top:180px"><div class="p">20 MIN</div><div class="l">PADDLE BOAT</div></div>` },
+        { id: "s5b", svg: () => {
+            let bars = ""; for (let x = 120; x <= 960; x += 120) bars += `<rect x="${x-8}" y="420" width="16" height="680" fill="#f2c230"/>`;
+            let net = ""; for (let x = 120; x < 960; x += 40) net += `<line x1="${x}" y1="430" x2="${x}" y2="1090" stroke="#fff3b8" stroke-width="2" opacity=".5"/>`;
+            const cols = ["#e5483c","#2f8fd8","#f2c230","#3fb36a","#f08a2a","#c45ab0"]; let balls = "";
+            for (let i = 0; i < 60; i++) { const x = 90 + (i * 53) % 900, y = 1640 + ((i * 37) % 5) * 26 - Math.floor(i / 17) * 6; balls += `<circle cx="${x}" cy="${y}" r="26" fill="${cols[i % 6]}"/>`; }
+            return `<rect width="1080" height="1920" fill="#f6dfb4"/>${P("0,0 1080,0 1080,300 0,360","#efcf98")}
+            <g fill="#fffaf3" opacity=".6"><rect x="80" y="120" width="160" height="16" rx="8"/><rect x="460" y="100" width="160" height="16" rx="8"/><rect x="840" y="120" width="160" height="16" rx="8"/></g>
+            ${P("0,1100 1080,1100 1080,1920 0,1920","#4fa3c9")}${P("0,1100 1080,1100 1080,1130 0,1130","#3d88ad")}
+            <g id="s5b-cage">${P("100,400 980,400 980,440 100,440","#e5483c")}${P("100,700 980,700 980,730 100,730","#2f8fd8")}${P("100,1080 980,1080 980,1110 100,1110","#e5483c")}${bars}${net}
+              ${P("140,700 420,700 420,740 140,740","#3fb36a")}${P("600,520 900,520 900,560 600,560","#f08a2a")}</g>
+            <g id="s5b-slide">${P("640,560 720,560 330,1060 230,1060","#e5483c")}${P("720,560 760,560 370,1060 330,1060","#b8332a")}</g>
+            <g id="s5b-sw"><line x1="840" y1="730" x2="820" y2="960" stroke="#2b1d14" stroke-width="6"/><line x1="920" y1="730" x2="940" y2="960" stroke="#2b1d14" stroke-width="6"/>
+              ${P("800,960 960,960 950,985 810,985","#2f8fd8")}<g transform="translate(880,900) scale(.38)">${kidSVG("k5w","#3fb36a",false)}</g></g>
+            <g id="s5b-ball">${balls}${P("60,1300 1020,1300 1040,1460 40,1460","#f2c230",'opacity=".0"')}</g>
+            ${P("40,1750 1040,1750 1040,1790 40,1790","#f2c230")}
+            <g id="s5b-k1"><g transform="translate(600,620) scale(.4) rotate(-38)">${kidSVG("k5s","#c45a8a",true)}</g></g>
+            <g id="s5b-k2"><g transform="translate(260,1650) scale(.4)">${kidSVG("k5p","#f2a54a",false)}</g></g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>`; },
+          html: `<div class="chip" id="s5b-chip">DURIA PLAYGROUND</div>
+                 <div class="tag teal" id="s5b-tag" style="left:620px;top:200px"><div class="p">&lt;40KG</div><div class="l">KANAK-KANAK</div></div>
+                 <div class="lab" id="s5b-l1" style="left:330px;top:900px">GELONGSOR</div><div class="lab" id="s5b-l2" style="left:880px;top:1010px">BUAIAN</div>
+                 <div class="lab" id="s5b-l3" style="left:540px;top:1815px">KOLAM BOLA</div>` },
+        { id: "s6", svg: () => `<rect width="1080" height="1920" fill="url(#g-teal)"/>`,
+          html: `<div class="pk"><div class="lbl">PAKEJ SEORANG</div><div class="num">RM<span id="s6-num">0</span></div>
+            <div class="rows"><div class="row" id="s6-r1">Duria Playground</div><div class="row" id="s6-r2">Farm &amp; Petting Zoo</div><div class="row" id="s6-r3">1 Paddle Boat</div></div>
+            <div class="puas" id="s6-puas">MAIN SAMPAI PUAS</div></div>` },
+        { id: "s7", svg: () => `<rect width="1080" height="1920" fill="url(#g-sky)"/>
+            ${P("0,620 1080,560 1080,1000 0,1040","#79a352")}${P("0,900 420,880 520,1040 0,1060","#5f8a3f")}
+            <rect x="0" y="1000" width="1080" height="920" fill="url(#g-water)"/>
+            <g transform="translate(230,700) scale(.8)">${kidSVG("k7","#f2a54a",false)}</g>
+            <g id="s7-rod"><line x1="290" y1="760" x2="800" y2="430" stroke="#5a3a26" stroke-width="12" stroke-linecap="round"/>
+              <line id="s7-line" x1="800" y1="430" x2="800" y2="1180" stroke="#fffaf3" stroke-width="3"/></g>
+            <g id="s7-float"><circle cx="800" cy="1180" r="16" fill="#e0761f"/><circle cx="800" cy="1170" r="9" fill="#fffaf3"/></g>
+            <g id="s7-fish" transform="translate(800,1300)"><g id="s7-fishb">${P("-90,0 40,-46 100,0 40,46","#c9cfd4")}${P("-90,0 -150,-44 -140,44","#aab3ba")}<circle cx="60" cy="-8" r="8" fill="#1a110d"/>${P("-20,-40 30,-70 40,-40","#aab3ba")}</g></g>
+            <g id="s7-spl">${Array.from({length:7},(_,i)=>`<circle cx="${800+Math.cos(i*0.9)*80}" cy="${1180-Math.abs(Math.sin(i*0.9))*60}" r="${10+i%3*5}" fill="#bfe6e3" opacity="0"/>`).join("")}</g>`,
+          html: `<div class="chip" id="s7-chip">KOLAM PANCING</div><div class="tag" id="s7-tag" style="left:600px;top:1600px"><div class="p">RM14<span style="font-size:48px">/kg</span></div><div class="l">TILAPIA SEGAR</div></div>` },
+        { id: "s8", svg: () => `<rect width="1080" height="1920" fill="url(#g-gal)"/>
+            ${P("0,1200 1080,1200 1080,1920 0,1920","#5a3a26")}${P("0,1200 1080,1200 1080,1225 0,1225","#6e4730")}
+            <g id="s8-row">
+              <g id="s8-sp1" opacity="0">${P("170,500 250,500 360,1200 60,1200","#ffd27a",'opacity=".16"')}<ellipse cx="210" cy="1140" rx="170" ry="40" fill="url(#g-spot)"/></g>
+              <g id="s8-sp2" opacity="0">${P("500,500 580,500 720,1200 360,1200","#ffd27a",'opacity=".16"')}<ellipse cx="540" cy="1140" rx="200" ry="40" fill="url(#g-spot)"/></g>
+              <g id="s8-sp3" opacity="0">${P("830,500 910,500 1020,1200 720,1200","#ffd27a",'opacity=".16"')}<ellipse cx="870" cy="1140" rx="170" ry="40" fill="url(#g-spot)"/></g>
+              <rect x="90" y="1000" width="240" height="160" fill="#8a5a36"/><rect x="420" y="1000" width="240" height="160" fill="#8a5a36"/><rect x="750" y="1000" width="240" height="160" fill="#8a5a36"/>
+              ${P("110,1000 170,880 210,920 250,850 310,1000","#a8763f")}${P("230,880 250,850 310,1000 250,1000","#8a5a36")}<rect x="196" y="932" width="22" height="26" fill="#2b1d14"/>
+              ${P("470,1000 610,1000 610,880 470,880","#1a1a1a")}${P("540,868 610,880 610,1000 540,1000","#000",'opacity=".3"')}<rect x="470" y="905" width="140" height="18" fill="#d9a441"/>${P("470,880 540,868 610,880 540,892","#2b2b2b")}
+              <rect x="780" y="900" width="180" height="100" fill="#f3efe6"/><path d="M820,900 Q870,820 920,900 Z" fill="#3e9a5a"/><rect x="775" y="840" width="18" height="160" fill="#f3efe6"/><rect x="947" y="840" width="18" height="160" fill="#f3efe6"/>
+              <g fill="#2b1d14"><rect x="800" y="930" width="22" height="40" rx="10"/><rect x="858" y="930" width="22" height="40" rx="10"/><rect x="916" y="930" width="22" height="40" rx="10"/></g>
+            </g>
+            <g transform="translate(540,1400) scale(.75)">${kidSVG("k8","#c45a8a",true)}</g>`,
+          html: `<div class="gal" id="s8-t"><div class="eb">GALERI SIRAH RASULULLAH</div><div class="h">28 REPLIKA</div></div>
+                 <div class="tag" id="s8-tag" style="left:720px;top:1660px"><div class="p">RM5</div><div class="l">MASUK</div></div>` },
+        { id: "s9", svg: () => `<rect width="1080" height="1920" fill="#efd9b8"/>
+            ${P("0,1300 1080,1300 1080,1920 0,1920","#a87c50")}
+            ${P("0,200 1080,200 1000,380 80,380","#5a3a26")}${P("0,200 1080,200 1080,230 0,230","#6e4730")}
+            <rect x="40" y="380" width="40" height="920" fill="#b5532b"/><rect x="1000" y="380" width="40" height="920" fill="#b5532b"/>
+            <text x="540" y="320" text-anchor="middle" font-family="Inter Display, sans-serif" font-weight="900" font-size="74" fill="#ffc06a">CAFE KAMPUNG KITO</text>
+            <g fill="#8fb866">${P("140,640 200,520 260,640")}${P("820,640 880,520 940,640")}</g>
+            <g transform="translate(300,1010) scale(.85)">${charSVG("a9","amir")}</g>
+            <g transform="translate(790,1010) scale(.85)"><g id="d9-lean">${charSVG("d9","daus")}</g></g>
+            ${tableSVG()}
+            ${plate(370,1215)}${plate(720,1215)}
+            <path id="s9-st1" d="M370,1150 q16,-36 0,-72 q-16,-36 0,-72" stroke="#fffaf3" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6" stroke-dasharray="40 30"/>
+            <path id="s9-st2" d="M720,1150 q16,-36 0,-72 q-16,-36 0,-72" stroke="#fffaf3" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6" stroke-dasharray="40 30"/>` },
+        { id: "s10", svg: () => `<rect width="1080" height="1920" fill="url(#g-dusk)"/>
+            <circle id="s10-sun" cx="540" cy="880" r="300" fill="url(#g-sun)"/><circle id="s10-sund" cx="540" cy="880" r="110" fill="#fff0c0"/>
+            ${P("0,1000 1080,960 1080,1920 0,1920","#6e4730")}
+            <g fill="#4a3020">${[60,250,440,660,850].map(x=>`<rect x="${x}" y="900" width="150" height="110"/>${P(`${x-16},905 ${x+75},830 ${x+166},905`)}`).join("")}</g>
+            <g fill="#ffc06a">${[100,290,480,700,890].map(x=>`<rect x="${x}" y="940" width="30" height="30"/>`).join("")}</g>
+            ${P("0,1180 1080,1150 1080,1260 0,1290","#8a6a4a")}
+            <g id="s10-car"><g transform="translate(400,1130)">
+              ${P("-220,40 220,40 230,140 -230,140","#2f7f7a")}${P("-130,-50 130,-50 180,40 -180,40","#24655f")}
+              ${P("-110,-36 -10,-36 -10,30 -150,30","#bfe6e3")}${P("10,-36 110,-36 150,30 10,30","#bfe6e3")}
+              <circle cx="-130" cy="150" r="46" fill="#1a110d"/><circle cx="130" cy="150" r="46" fill="#1a110d"/><circle cx="-130" cy="150" r="18" fill="#7a6352"/><circle cx="130" cy="150" r="18" fill="#7a6352"/>
+              <g id="s10-z"><text x="60" y="-80" font-family="Inter Display, sans-serif" font-weight="900" font-size="64" fill="#fffaf3">z</text><text x="110" y="-140" font-family="Inter Display, sans-serif" font-weight="900" font-size="84" fill="#fffaf3">z</text></g>
+            </g></g>` },
+        { id: "s11", svg: () => `<rect width="1080" height="1920" fill="url(#g-teal)" opacity=".62"/>
+            <g opacity=".12" fill="#fffaf3">${P("0,1920 0,1760 200,1680 420,1740 700,1660 1080,1740 1080,1920")}</g>`,
+          html: `<div class="cta"><div class="eb" id="s11-eb">CUTI SEKOLAH INI</div><h1 id="s11-h">PERKAMPUNGAN<br><span class="o">AL-HIJRAH</span></h1>
+            <div class="box" id="s11-box">
+              <div class="it"><b>LOKASI</b>Lenggeng-Pantai, Seremban</div>
+              <div class="it"><b>WAKTU</b>9 pagi – 6 petang</div>
+              <div class="it"><b>WAZE</b>Perkampungan Al-Hijrah</div>
+              <div class="it"><b>FB/TIKTOK</b>Perkampungan Al Hijrah</div>
+            </div></div>
+            <div class="wa" id="s11-wa">WhatsApp 011-5686 6203</div>` },
+      ];
+
+      /* ---------- build DOM ---------- */
+      const root = document.getElementById("root");
+      let html = `<video id="s11-bg" class="clip" src="assets/drone_blur.mp4" muted playsinline data-start="${S("s11")}" data-duration="${Math.min(SD("s11"), 9.6).toFixed(3)}" data-track-index="0" style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video>`;
+      SCENES.forEach((s) => {
+        html += `<div class="clip scene" id="${s.id}" data-start="${S(s.id)}" data-duration="${SD(s.id)}" data-track-index="0"><div class="cam" id="${s.id}-cam"><svg class="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">${s.svg()}</svg>${s.html || ""}</div></div>`;
+      });
+      TIMING.caps.forEach((c, i) => {
+        html += `<div class="clip cap" id="cap${i}" data-start="${c.t0}" data-duration="${(c.t1 - c.t0).toFixed(3)}" data-track-index="1"><div class="who">${c.who}</div><div class="txt">${c.html}</div></div>`;
+      });
+      const T = TIMING.total;
+      const DUR = { ring:2.5, kids:3.0, camel:1.6, goat:1.2, peacock:1.2, pop:0.5, water:5.0, kaching:1.0, drop:0.5, reel:1.8, spot:0.6, cafe:5.0, car:3.5, whoosh:0.7, chime:2.0 };
+      const sf = (k, t, v, d) => [`sfx/${k}.${k==="whoosh"||k==="chime"?"wav":"mp3"}`, Math.max(0, t), Math.min(d ?? DUR[k], DUR[k]), v];
+      const out = ["s3","s4","s5","s7"];
+      const AUD = [
+        ...(TIMING.estimate ? [] : TIMING.lines.map(l => [`vo/${l.id}.mp3`, l.start, l.end - l.start + 0.05, 1.0])),
+        ["sfx/music_bed.mp3", 0, Math.min(T, 66), 0.16],
+        ...out.map(id => ["sfx/birds_loop.mp3", S(id), Math.min(SD(id), 22), 0.3]),
+        sf("kids", S("s1") + 0.05, 0.45),
+        sf("ring", S("s2") - 0.35, 0.85, Math.min(2.5, LN.L2.start - S("s2") + 0.3)),
+        ...["s3","s6","s8","s11"].map(id => sf("whoosh", S(id) - 0.25, 0.45)),
+        sf("camel", S("s3") + 0.75, 0.8), sf("pop", S("s3") + 0.2, 0.5), sf("pop", EV.kerja3, 0.5),
+        sf("pop", S("s4") + 0.15, 0.5), sf("pop", S("s4") + 0.5, 0.5), sf("peacock", S("s4") + 0.6, 0.6), sf("goat", S("s4") + 1.0, 0.7),
+        ...[0,1,2,3].map(i => sf("pop", LN.L5.start + 0.3 + i*0.45, 0.35)),
+        sf("water", S("s5"), 0.55, SD("s5")), sf("pop", S("s5") + 0.4, 0.5),
+        sf("kids", S("s5b") + 0.1, 0.4, Math.min(3, SD("s5b"))), sf("kids", S("s5b") + 2.6, 0.3, Math.min(3, SD("s5b") - 2.6)), sf("whoosh", S("s5b") - 0.25, 0.45), sf("whoosh", S("s5b") + 0.5, 0.35),
+        sf("pop", S("s5b") + 0.2, 0.5), sf("pop", EV.kg - 0.05, 0.55), ...[0,1,2].map(i => sf("pop", EV.mainan + i*0.4, 0.35)),
+        sf("kaching", EV.rm20, 0.85), ...[0,1,2].map(i => sf("drop", EV.rm20 + 0.8 + i*0.32, 0.6)), sf("pop", EV.rm20 + 1.7, 0.5),
+        sf("pop", S("s7") + 0.15, 0.5), sf("reel", EV.ikan7 - 0.4, 0.85), sf("pop", EV.ikan7 + 0.8, 0.5),
+        ...[0,1,2].map(i => sf("spot", S("s8") + 0.2 + i*0.4, 0.6)), sf("pop", S("s8") + 1.4, 0.5),
+        sf("cafe", S("s9"), 0.45, SD("s9")),
+        sf("car", S("s10") + 0.15, 0.7),
+        sf("chime", S("s11") + 0.4, 0.45), sf("pop", S("s11") + 1.2, 0.5),
+      ];
+      AUD.forEach(([src, t, d, v], i) => { html += `<audio id="au${i}" class="clip" src="${src}" data-start="${t.toFixed(3)}" data-duration="${d.toFixed(3)}" data-volume="${v}" data-track-index="${2 + (i % 4)}"></audio>`; });
+      root.innerHTML = html;
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const blink = (p, times) => times.forEach(t => { tl.to(`#${p}-eyes`, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06 }, t); tl.to(`#${p}-eyes`, { scaleY: 1, duration: 0.08 }, t + 0.07); });
+      const flap = (p, a, b) => { let k = 0; for (let t = a; t < b - 0.05; t += 0.11, k++) { const open = k % 2 === 0 && k % 7 !== 6; tl.set(`#${p}-mo`, { opacity: open ? 1 : 0 }, t); } tl.set(`#${p}-mo`, { opacity: 0 }, b); };
+      const cam = (id, from, to, origin = "50% 45%") => tl.fromTo(`#${id}-cam`, { scale: from }, { scale: to, duration: SD(id), ease: "none", transformOrigin: origin }, S(id));
+      const pop = (sel, t) => tl.from(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.35, ease: "back.out(2.6)" }, t);
+      const rep = (d, p) => Math.max(1, Math.floor(d / p));
+
+      TIMING.caps.forEach((c, i) => tl.from(`#cap${i} .txt`, { scale: 0.72, opacity: 0, duration: 0.16, ease: "back.out(2.4)" }, c.t0));
+      const MOUTH = { L1: "d1", L2: "a2", L6: "d5", L10: "d9", L11: "a9" };
+      Object.entries(MOUTH).forEach(([l, m]) => flap(m, LN[l].start, LN[l].end));
+
+      // S1 hook
+      { const s = S("s1"), d = SD("s1");
+        tl.fromTo("#k1a", { y: 0 }, { y: -90, duration: 0.28, yoyo: true, repeat: rep(d, 0.28), ease: "power1.out" }, s);
+        tl.fromTo("#k1b", { y: 0 }, { y: -80, duration: 0.3, yoyo: true, repeat: rep(d, 0.3), ease: "power1.out" }, s + 0.14);
+        tl.to("#d1-brows", { y: 12, rotation: 0, duration: 0.2 }, s + 0.1);
+        tl.fromTo("#d1-head", { rotation: -4, transformOrigin: "50% 95%" }, { rotation: 4, duration: 0.35, yoyo: true, repeat: rep(d, 0.35), ease: "sine.inOut" }, s);
+        tl.to("#s1-cam", { x: 6, duration: 0.05, yoyo: true, repeat: 7, ease: "none" }, s + 0.2); tl.set("#s1-cam", { x: 0 }, s + 0.6);
+        cam("s1", 1, 1.08); }
+
+      // S2 video call
+      { const s = S("s2"), d = SD("s2");
+        tl.from("#s2-ph", { x: 620, duration: 0.45, ease: "back.out(1.4)" }, s);
+        tl.to("#s2-ph", { rotation: 3, transformOrigin: "75% 45%", duration: 0.05, yoyo: true, repeat: 5 }, s + 0.45);
+        tl.to("#a2-brows", { y: -12, duration: 0.2, yoyo: true, repeat: 1 }, s + 0.6);
+        tl.to("#d2-head", { rotation: 8, transformOrigin: "50% 95%", duration: 0.4 }, s + 0.5);
+        blink("a2", [s + 1.8]); blink("d2", [s + 2.6]);
+        cam("s2", 1, 1.05, "70% 45%"); }
+
+      // S3 unta
+      { const s = S("s3"), d = SD("s3");
+        tl.from("#u3", { y: 700, duration: 0.6, ease: "back.out(1.3)" }, s + 0.1);
+        tl.fromTo("#u3-neck", { rotation: -4, transformOrigin: "60% 95%" }, { rotation: 5, duration: 1.0, yoyo: true, repeat: rep(d, 1.0), ease: "sine.inOut" }, s);
+        tl.fromTo("#u3-jaw", { y: 0 }, { y: 10, duration: 0.18, yoyo: true, repeat: rep(d, 0.18) }, s + 0.8);
+        tl.to("#u3-eye", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06, yoyo: true, repeat: 1 }, s + 1.6);
+        pop("#s3-q", EV.kerja3); pop("#s3-chip", s + 0.2);
+        tl.to("#p3-cl", { x: 60, duration: d, ease: "none" }, s);
+        cam("s3", 1.06, 1, "50% 60%"); }
+
+      // S4 zoo
+      { const s = S("s4"), d = SD("s4");
+        tl.from("#g4", { x: 300, duration: 0.8, ease: "power2.out" }, s + 0.2);
+        tl.fromTo("#g4", { y: 0 }, { y: -6, duration: 0.15, yoyo: true, repeat: 5 }, s + 0.2);
+        tl.to("#s4-food", { opacity: 0, x: 120, duration: 0.3 }, s + 1.4);
+        tl.to("#k4", { y: -60, duration: 0.2, yoyo: true, repeat: 3, ease: "power1.out" }, s + 1.7);
+        tl.fromTo("#m4c-fan", { scale: 0.2, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.6, ease: "back.out(1.6)" }, s + 0.6);
+        tl.fromTo("#r4c-h", { rotation: 0, transformOrigin: "40% 100%" }, { rotation: -6, duration: 0.8, yoyo: true, repeat: rep(d, 0.8) }, s);
+        tl.fromTo("#a4", { y: 0 }, { y: -40, duration: 0.25, yoyo: true, repeat: 3, ease: "power1.out" }, s + 2.4);
+        pop("#s4-tag", s + 0.5); pop("#s4-chip", s + 0.15);
+        ["#s4-l1","#s4-l3","#s4-l2","#s4-l4"].forEach((l,i)=>pop(l, LN.L5.start + 0.3 + i*0.45));
+        cam("s4", 1, 1.06); }
+
+      // S5 paddle boat
+      { const s = S("s5"), d = SD("s5");
+        tl.fromTo("#s5-boat", { y: -10, rotation: -1.5, transformOrigin: "50% 80%" }, { y: 10, rotation: 1.5, duration: 0.9, yoyo: true, repeat: rep(d, 0.9), ease: "sine.inOut" }, s);
+        tl.fromTo("#s5-rip", { x: 0 }, { x: -900, duration: d, ease: "none" }, s);
+        tl.set("#d5-mc", { opacity: 0 }, LN.L6.end); tl.set("#d5-ms", { opacity: 1 }, LN.L6.end);
+        pop("#s5-tag", s + 0.4);
+        cam("s5", 1, 1.05); }
+
+      // S5b Duria Playground
+      { const s = S("s5b"), d = SD("s5b");
+        tl.fromTo("#s5b-k1", { x: 0, y: 0 }, { x: -300, y: 380, duration: 0.9, ease: "power2.in", repeat: rep(d, 1.6), repeatDelay: 0.7 }, s + 0.4);
+        tl.fromTo("#s5b-sw", { rotation: -10, svgOrigin: "880 730" }, { rotation: 10, duration: 0.8, yoyo: true, repeat: rep(d, 0.8), ease: "sine.inOut" }, s);
+        tl.fromTo("#s5b-k2", { y: 0 }, { y: -30, duration: 0.3, yoyo: true, repeat: rep(d, 0.3), ease: "power1.out" }, s + 0.2);
+        tl.fromTo("#s5b-ball", { y: 0 }, { y: -8, duration: 0.25, yoyo: true, repeat: rep(d, 0.25), ease: "sine.inOut" }, s);
+        pop("#s5b-chip", s + 0.2); pop("#s5b-tag", EV.kg - 0.05);
+        tl.to("#s5b-tag", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, EV.kg + 0.35);
+        ["#s5b-l1","#s5b-l2","#s5b-l3"].forEach((l,i)=>pop(l, EV.mainan + i*0.4));
+        cam("s5b", 1.04, 1); }
+
+      // S6 RM20
+      { const s = S("s6"), d = SD("s6"), k = EV.rm20;
+        const ctr = { n: 0 }; tl.to(ctr, { n: 20, duration: 0.7, ease: "power2.out", onUpdate: () => { $("#s6-num").textContent = Math.round(ctr.n); } }, k - 0.35);
+        tl.from(["#s6-r1", "#s6-r2", "#s6-r3"], { y: -80, opacity: 0, duration: 0.45, ease: "bounce.out", stagger: 0.32 }, k + 0.5);
+        tl.from("#s6-puas", { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(2)" }, k + 1.7);
+        tl.to("#s6-puas", { scale: 1.08, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, k + 2.1);
+        cam("s6", 1, 1.04); }
+
+      // S7 pancing
+      { const s = S("s7"), d = SD("s7"), k = EV.ikan7;
+        tl.fromTo("#s7-float", { y: 0 }, { y: 8, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, s);
+        tl.to("#s7-float", { y: 40, duration: 0.15 }, k - 0.5);
+        tl.to("#s7-rod", { rotation: -8, transformOrigin: "290px 760px", duration: 0.3, ease: "power2.out" }, k - 0.3);
+        tl.set("#s7-float", { opacity: 0 }, k);
+        tl.to("#s7-fish", { x: -190, y: -720, rotation: -25, duration: 0.6, ease: "power2.out" }, k);
+        tl.to("#s7-fishb", { rotation: 12, transformOrigin: "50% 50%", duration: 0.1, yoyo: true, repeat: 9 }, k);
+        tl.to("#s7-line", { attr: { x2: 640, y2: 600 }, duration: 0.6, ease: "power2.out" }, k);
+        tl.fromTo("#s7-spl circle", { opacity: 0.9, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.4, y: -60, duration: 0.6, stagger: 0.03 }, k);
+        pop("#s7-tag", k + 0.8); pop("#s7-chip", s + 0.15);
+        cam("s7", 1, 1.05); }
+
+      // S8 galeri
+      { const s = S("s8"), d = SD("s8");
+        tl.to(["#s8-sp1", "#s8-sp2", "#s8-sp3"], { opacity: 1, duration: 0.2, stagger: 0.4 }, s + 0.2);
+        tl.fromTo("#s8-row", { x: 60 }, { x: -60, duration: d, ease: "none" }, s);
+        tl.from("#s8-t", { y: -60, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, s + 0.1);
+        blink("k8", [s + 2.0]);
+        pop("#s8-tag", s + 1.4); }
+
+      // S9 kafe
+      { const s = S("s9"), d = SD("s9");
+        tl.fromTo(["#s9-st1", "#s9-st2"], { strokeDashoffset: 0 }, { strokeDashoffset: -140, duration: d, ease: "none" }, s);
+        tl.to("#d9-lean", { rotation: -6, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.out" }, s + 0.2);
+        tl.set("#d9-mc", { opacity: 0 }, LN.L10.end); tl.set("#d9-ms", { opacity: 1 }, LN.L10.end);
+        tl.to("#a9-head", { rotation: 5, transformOrigin: "50% 95%", duration: 0.2, yoyo: true, repeat: 3 }, LN.L11.start);
+        blink("a9", [s + 1.4]); blink("d9", [s + 2.8]);
+        cam("s9", 1, 1.06, "50% 55%"); }
+
+      // S10 balik
+      { const s = S("s10"), d = SD("s10");
+        tl.to("#s10-car", { x: 900, duration: d - 0.3, ease: "power1.in" }, s + 0.4);
+        tl.fromTo("#s10-car", { y: 0 }, { y: -4, duration: 0.12, yoyo: true, repeat: rep(d, 0.12) }, s);
+        tl.fromTo("#s10-z", { y: 0, opacity: 0 }, { y: -40, opacity: 1, duration: 0.8, yoyo: true, repeat: 3 }, s);
+        tl.to(["#s10-sun", "#s10-sund"], { y: 50, duration: d, ease: "none" }, s); }
+
+      // S11 CTA
+      { const s = S("s11"), d = SD("s11");
+        tl.from("#s11-eb", { opacity: 0, y: 30, duration: 0.4 }, s + 0.1);
+        tl.from("#s11-h", { opacity: 0, scale: 0.85, duration: 0.6, ease: "back.out(1.8)" }, s + 0.3);
+        tl.from("#s11-box", { y: 80, opacity: 0, duration: 0.6, ease: "back.out(1.6)" }, s + 0.8);
+        tl.from("#s11-wa", { y: 80, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, s + 1.2);
+        tl.to("#s11-wa", { scale: 1.06, duration: 0.4, yoyo: true, repeat: rep(d - 1.8, 0.4), ease: "sine.inOut" }, s + 1.8); }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
