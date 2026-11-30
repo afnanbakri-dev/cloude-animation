@@ -37,17 +37,17 @@ sc={};ln={};ev={}
 t=0
 def put(lid,at): ln[lid]=at; return at+dur[lid]
 # s1
-s=t; e=put('L1',s+0.3)+0.4; sc['s1']=(s,e-s); t=e
-s=t; e=put('L2',s+1.0)+0.4; sc['s2']=(s,e-s); t=e
-s=t; e=max(put('L3',s+1.2)+1.2,s+5); sc['s3']=(s,e-s); t=e
-s=t; e=put('L4',s+1.2)+0.6; ev['slap4']=ln['L4']+wt('L4','tampar'); sc['s4']=(s,e-s); t=e
-s=t; a=put('L5',s+0.3); ev['cut5']=a+0.3; e=put('L6',a+0.5)+0.4; sc['s5']=(s,e-s); t=e
-s=t; e=put('L7',s+0.9)+1.4; ev['ctr6']=ln['L7']+wt('L7','helai'); sc['s6']=(s,e-s); t=e
-s=t; e=put('L8',s+0.3)+0.5; ev['slap7']=ln['L8']+wt('L8','ambik'); sc['s7']=(s,e-s); t=e
-s=t; e=put('L9',s+0.7); ev['mati8']=ln['L9']+wt('L9','mati'); e+=1.6; sc['s8']=(s,e-s); t=e
-s=t; e=put('L10',s+0.7)+0.7; ev['lontar9']=ln['L10']+wt('L10','lontaran')-0.6; ev['sekarang9']=ln['L10']+wt('L10','sekarang'); sc['s9']=(s,e-s); t=e
-s=t; e=put('L11',s+0.9)+0.9; sc['s10']=(s,e-s); t=e
-s=t; e=put('L12',s+0.6)+3.0; sc['s11']=(s,e-s); t=e
+s=t; e=put('L1',s+0.15)+0.2; sc['s1']=(s,e-s); t=e
+s=t; e=put('L2',s+0.8)+0.25; sc['s2']=(s,e-s); t=e
+s=t; e=max(put('L3',s+0.8)+0.8,s+3.8); sc['s3']=(s,e-s); t=e
+s=t; e=put('L4',s+0.8)+0.3; ev['slap4']=ln['L4']+wt('L4','tampar'); sc['s4']=(s,e-s); t=e
+s=t; a=put('L5',s+0.15); ev['cut5']=a+0.15; e=put('L6',a+0.3)+0.25; sc['s5']=(s,e-s); t=e
+s=t; e=put('L7',s+0.5)+0.9; ev['ctr6']=ln['L7']+wt('L7','helai'); sc['s6']=(s,e-s); t=e
+s=t; e=put('L8',s+0.15)+0.3; ev['slap7']=ln['L8']+wt('L8','ambik'); sc['s7']=(s,e-s); t=e
+s=t; e=put('L9',s+0.4); ev['mati8']=ln['L9']+wt('L9','mati'); e+=1.2; sc['s8']=(s,e-s); t=e
+s=t; e=put('L10',s+0.4)+0.4; ev['lontar9']=ln['L10']+wt('L10','lontaran')-0.6; ev['sekarang9']=ln['L10']+wt('L10','sekarang'); sc['s9']=(s,e-s); t=e
+s=t; e=put('L11',s+0.5)+0.5; sc['s10']=(s,e-s); t=e
+s=t; e=put('L12',s+0.3)+2.6; sc['s11']=(s,e-s); t=e
 total=round(t,2)
 caps=[]
 for lid,_,who,_ in L:
