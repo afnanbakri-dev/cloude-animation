@@ -1,7 +1,8 @@
 # Kira masa babak & caption dari tools/align.json -> timing.json
-import json,os
+import json,os,re
+TAG=re.compile(r"\[[^\]]*\]\s*")
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-L=json.load(open('tools/lines.json')); A=json.load(open('tools/align.json'))
+L=[[a,b,c,TAG.sub('',d)] for a,b,c,d in json.load(open('tools/lines.json'))]; A=json.load(open('tools/align.json'))
 def words(lid,txt):
     clean=txt.replace('*',''); al=A[lid]; assert ''.join(al['chars'])==clean,(lid,''.join(al['chars']))
     res=[];pos=0;kw=False
@@ -32,7 +33,7 @@ def wt(lid,word):
         if x['w'].lower().startswith(word): return x['t0']
     raise Exception(word)
 # (scene, lead-in, gap antara dialog, ekor, tempoh minimum)
-PLAN=[("s1",.15,0,.25,3.0),("s2",.45,0,.2,3.6),("s3",.5,.12,.35,3.6),("s4",.3,0,.3,4.6),("s5",.3,0,.4,4.0),
+PLAN=[("s1",.15,0,.25,3.0),("s2",1.0,0,.2,4.2),("s3",.5,.12,.35,3.6),("s4",.3,0,.3,4.6),("s5",.3,0,.4,4.0),
       ("s6",.25,0,.35,5.0),("s7",.3,0,.45,4.8),("s8",.35,0,.5,4.4),("s9",.3,.15,.4,4.6),("s10",.3,0,.9,3.4),("s11",.35,0,2.4,6.5)]
 by={}
 for l in L: by.setdefault(l[1],[]).append(l[0])

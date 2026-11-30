@@ -32,6 +32,8 @@
       .tag .p { font-weight: 900; font-size: 96px; line-height: 1; }
       .tag .l { font-family: var(--font-mono); font-weight: 700; font-size: 30px; letter-spacing: .08em; margin-top: 6px; }
       .tag.teal { background: #2f7f7a; box-shadow: 0 10px 0 #1b4f4b; }
+      .chip { position: absolute; left: 60px; top: 110px; background: #fffaf3; color: #2b1d14; border-radius: 18px; padding: 14px 28px; font-family: var(--font-mono); font-weight: 800; font-size: 40px; letter-spacing: .06em; box-shadow: 0 8px 0 rgba(30,20,17,.35); }
+      .lab { position: absolute; background: #2b1d14; color: #fffaf3; border-radius: 12px; padding: 6px 18px; font-weight: 800; font-size: 40px; transform: translateX(-50%); }
       .pk { position: absolute; left: 0; right: 0; top: 170px; text-align: center; color: #fffaf3; }
       .pk .lbl { font-family: var(--font-mono); font-weight: 700; font-size: 40px; letter-spacing: .16em; color: #bfe6e3; }
       .pk .num { font-weight: 900; font-size: 260px; line-height: 1; margin-top: 10px; font-variant-numeric: tabular-nums; text-shadow: 0 12px 0 #1b4f4b; }
@@ -241,7 +243,8 @@
         { id: "s3", svg: () => `${bgPadang("p3")}
             <g transform="translate(470,1250) scale(1.25)">${unta("u3")}</g>
             ${fence(1300)}
-            <g id="s3-q"><text x="160" y="560" font-family="Inter Display, sans-serif" font-weight="900" font-size="190" fill="#ffb35c" stroke="#1e1411" stroke-width="10" paint-order="stroke">?!</text></g>` },
+            <g id="s3-q"><text x="160" y="560" font-family="Inter Display, sans-serif" font-weight="900" font-size="190" fill="#ffb35c" stroke="#1e1411" stroke-width="10" paint-order="stroke">?!</text></g>`,
+          html: `<div class="chip" id="s3-chip">HIJRAH VILLAGE FARM</div>` },
         { id: "s4", svg: () => `${bgPadang("p4")}
             <g transform="translate(250,1020) scale(.9)"><g id="r4">${rusa("r4c")}</g></g>
             <g transform="translate(830,1000) scale(.85)"><g id="m4">${merak("m4c")}</g></g>
@@ -249,7 +252,9 @@
             <g transform="translate(860,1330) scale(.9)"><g id="a4">${arnab("a4c")}</g></g>
             <g transform="translate(330,1060) scale(.75)"><g id="k4">${kidSVG("k4c","#f2a54a",false)}</g></g>
             <g id="s4-food">${P("420,1150 470,1140 476,1170 426,1178","#c47a3a")}<circle cx="450" cy="1140" r="10" fill="#8fb866"/></g>` ,
-          html: `<div class="tag" id="s4-tag" style="left:640px;top:330px"><div class="p">RM7</div><div class="l">TIKET ZOO</div></div>` },
+          html: `<div class="chip" id="s4-chip">PETTING ZOO</div><div class="tag" id="s4-tag" style="left:640px;top:330px"><div class="p">RM7</div><div class="l">TIKET ZOO</div></div>
+                 <div class="lab" id="s4-l1" style="left:300px;top:1130px">RUSA</div><div class="lab" id="s4-l2" style="left:840px;top:1130px">MERAK</div>
+                 <div class="lab" id="s4-l3" style="left:900px;top:1560px">ARNAB</div><div class="lab" id="s4-l4" style="left:640px;top:1560px">KAMBING</div>` },
         { id: "s5", svg: () => `<rect width="1080" height="1920" fill="url(#g-sky)"/>
             <circle cx="200" cy="320" r="220" fill="url(#g-sun)"/>
             ${P("0,780 300,700 640,760 1080,690 1080,880 0,900","#79a352")}<g fill="#3f6b2c">${P("700,760 750,600 800,760")}${P("820,740 860,620 900,740")}</g>
@@ -262,7 +267,7 @@
               ${P("240,1360 840,1360 820,1390 260,1390","#b5532b")}
               <circle cx="300" cy="1290" r="28" fill="#fffaf3"/><circle cx="780" cy="1290" r="28" fill="#fffaf3"/>
             </g>`,
-          html: `<div class="tag teal" id="s5-tag" style="left:80px;top:260px"><div class="p">20 MIN</div><div class="l">PADDLE BOAT</div></div>` },
+          html: `<div class="tag teal" id="s5-tag" style="left:80px;top:180px"><div class="p">20 MIN</div><div class="l">PADDLE BOAT</div></div>` },
         { id: "s6", svg: () => `<rect width="1080" height="1920" fill="url(#g-teal)"/>`,
           html: `<div class="pk"><div class="lbl">PAKEJ SEORANG</div><div class="num">RM<span id="s6-num">0</span></div>
             <div class="rows"><div class="row" id="s6-r1">Duria Playground</div><div class="row" id="s6-r2">Farm &amp; Petting Zoo</div><div class="row" id="s6-r3">1 Paddle Boat</div></div>
@@ -276,7 +281,7 @@
             <g id="s7-float"><circle cx="800" cy="1180" r="16" fill="#e0761f"/><circle cx="800" cy="1170" r="9" fill="#fffaf3"/></g>
             <g id="s7-fish" transform="translate(800,1300)"><g id="s7-fishb">${P("-90,0 40,-46 100,0 40,46","#c9cfd4")}${P("-90,0 -150,-44 -140,44","#aab3ba")}<circle cx="60" cy="-8" r="8" fill="#1a110d"/>${P("-20,-40 30,-70 40,-40","#aab3ba")}</g></g>
             <g id="s7-spl">${Array.from({length:7},(_,i)=>`<circle cx="${800+Math.cos(i*0.9)*80}" cy="${1180-Math.abs(Math.sin(i*0.9))*60}" r="${10+i%3*5}" fill="#bfe6e3" opacity="0"/>`).join("")}</g>`,
-          html: `<div class="tag" id="s7-tag" style="left:600px;top:1600px"><div class="p">RM14<span style="font-size:48px">/kg</span></div><div class="l">TILAPIA SEGAR</div></div>` },
+          html: `<div class="chip" id="s7-chip">KOLAM PANCING</div><div class="tag" id="s7-tag" style="left:600px;top:1600px"><div class="p">RM14<span style="font-size:48px">/kg</span></div><div class="l">TILAPIA SEGAR</div></div>` },
         { id: "s8", svg: () => `<rect width="1080" height="1920" fill="url(#g-gal)"/>
             ${P("0,1200 1080,1200 1080,1920 0,1920","#5a3a26")}${P("0,1200 1080,1200 1080,1225 0,1225","#6e4730")}
             <g id="s8-row">
@@ -338,13 +343,26 @@
         html += `<div class="clip cap" id="cap${i}" data-start="${c.t0}" data-duration="${(c.t1 - c.t0).toFixed(3)}" data-track-index="1"><div class="who">${c.who}</div><div class="txt">${c.html}</div></div>`;
       });
       const T = TIMING.total;
+      const DUR = { ring:2.5, kids:3.0, camel:1.6, goat:1.2, peacock:1.2, pop:0.5, water:5.0, kaching:1.0, drop:0.5, reel:1.8, spot:0.6, cafe:5.0, car:3.5, whoosh:0.7, chime:2.0 };
+      const sf = (k, t, v, d) => [`sfx/${k}.${k==="whoosh"||k==="chime"?"wav":"mp3"}`, Math.max(0, t), Math.min(d ?? DUR[k], DUR[k]), v];
+      const out = ["s3","s4","s5","s7"];
       const AUD = [
-        ...(TIMING.estimate ? [] : TIMING.lines.map(l => [`vo/${l.id}.mp3`, l.start, l.end - l.start + 0.1, 1.0])),
-        ["sfx/amb.wav", 0, Math.min(T, 75), 0.12],
-        ...["s3","s6","s8","s11"].map(id => ["sfx/whoosh.wav", Math.max(0, S(id) - 0.25), 0.7, 0.5]),
-        ["sfx/thump.wav", EV.rm20, 0.3, 0.8],
-        ["sfx/slap.wav", EV.ikan7 + 0.1, 0.18, 0.6],
-        ["sfx/chime.wav", S("s11") + 0.4, 2, 0.45],
+        ...(TIMING.estimate ? [] : TIMING.lines.map(l => [`vo/${l.id}.mp3`, l.start, l.end - l.start + 0.05, 1.0])),
+        ["sfx/music_bed.mp3", 0, Math.min(T, 60), 0.16],
+        ...out.map(id => ["sfx/birds_loop.mp3", S(id), Math.min(SD(id), 22), 0.3]),
+        sf("kids", S("s1") + 0.05, 0.45),
+        sf("ring", S("s2") - 0.35, 0.85, Math.min(2.5, LN.L2.start - S("s2") + 0.3)),
+        ...["s3","s6","s8","s11"].map(id => sf("whoosh", S(id) - 0.25, 0.45)),
+        sf("camel", S("s3") + 0.75, 0.8), sf("pop", S("s3") + 0.2, 0.5), sf("pop", EV.kerja3, 0.5),
+        sf("pop", S("s4") + 0.15, 0.5), sf("pop", S("s4") + 0.5, 0.5), sf("peacock", S("s4") + 0.6, 0.6), sf("goat", S("s4") + 1.0, 0.7),
+        ...[0,1,2,3].map(i => sf("pop", LN.L5.start + 0.3 + i*0.45, 0.35)),
+        sf("water", S("s5"), 0.55, SD("s5")), sf("pop", S("s5") + 0.4, 0.5),
+        sf("kaching", EV.rm20, 0.85), ...[0,1,2].map(i => sf("drop", EV.rm20 + 0.8 + i*0.32, 0.6)), sf("pop", EV.rm20 + 1.7, 0.5),
+        sf("pop", S("s7") + 0.15, 0.5), sf("reel", EV.ikan7 - 0.4, 0.85), sf("pop", EV.ikan7 + 0.8, 0.5),
+        ...[0,1,2].map(i => sf("spot", S("s8") + 0.2 + i*0.4, 0.6)), sf("pop", S("s8") + 1.4, 0.5),
+        sf("cafe", S("s9"), 0.45, SD("s9")),
+        sf("car", S("s10") + 0.15, 0.7),
+        sf("chime", S("s11") + 0.4, 0.45), sf("pop", S("s11") + 1.2, 0.5),
       ];
       AUD.forEach(([src, t, d, v], i) => { html += `<audio id="au${i}" class="clip" src="${src}" data-start="${t.toFixed(3)}" data-duration="${d.toFixed(3)}" data-volume="${v}" data-track-index="${2 + (i % 4)}"></audio>`; });
       root.innerHTML = html;
@@ -386,7 +404,7 @@
         tl.fromTo("#u3-neck", { rotation: -4, transformOrigin: "60% 95%" }, { rotation: 5, duration: 1.0, yoyo: true, repeat: rep(d, 1.0), ease: "sine.inOut" }, s);
         tl.fromTo("#u3-jaw", { y: 0 }, { y: 10, duration: 0.18, yoyo: true, repeat: rep(d, 0.18) }, s + 0.8);
         tl.to("#u3-eye", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06, yoyo: true, repeat: 1 }, s + 1.6);
-        pop("#s3-q", EV.kerja3);
+        pop("#s3-q", EV.kerja3); pop("#s3-chip", s + 0.2);
         tl.to("#p3-cl", { x: 60, duration: d, ease: "none" }, s);
         cam("s3", 1.06, 1, "50% 60%"); }
 
@@ -399,7 +417,8 @@
         tl.fromTo("#m4c-fan", { scale: 0.2, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.6, ease: "back.out(1.6)" }, s + 0.6);
         tl.fromTo("#r4c-h", { rotation: 0, transformOrigin: "40% 100%" }, { rotation: -6, duration: 0.8, yoyo: true, repeat: rep(d, 0.8) }, s);
         tl.fromTo("#a4", { y: 0 }, { y: -40, duration: 0.25, yoyo: true, repeat: 3, ease: "power1.out" }, s + 2.4);
-        pop("#s4-tag", s + 0.5);
+        pop("#s4-tag", s + 0.5); pop("#s4-chip", s + 0.15);
+        ["#s4-l1","#s4-l3","#s4-l2","#s4-l4"].forEach((l,i)=>pop(l, LN.L5.start + 0.3 + i*0.45));
         cam("s4", 1, 1.06); }
 
       // S5 paddle boat
@@ -428,7 +447,7 @@
         tl.to("#s7-fishb", { rotation: 12, transformOrigin: "50% 50%", duration: 0.1, yoyo: true, repeat: 9 }, k);
         tl.to("#s7-line", { attr: { x2: 640, y2: 600 }, duration: 0.6, ease: "power2.out" }, k);
         tl.fromTo("#s7-spl circle", { opacity: 0.9, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.4, y: -60, duration: 0.6, stagger: 0.03 }, k);
-        pop("#s7-tag", k + 0.8);
+        pop("#s7-tag", k + 0.8); pop("#s7-chip", s + 0.15);
         cam("s7", 1, 1.05); }
 
       // S8 galeri
