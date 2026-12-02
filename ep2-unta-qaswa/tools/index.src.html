@@ -404,7 +404,7 @@
         sf("bells", S("s8"), 0.45, SD("s8")), sf("wind", S("s8"), 0.25, SD("s8")), sf("crowd", S("s8") + 0.4, 0.15, SD("s8") - 0.4),
         sf("bells", S("s9"), 0.4, EV.duduk - S("s9")), sf("kneel", EV.duduk - 0.1, 0.85), sf("camel", EV.duduk + 0.9, 0.5), sf("pop", S("s9") + 0.4, 0.45), sf("pop", S("s9") + 0.8, 0.45), sf("pop", LN.L12.start, 0.4),
         sf("rise", S("s10") + 0.2, 0.55), sf("shimmer", EV.masjid - 0.3, 0.55), sf("wind", S("s10"), 0.25, SD("s10")),
-        sf("whoosh", S("s11") - 0.2, 0.45), sf("kneel", S("s11") + 0.5, 0.6), sf("laugh", LN.L16.end - 0.3, 0.5),
+        sf("whoosh", S("s11") - 0.2, 0.45), sf("kneel", S("s11") + 0.5, 0.6), sf("chime", LN.L16.start + 0.1, 0.35),
         sf("whoosh", S("s12") - 0.2, 0.45), sf("pop", S("s12") + 0.3, 0.5),
         sf("camel", EV.unta17, 0.6), sf("pop", EV.unta17, 0.4), sf("neigh", EV.kuda, 0.6), sf("pop", EV.kuda, 0.4), sf("pop", EV.rusa, 0.45),
         sf("peacock", EV.merak, 0.55), sf("pop", EV.merak, 0.4), sf("goat", EV.macam + 0.2, 0.6), sf("pop", EV.macam, 0.4), sf("pop", EV.macam + 0.3, 0.4),
@@ -535,6 +535,7 @@
         tl.to("#d11j", { y: -60, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, s + 0.6);
         tl.set("#d11-weyes", { opacity: 1 }, s + 0.6); tl.set("#d11-ew", { opacity: 0 }, s + 0.6);
         tl.set("#d11-weyes", { opacity: 0 }, s + 1.6); tl.set("#d11-ew", { opacity: 1 }, s + 1.6);
+        tl.set("#d11-weyes", { opacity: 1 }, LN.L16.start); tl.set("#d11-ew", { opacity: 0 }, LN.L16.start); tl.to("#d11-brows", { y: -14, duration: 0.15 }, LN.L16.start);
         tl.set("#d11-mc", { opacity: 0 }, LN.L16.end); tl.set("#d11-ms", { opacity: 1 }, LN.L16.end);
         tl.set("#a11-mc", { opacity: 0 }, LN.L16.end); tl.set("#a11-ms", { opacity: 1 }, LN.L16.end);
         tl.to("#a11-head", { rotation: 5, transformOrigin: "50% 95%", duration: 0.25, yoyo: true, repeat: 3 }, LN.L15.start + 0.4);
