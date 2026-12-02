@@ -386,12 +386,13 @@
       });
       const T = TIMING.total;
       const DUR = { camel:1.6, goat:1.2, peacock:1.2, pop:0.5, whoosh:0.7, chime:2.0, crowd:5.0, bells:5.0, kneel:2.0, shimmer:3.0, wind:6.0, scribble:1.5, door:1.0, neigh:1.5, rise:1.8, gong:1.5, laugh:2.0 };
-      const sf = (k, t, v, d) => [`sfx/${k}.${k==="whoosh"||k==="chime"?"wav":"mp3"}`, Math.max(0, t), Math.min(d ?? DUR[k], DUR[k]), v];
+      const talking = (t) => TIMING.lines.some(l => t > l.start - 0.2 && t < l.end);
+      const sf = (k, t, v, d) => [`sfx/${k}.${k==="whoosh"||k==="chime"?"wav":"mp3"}`, Math.max(0, t), Math.min(d ?? DUR[k], DUR[k]), +(v * 0.45 * (talking(t) || (d ?? 0) > 2 ? 0.6 : 1)).toFixed(3)];
       const AUD = [
         ...(TIMING.estimate ? [] : TIMING.lines.map(l => [`vo/${l.id}.mp3`, l.start, l.end - l.start + 0.05, 1.0])),
-        ["sfx/music_bed.mp3", 0, Math.min(S("s7") + 0.2, 72), 0.15],
-        ["sfx/music_bed.mp3", S("s8"), Math.min(T - S("s8"), 40), 0.13],
-        ...["s1","s2","s6","s11","s12"].map(id => ["sfx/birds_loop.mp3", S(id), Math.min(SD(id), 22), 0.28]),
+        ["sfx/music_bed.mp3", 0, Math.min(S("s7") + 0.2, 72), 0.08],
+        ["sfx/music_bed.mp3", S("s8"), Math.min(T - S("s8"), 40), 0.07],
+        ...["s1","s2","s6","s11","s12"].map(id => ["sfx/birds_loop.mp3", S(id), Math.min(SD(id), 22), 0.12]),
         sf("camel", S("s1") + 0.6, 0.7), sf("bells", S("s1"), 0.35, SD("s1")), sf("pop", S("s1") + 0.2, 0.5),
         sf("whoosh", S("s2") - 0.2, 0.45), sf("pop", S("s2") + 0.3, 0.35),
         sf("gong", S("s3") - 0.05, 0.7), sf("bells", S("s3"), 0.35, SD("s3")),
