@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-SemiBold.otf"); font-weight: 600; }
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-ExtraBold.otf"); font-weight: 800; }
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Bold.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-ExtraBold.ttf"); font-weight: 800; }
+      :root {
+        --ground: #1e1411;
+        --ink: #fffaf3;
+        --accent: #ff9a3c;
+        --font-display: "Inter Display", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); background: var(--ground); }
+      .clip { position: absolute; inset: 0; }
+      .scene svg.stage { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      .cam { width: 1080px; height: 1920px; position: absolute; inset: 0; }
+      .cap { position: absolute; left: 0; right: 0; top: 1250px; height: 260px; bottom: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+      .cap .who { font-family: var(--font-mono); font-weight: 700; font-size: 30px; letter-spacing: .14em; color: #f3e2c7; background: rgba(30,20,17,.78); padding: 4px 16px; border-radius: 8px; margin-bottom: 14px; }
+      .cap .txt { font-weight: 900; font-size: 88px; line-height: 1.02; text-transform: uppercase; color: var(--ink); letter-spacing: -0.01em;
+        text-shadow: 0 0 2px #1e1411, 0 5px 0 #1e1411, 0 -3px 0 #1e1411, 4px 0 0 #1e1411, -4px 0 0 #1e1411, 3px 3px 0 #1e1411, -3px 3px 0 #1e1411, 3px -3px 0 #1e1411, -3px -3px 0 #1e1411, 0 10px 24px rgba(0,0,0,.45); }
+      .cap .txt em { font-style: normal; color: var(--accent); }
+      .tag { position: absolute; background: #e0761f; color: #fffaf3; border-radius: 26px; padding: 18px 34px; text-align: center; box-shadow: 0 10px 0 #93421f; }
+      .tag .p { font-weight: 900; font-size: 96px; line-height: 1; }
+      .tag .l { font-family: var(--font-mono); font-weight: 700; font-size: 30px; letter-spacing: .08em; margin-top: 6px; }
+      .tag.teal { background: #2f7f7a; box-shadow: 0 10px 0 #1b4f4b; }
+      .chip { position: absolute; left: 60px; top: 110px; background: #fffaf3; color: #2b1d14; border-radius: 18px; padding: 14px 28px; font-family: var(--font-mono); font-weight: 800; font-size: 40px; letter-spacing: .06em; box-shadow: 0 8px 0 rgba(30,20,17,.35); }
+      .lab { position: absolute; background: #2b1d14; color: #fffaf3; border-radius: 12px; padding: 6px 18px; font-weight: 800; font-size: 40px; transform: translateX(-50%); }
+      .pk { position: absolute; left: 0; right: 0; top: 170px; text-align: center; color: #fffaf3; }
+      .pk .lbl { font-family: var(--font-mono); font-weight: 700; font-size: 40px; letter-spacing: .16em; color: #bfe6e3; }
+      .pk .num { font-weight: 900; font-size: 260px; line-height: 1; margin-top: 10px; font-variant-numeric: tabular-nums; text-shadow: 0 12px 0 #1b4f4b; }
+      .pk .rows { margin: 50px 140px 0; display: flex; flex-direction: column; gap: 26px; }
+      .pk .row { background: #fffaf3; color: #2b1d14; border-radius: 22px; padding: 26px 30px; font-weight: 800; font-size: 54px; box-shadow: 0 8px 0 #1b4f4b; }
+      .pk .puas { margin-top: 44px; font-weight: 900; font-size: 64px; color: #ffc06a; }
+      .gal { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+      .gal .eb { font-family: var(--font-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; color: #f2a54a; }
+      .gal .h { font-weight: 900; font-size: 120px; color: #fffaf3; line-height: 1; margin-top: 18px; }
+      .cta { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: #fffaf3; }
+      .cta .eb { font-family: var(--font-mono); font-weight: 700; font-size: 38px; letter-spacing: .16em; color: #bfe6e3; }
+      .cta h1 { font-weight: 900; font-size: 108px; line-height: .98; margin-top: 26px; letter-spacing: -0.02em; }
+      .cta h1 .o { color: #ffc06a; }
+      .cta .box { margin: 56px 100px 0; background: #1b4f4b; border-radius: 30px; padding: 44px 40px; text-align: left; }
+      .cta .it { font-weight: 700; font-size: 46px; line-height: 1.25; display: flex; gap: 22px; align-items: baseline; margin: 14px 0; }
+      .cta .it b { font-family: var(--font-mono); font-size: 28px; color: #ffc06a; min-width: 190px; letter-spacing: .08em; }
+      .cta .ph { color: #ffd9a8; }
+      .wa { position: absolute; left: 100px; right: 100px; top: 1580px; height: 150px; border-radius: 75px; background: #e0761f; color: #fffaf3; font-weight: 900; font-size: 58px; white-space: nowrap; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 0 #93421f; }
+    </style>
+  </head>
+    <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920"></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc6d6"/><stop offset=".7" stop-color="#cfe9e2"/><stop offset="1" stop-color="#f6e6c4"/></linearGradient>
+        <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3b0"/><stop offset="1" stop-color="#22615d"/></linearGradient>
+        <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a5a"/><stop offset=".55" stop-color="#e07a45"/><stop offset="1" stop-color="#f8c988"/></linearGradient>
+        <linearGradient id="g-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7f7a"/><stop offset="1" stop-color="#1f5f5b"/></linearGradient>
+        <linearGradient id="g-gal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a110d"/><stop offset="1" stop-color="#3b2a20"/></linearGradient>
+        <radialGradient id="g-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0"/><stop offset=".4" stop-color="#ffe9a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g-spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g-vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+        <radialGradient id="g-nur" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g-dusk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a4a"/><stop offset=".6" stop-color="#f3b46c"/><stop offset="1" stop-color="#f6d79e"/></linearGradient>
+      </defs>
+    </svg>
+
+    <script>
+      const TIMING = __TIMING__;
+      const S = (id) => TIMING.scenes[id][0];
+      const SD = (id) => TIMING.scenes[id][1];
+      const LN = Object.fromEntries(TIMING.lines.map(l => [l.id, l]));
+      const EV = TIMING.ev;
+      const P = (pts, fill, extra = "") => `<polygon points="${pts}" fill="${fill}" ${extra}/>`;
+
+      const SK = { amir: ["#c99067","#b07a54","#a06a46"], daus: ["#d6a07a","#bf8a64","#ad7854"] };
+      function charSVG(p, kind) {
+        const [sk, sk2, sk3] = SK[kind];
+        const amir = kind === "amir";
+        const cloth = amir ? ["#b5532b","#93421f","#7d3618"] : ["#2f7f7a","#24655f","#1b4f4b"];
+        const torso = `
+          ${P("-210,700 210,700 180,70 70,25 -70,25 -180,70", cloth[0])}
+          ${P("0,25 70,25 180,70 210,700 30,700", cloth[1])}
+          ${P("-180,70 -120,300 -210,700", cloth[1], 'opacity=".5"')}
+          ${amir
+            ? P("-44,25 44,25 0,120", cloth[2]) + '<circle cx="0" cy="160" r="9" fill="#f2c26b"/><circle cx="0" cy="215" r="9" fill="#f2c26b"/>'
+            : P("-120,28 120,28 90,100 -90,100", cloth[1]) + '<line x1="-34" y1="90" x2="-40" y2="250" stroke="#e8efe9" stroke-width="7" stroke-linecap="round"/><line x1="34" y1="90" x2="40" y2="250" stroke="#e8efe9" stroke-width="7" stroke-linecap="round"/>'}`;
+        const hat = amir
+          ? P("-102,-248 102,-248 92,-302 -92,-302","#f3efe6") + P("0,-302 92,-302 102,-248 0,-248","#ddd6c8")
+          : P("-108,-200 -102,-245 -84,-235 -96,-180","#2b1d14") + P("108,-200 102,-245 84,-235 96,-180","#2b1d14")
+            + P("-106,-232 -92,-290 0,-306 92,-290 106,-232","#2b1d14") + P("0,-306 92,-290 106,-232 0,-232","#3a2a20")
+            + P("-106,-232 106,-232 106,-218 -106,-218","#140d0a") + P("70,-286 168,-300 160,-276 78,-268","#1a110d");
+        const beard = amir ? P("-84,-66 -52,-34 0,-14 52,-34 84,-66 42,-52 0,-58 -42,-52","#3a2a20") : "";
+        const star = (cx, cy) => { let s = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 11 : 28, a = -Math.PI/2 + i*Math.PI/5; s.push((cx + r*Math.cos(a)).toFixed(1)+","+(cy + r*Math.sin(a)).toFixed(1)); } return P(s.join(" "), "#ffb35c"); };
+        return `
+          <g id="${p}">
+            <g id="${p}-body">${torso}</g>
+            ${P("-38,-40 38,-40 34,35 -34,35", sk3)}
+            <g id="${p}-head">
+              ${P("-110,-170 -134,-150 -112,-110", sk2)}${P("110,-170 134,-150 112,-110", sk3)}
+              ${P("-110,-160 -95,-255 0,-262 0,-18 -80,-55", sk)}
+              ${P("0,-262 95,-255 110,-160 80,-55 0,-18", sk2)}
+              ${P("-110,-160 -80,-55 -44,-108", sk2, 'opacity=".55"')}
+              ${beard}
+              ${P("0,-150 -15,-110 12,-110", sk3)}
+              <g id="${p}-brows"><rect x="-64" y="-196" width="42" height="10" rx="4" fill="#2b1d14"/><rect x="22" y="-196" width="42" height="10" rx="4" fill="#2b1d14"/></g>
+              <g id="${p}-ew"><g id="${p}-eyes"><ellipse cx="-42" cy="-156" rx="11" ry="15" fill="#2b1d14"/><ellipse cx="42" cy="-156" rx="11" ry="15" fill="#2b1d14"/></g></g>
+              <g id="${p}-weyes" opacity="0"><circle cx="-42" cy="-158" r="25" fill="#fffaf3"/><circle cx="42" cy="-158" r="25" fill="#fffaf3"/><circle cx="-42" cy="-156" r="10" fill="#2b1d14"/><circle cx="42" cy="-156" r="10" fill="#2b1d14"/></g>
+              <g id="${p}-seyes" opacity="0">${star(-42,-158)}${star(42,-158)}</g>
+              <path id="${p}-mc" d="M-22,-84 Q0,-76 22,-84" stroke="#4a1f17" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <g id="${p}-mo" opacity="0"><ellipse cx="0" cy="-82" rx="19" ry="14" fill="#4a1f17"/><ellipse cx="0" cy="-74" rx="10" ry="5" fill="#c2564a"/></g>
+              <ellipse id="${p}-mO" cx="0" cy="-78" rx="16" ry="23" fill="#4a1f17" opacity="0"/>
+              <path id="${p}-ms" d="M-36,-94 Q0,-46 36,-94 Z" fill="#4a1f17" opacity="0"/>
+              ${hat}
+            </g>
+          </g>`;
+      }
+
+      function cupSVG(p, hand) {
+        return `<g id="${p}">
+          <path id="${p}-steam" d="M14,-20 q14,-30 0,-60 q-14,-30 0,-60" stroke="#f3e2c7" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55" stroke-dasharray="40 30"/>
+          ${P("-28,0 56,0 48,92 -20,92","#f3e2c7")}${P("14,0 56,0 48,92 14,92","#dcc7a6")}
+          ${P("-25,14 53,14 50,44 -22,44","#c47a3a")}
+          ${hand ? P(`-48,40 -10,30 -6,80 -44,86`, hand) : ""}
+        </g>`;
+      }
+
+      function tableSVG() {
+        return `${P("30,1240 1050,1240 1010,1322 70,1322","#8a5a36")}${P("540,1240 1050,1240 1010,1322 540,1322","#7a4c2c")}
+          ${P("70,1322 1010,1322 1010,1356 70,1356","#5a3a26")}
+          <rect x="170" y="1356" width="34" height="400" fill="#4a3020"/><rect x="876" y="1356" width="34" height="400" fill="#4a3020"/>`;
+      }
+
+
+
+      /* ---------- set & props ---------- */
+      function bgPadang(p) {
+        return `<rect width="1080" height="1920" fill="url(#g-sky)"/>
+          <circle id="${p}-sun" cx="820" cy="300" r="260" fill="url(#g-sun)"/><circle cx="820" cy="300" r="70" fill="#fff6d0"/>
+          <g id="${p}-cl" opacity=".9">${P("120,260 200,220 290,240 330,290 90,300","#ffffff")}${P("560,170 630,140 700,160 730,200 540,205","#ffffff")}</g>
+          ${P("0,980 240,860 480,940 760,830 1080,920 1080,1920 0,1920","#8fb866")}
+          ${P("0,1080 360,1010 700,1070 1080,990 1080,1920 0,1920","#79a352")}
+          ${P("0,1200 540,1130 1080,1210 1080,1920 0,1920","#5f8a3f")}
+          ${P("0,1200 540,1130 300,1920 0,1920","#6a9746")}
+          <g fill="#3f6b2c">${P("60,1000 110,820 160,1000")}${P("130,1010 170,880 210,1010")}${P("900,960 950,780 1000,960")}${P("980,980 1020,860 1060,980")}</g>
+          <g fill="#5a3a26"><rect x="104" y="1000" width="12" height="40"/><rect x="944" y="960" width="12" height="40"/></g>`;
+      }
+      function bgRumah() {
+        return `<rect width="1080" height="1920" fill="#efd9b8"/>
+          ${P("0,0 1080,0 1080,90 0,90","#e3c89f")}
+          <rect x="640" y="220" width="340" height="380" fill="#8a5a36"/><rect x="660" y="240" width="300" height="340" fill="#9fd6df"/>
+          <rect x="802" y="240" width="16" height="340" fill="#8a5a36"/><rect x="660" y="402" width="300" height="16" fill="#8a5a36"/>
+          ${P("700,580 760,480 820,560 880,470 960,580","#8fb866")}
+          <rect x="90" y="300" width="300" height="190" rx="10" fill="#2b1d14"/><rect x="108" y="318" width="264" height="154" fill="#3b4f5c"/>
+          ${P("0,1300 1080,1300 1080,1920 0,1920","#b98a5c")}${P("0,1300 1080,1300 1080,1330 0,1330","#a2774c")}
+          ${P("0,1500 540,1460 1080,1500 1080,1920 0,1920","#a87c50")}`;
+      }
+      function sofa() {
+        return `${P("20,1000 1060,1000 1060,1120 20,1120","#93421f")}${P("0,1100 1080,1100 1080,1300 0,1300","#b5532b")}
+          ${P("0,1100 80,1100 80,1320 0,1320","#7d3618")}${P("1000,1100 1080,1100 1080,1320 1000,1320","#7d3618")}`;
+      }
+      function kidSVG(p, shirt, girl) {
+        const sk = ["#d6a07a","#bf8a64"];
+        const hair = girl
+          ? P("-118,-150 -100,-262 0,-280 100,-262 118,-150 120,40 -120,40","#f3efe6") + P("0,-280 100,-262 118,-150 120,40 0,40","#e2dccf")
+          : P("-104,-196 -92,-262 0,-276 92,-262 104,-196 70,-226 -70,-226","#2b1d14");
+        return `<g id="${p}">
+          <g id="${p}-body">${P("-120,380 120,380 96,40 -96,40", shirt)}${P("0,40 96,40 120,380 0,380", "#000", 'opacity=".12"')}
+            <rect x="-90" y="380" width="64" height="120" fill="#2b3a4a"/><rect x="26" y="380" width="64" height="120" fill="#2b3a4a"/></g>
+          <g id="${p}-head">
+            ${girl ? hair : ""}
+            ${P("-92,-150 -80,-236 0,-244 0,-30 -66,-56", sk[0])}${P("0,-244 80,-236 92,-150 66,-56 0,-30", sk[1])}
+            ${girl ? "" : hair}
+            <g id="${p}-eyes"><ellipse cx="-34" cy="-140" rx="10" ry="13" fill="#2b1d14"/><ellipse cx="34" cy="-140" rx="10" ry="13" fill="#2b1d14"/></g>
+            <circle cx="-56" cy="-96" r="12" fill="#e98a7a" opacity=".5"/><circle cx="56" cy="-96" r="12" fill="#e98a7a" opacity=".5"/>
+            <path d="M-26,-86 Q0,-62 26,-86 Z" fill="#4a1f17"/>
+          </g></g>`;
+      }
+      function unta(p) {
+        const leg = (x, c) => `<rect x="${x}" y="-130" width="26" height="250" fill="${c}"/>${P(`${x-6},110 ${x+32},110 ${x+32},126 ${x-6},126`, "#5a3a26")}`;
+        return `<g id="${p}">${leg(-200,"#a8763f")}${leg(-110,"#b7844c")}${leg(80,"#a8763f")}${leg(160,"#b7844c")}
+          ${P("-260,-120 -230,-250 -150,-380 -60,-280 20,-400 120,-290 190,-200 200,-110 -260,-110","#c9965c")}
+          ${P("-60,-280 20,-400 120,-290 190,-200 200,-110 -20,-110","#b7844c")}
+          <g id="${p}-neck">${P("170,-210 230,-520 300,-520 270,-200","#c9965c")}${P("230,-520 300,-520 270,-200 240,-260","#b7844c")}
+          <g id="${p}-head">${P("220,-560 370,-580 390,-510 300,-490 230,-500","#c9965c")}${P("300,-570 370,-580 390,-510 300,-490","#b7844c")}
+            ${P("240,-560 250,-610 268,-562","#9a6b3a")}<circle id="${p}-eye" cx="320" cy="-548" r="11" fill="#1a110d"/>
+            <g id="${p}-jaw">${P("330,-505 392,-512 386,-488 334,-486","#a8763f")}</g></g></g></g>`;
+      }
+      function kambing(p, c = "#f3efe6") {
+        return `<g id="${p}"><rect x="-70" y="-40" width="18" height="80" fill="#cfc6b6"/><rect x="40" y="-40" width="18" height="80" fill="#cfc6b6"/>
+          ${P("-100,-120 80,-130 100,-40 -100,-40", c)}${P("0,-126 80,-130 100,-40 0,-40","#000",'opacity=".08"')}
+          <g id="${p}-h">${P("70,-130 140,-190 170,-120 120,-90", c)}${P("125,-190 116,-240 142,-196","#7a6352")}<circle cx="138" cy="-160" r="7" fill="#1a110d"/></g></g>`;
+      }
+      function arnab(p) {
+        return `<g id="${p}">${P("-70,0 60,0 80,-60 30,-110 -60,-90","#fffaf3")}${P("30,-110 80,-60 60,0 20,0","#e6dfd2")}
+          ${P("40,-110 30,-230 60,-120","#fffaf3")}${P("60,-110 70,-220 84,-110","#efe4d4")}<circle cx="64" cy="-80" r="6" fill="#c2564a"/><circle cx="-74" cy="-40" r="18" fill="#fffaf3"/></g>`;
+      }
+      function rusa(p) {
+        const leg = (x) => `<rect x="${x}" y="-70" width="16" height="170" fill="#8a5a36"/>`;
+        return `<g id="${p}">${leg(-110)}${leg(-60)}${leg(60)}${leg(100)}
+          ${P("-140,-160 120,-170 140,-70 -140,-60","#b0743e")}${P("-140,-160 120,-170 80,-120 -120,-110","#c4874c")}
+          <g id="${p}-h">${P("100,-170 160,-300 200,-290 160,-150","#b0743e")}${P("150,-310 240,-320 230,-270 170,-270","#b0743e")}<circle cx="200" cy="-298" r="7" fill="#1a110d"/>
+          <g stroke="#6e4730" stroke-width="9" stroke-linecap="round" fill="none"><path d="M170,-310 L150,-390 M160,-350 L120,-370"/><path d="M190,-315 L210,-400 M204,-360 L240,-380"/></g></g></g>`;
+      }
+      function merak(p) {
+        let fan = ""; for (let i = 0; i < 9; i++) { const a = -Math.PI + 0.15 + i * (Math.PI - 0.3) / 8, x = Math.cos(a) * 230, y = Math.sin(a) * 230;
+          fan += `<line x1="0" y1="-40" x2="${x.toFixed(1)}" y2="${(y-40).toFixed(1)}" stroke="#2f7f4a" stroke-width="18"/><circle cx="${x.toFixed(1)}" cy="${(y-40).toFixed(1)}" r="34" fill="#3fa36a"/><circle cx="${x.toFixed(1)}" cy="${(y-40).toFixed(1)}" r="16" fill="#1d3f8a"/><circle cx="${x.toFixed(1)}" cy="${(y-40).toFixed(1)}" r="7" fill="#f2c26b"/>`; }
+        return `<g id="${p}"><g id="${p}-fan">${fan}</g>
+          ${P("-40,40 40,40 34,-60 0,-90 -34,-60","#1f4fa8")}${P("0,-90 34,-60 40,40 0,40","#183f88")}
+          ${P("-10,-80 10,-80 14,-170 -6,-170","#1f4fa8")}${P("-6,-170 14,-170 40,-158 8,-150","#1f4fa8")}<circle cx="6" cy="-162" r="5" fill="#fffaf3"/>
+          <line x1="-14" y1="40" x2="-14" y2="100" stroke="#7a6352" stroke-width="7"/><line x1="14" y1="40" x2="14" y2="100" stroke="#7a6352" stroke-width="7"/></g>`;
+      }
+      function fence(y) {
+        let f = `<rect x="0" y="${y}" width="1080" height="22" fill="#8a5a36"/><rect x="0" y="${y+70}" width="1080" height="22" fill="#8a5a36"/>`;
+        for (let x = 30; x < 1080; x += 170) f += `<rect x="${x}" y="${y-40}" width="26" height="190" fill="#6e4730"/>`;
+        return f;
+      }
+
+      /* ---------- EP2: props ---------- */
+      function untaDuduk(p) {
+        return `<g id="${p}">
+          ${P("-250,110 -150,96 -60,104 -70,130 -240,130","#a8763f")}${P("40,104 190,100 230,126 50,130","#a8763f")}
+          ${P("-260,110 -230,-30 -150,-160 -60,-60 20,-180 120,-70 190,20 200,112 -260,112","#c9965c")}
+          ${P("-60,-60 20,-180 120,-70 190,20 200,112 -20,112","#b7844c")}
+          <g id="${p}-neck">${P("170,10 250,-280 320,-280 270,30","#c9965c")}${P("250,-280 320,-280 270,30 252,-30","#b7844c")}
+          <g>${P("240,-320 390,-340 410,-270 320,-250 250,-260","#c9965c")}${P("320,-330 390,-340 410,-270 320,-250","#b7844c")}
+            ${P("260,-320 270,-370 288,-322","#9a6b3a")}<circle id="${p}-eye" cx="340" cy="-308" r="11" fill="#1a110d"/>
+            ${P("350,-265 412,-272 406,-248 354,-246","#a8763f")}</g></g></g>`;
+      }
+      function pelana(p, y = -400, x = 20) {
+        return `<g id="${p}"><circle id="${p}-g" cx="${x}" cy="${y-60}" r="300" fill="url(#g-nur)"/>
+          ${P(`${x-120},${y+40} ${x+120},${y+40} ${x+100},${y+110} ${x-100},${y+110}`,"#2f7f7a")}
+          ${P(`${x-80},${y+10} ${x+80},${y+10} ${x+60},${y+42} ${x-60},${y+42}`,"#e0761f")}
+          <path d="M${x+110},${y+60} q90,150 190,90" stroke="#5a3a26" stroke-width="10" fill="none" id="${p}-rein"/></g>`;
+      }
+      function kuda(p) {
+        const leg = (x) => `<rect x="${x}" y="-80" width="22" height="190" fill="#4a2f1e"/>`;
+        return `<g id="${p}">${leg(-120)}${leg(-70)}${leg(70)}${leg(110)}
+          ${P("-160,-190 140,-200 160,-70 -160,-60","#6e4128")}${P("-160,-190 140,-200 100,-140 -140,-130","#83502f")}
+          ${P("-160,-170 -200,-60 -180,-40 -150,-140","#2b1d14")}
+          <g id="${p}-h">${P("110,-200 170,-360 220,-350 170,-170","#6e4128")}${P("160,-380 270,-380 280,-320 180,-320","#6e4128")}
+            ${P("120,-200 150,-370 170,-360 140,-190","#2b1d14")}${P("170,-380 176,-420 190,-378","#4a2f1e")}<circle cx="212" cy="-360" r="8" fill="#1a110d"/></g></g>`;
+      }
+      function rumah(x, y, w, h, id) {
+        return `${P(`${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}`,"#b0703f")}${P(`${x+w*0.6},${y} ${x+w},${y} ${x+w},${y+h} ${x+w*0.6},${y+h}`,"#9a5f33")}
+          ${P(`${x-10},${y} ${x+w+10},${y} ${x+w+10},${y+22} ${x-10},${y+22}`,"#8a5230")}
+          <rect x="${x+w*0.3}" y="${y+h-170}" width="${w*0.3}" height="170" fill="#3a2316"/>
+          <rect id="${id}" x="${x+w*0.3}" y="${y+h-170}" width="${w*0.3}" height="170" fill="#7a4524"/>
+          <rect x="${x+w*0.68}" y="${y+50}" width="50" height="50" fill="#3a2316"/>`;
+      }
+      function kurma(x, h, s = 1) {
+        let lv = ""; for (let i = 0; i < 7; i++) { const a = -Math.PI + i * Math.PI / 6, ex = x + Math.cos(a) * 170 * s, ey = h + Math.sin(a) * 90 * s + 60 * s;
+          lv += `<path d="M${x},${h} Q${(x + ex) / 2},${h - 60 * s} ${ex.toFixed(0)},${ey.toFixed(0)}" stroke="#3f6b2c" stroke-width="${26 * s}" fill="none" stroke-linecap="round"/>`; }
+        return `<rect x="${x - 14 * s}" y="${h}" width="${28 * s}" height="${1200}" fill="#5d3a1f"/>${lv}<g fill="#8a3a1a"><circle cx="${x - 20}" cy="${h + 30}" r="${12 * s}"/><circle cx="${x + 18}" cy="${h + 34}" r="${12 * s}"/></g>`;
+      }
+      function bgMadinah(p) {
+        return `<rect width="1080" height="1920" fill="url(#g-dusk2)"/>
+          <circle cx="780" cy="560" r="300" fill="url(#g-sun)"/><circle cx="780" cy="560" r="90" fill="#fff0c0"/>
+          <g id="${p}-far">${P("-200,1000 200,930 600,980 1000,920 1400,980 1400,1300 -200,1300","#d9a56e")}
+            ${kurma(140, 640, .8)}${kurma(980, 600, .9)}</g>
+          <g id="${p}-near">${rumah(-120, 760, 420, 460, p + "-d1")}${rumah(820, 720, 420, 500, p + "-d2")}</g>
+          ${P("0,1180 1080,1160 1080,1920 0,1920","#c98f58")}${P("0,1180 1080,1160 1080,1200 0,1220","#b57b46")}
+          ${P("0,1500 540,1440 1080,1500 1080,1920 0,1920","#b88050")}`;
+      }
+      function hand(id, flip) {
+        return `<g id="${id}"><g transform="${flip ? "scale(-1,1)" : ""}">
+          ${P("-500,-40 -40,-70 -30,40 -500,60","#f3efe6")}${P("-500,10 -40,0 -30,40 -500,60","#ddd6c8")}
+          ${P("-50,-80 60,-90 90,-40 70,40 -40,50","#c99067")}${P("40,-60 120,-50 110,-20 50,-24","#c99067")}</g></g>`;
+      }
+      function mirbad() {
+        let d = ""; for (let i = 0; i < 46; i++) { const x = 120 + (i * 97) % 840, y = 1260 + ((i * 53) % 220); d += `<ellipse cx="${x}" cy="${y}" rx="16" ry="11" fill="${i % 3 ? "#6e2f1a" : "#8a3a1a"}"/>`; }
+        return `${P("60,1230 1020,1230 1080,1520 0,1520","#d9b878")}${P("60,1230 1020,1230 1030,1260 50,1260","#c9a35f")}
+          <g stroke="#b8945a" stroke-width="4" opacity=".6">${[1300,1360,1420,1480].map(y => `<line x1="20" y1="${y}" x2="1060" y2="${y}"/>`).join("")}</g>${d}`;
+      }
+      function dust(id, x, y) {
+        return `<g id="${id}">${Array.from({ length: 8 }, (_, i) => `<circle cx="${x + Math.cos(i * 0.8) * 160}" cy="${y - Math.abs(Math.sin(i * 0.8)) * 60}" r="${30 + (i % 3) * 14}" fill="#e8cfa0" opacity="0"/>`).join("")}</g>`;
+      }
+      function masjidAwal() {
+        let cols = ""; for (let x = 160; x <= 920; x += 110) cols += `<rect x="${x - 14}" y="900" width="28" height="360" fill="#7a4b2a"/>`;
+        return `${P("100,900 980,900 1000,860 80,860","#6f8f3a")}${P("80,860 1000,860 960,820 120,820","#5f7f30")}${cols}
+          ${P("80,1260 1000,1260 1000,1290 80,1290","#c7a46a")}`;
+      }
+      function masjidNabawi() {
+        const minar = (x) => `<rect x="${x - 24}" y="560" width="48" height="720" fill="#f6efe6"/><rect x="${x - 34}" y="760" width="68" height="20" fill="#e3d6c0"/><rect x="${x - 34}" y="1000" width="68" height="20" fill="#e3d6c0"/>${P(`${x - 26},560 ${x},470 ${x + 26},560`, "#e0b84a")}`;
+        let arch = ""; for (let x = 230; x <= 830; x += 100) arch += `<path d="M${x},1270 v-110 a30,30 0 0 1 60,0 v110 z" fill="#d9cbb2"/>`;
+        return `${minar(110)}${minar(970)}
+          <rect x="180" y="1000" width="720" height="280" fill="#f6efe6"/>${P("540,1000 900,1000 900,1280 540,1280","#000",'opacity=".06"')}${arch}
+          <rect x="430" y="860" width="220" height="140" fill="#f6efe6"/>
+          <g id="dome"><path d="M410,870 a130,150 0 0 1 260,0 z" fill="#2f8f5a"/><path d="M540,720 a130,150 0 0 1 130,150 h-130 z" fill="#257a4b"/>
+          <rect x="534" y="640" width="12" height="80" fill="#e0b84a"/><path d="M528,650 a14,14 0 1 0 24,-6 a10,10 0 1 1 -24,6" fill="#e0b84a"/></g>`;
+      }
+
+      /* ---------- scenes ---------- */
+      const SCENES = [
+        { id: "s1", svg: () => `${bgPadang("p1")}${fence(1240)}
+            <g transform="translate(600,1230) scale(.82)"><g id="u1w"><g id="u1f">${unta("u1")}</g></g></g>
+            <g transform="translate(270,1150) scale(.95)"><g id="d1w">${charSVG("d1","daus")}</g></g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>`,
+          html: `<div class="chip" id="s1-chip">PERKAMPUNGAN AL-HIJRAH</div>` },
+        { id: "s2", svg: () => `${bgPadang("p2")}
+            <g transform="translate(560,1000) scale(.55)">${unta("u2")}</g>${fence(1180)}
+            <g transform="translate(290,1110) scale(.85)"><g id="a2w">${charSVG("a2","amir")}</g></g>
+            <g transform="translate(800,1110) scale(.85)">${charSVG("d2","daus")}</g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>` },
+        { id: "s3", svg: () => `<rect width="1080" height="1920" fill="url(#g-gal)"/>
+            <circle cx="540" cy="760" r="520" fill="url(#g-nur)" opacity=".35"/>
+            ${P("0,1240 1080,1220 1080,1920 0,1920","#2b1d14")}
+            <g id="s3-u"><g transform="translate(0,1230) scale(.6)">${unta("u3")}${pelana("pl3")}</g></g>`,
+          html: `<div class="gal" id="s3-t" style="top:470px"><div class="eb">BORAK HADIS · EP 2</div><div class="h" style="font-size:150px">UNTA YANG<br><span style="color:#ffc06a">TAHU JALAN</span></div>
+            <div class="eb" style="margin-top:30px;color:#b39c88;letter-spacing:.06em">HR. Bukhari 3906 · Sirah Ibn Hisyam</div></div>` },
+        { id: "s4", svg: () => `<rect width="1080" height="1920" fill="#f1dfbf"/>
+            <g opacity=".25" stroke="#b39270" stroke-width="3" fill="none"><path d="M0,400 Q300,360 540,420 T1080,380"/><path d="M0,900 Q340,860 600,930 T1080,880"/><path d="M0,1500 Q300,1450 560,1520 T1080,1470"/></g>
+            <path id="s4-path" d="M300,1560 C360,1300 520,1020 650,700 C680,600 700,520 740,430" stroke="#e0761f" stroke-width="14" stroke-dasharray="34 22" fill="none" stroke-linecap="round"/>
+            <path id="s4-mask" d="M300,1560 C360,1300 520,1020 650,700 C680,600 700,520 740,430" stroke="#f1dfbf" stroke-width="22" fill="none" stroke-dasharray="1400" stroke-dashoffset="0"/>
+            <circle cx="300" cy="1560" r="28" fill="#2b1d14"/><circle cx="650" cy="700" r="28" fill="#2f7f7a"/><circle cx="740" cy="430" r="34" fill="#e0761f"/>
+            <g id="s4-mq" transform="translate(780,700)">${P("-50,0 50,0 50,-60 -50,-60","#f6efe6")}<path d="M-30,-60 a30,34 0 0 1 60,0 z" fill="#2f7f7a"/><rect x="-62" y="-110" width="14" height="110" fill="#f6efe6"/></g>
+            <g id="s4-u"><g transform="scale(.22)">${unta("u4")}${pelana("pl4")}</g></g>`,
+          html: `<div class="lab" id="s4-l1" style="left:300px;top:1610px">MAKKAH</div><div class="lab" id="s4-l2" style="left:520px;top:670px">QUBA</div>
+                 <div class="lab" id="s4-l3" style="left:740px;top:330px">MADINAH</div>
+                 <div class="tag teal" id="s4-tag" style="left:110px;top:840px"><div class="p">10 MALAM</div><div class="l">DI QUBA</div></div>` },
+        { id: "s5", svg: () => `${bgMadinah("m5")}
+            <g transform="translate(470,1250) scale(.85)"><g id="u5b">${unta("u5")}${pelana("pl5")}</g></g>
+            <g transform="translate(300,1020)">${hand("h5a", false)}</g><g transform="translate(790,940)">${hand("h5b", true)}</g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>`,
+          html: `<div class="tag" id="s5-b1" style="left:40px;top:300px"><div class="l" style="font-size:44px">SINGGAH RUMAH KAMI!</div></div>
+                 <div class="tag teal" id="s5-b2" style="left:470px;top:470px"><div class="l" style="font-size:44px">SINI, YA RASULULLAH!</div></div>
+                 <div class="chip" id="s5-chip">MADINAH · ORANG ANSAR</div>` },
+        { id: "s6", svg: () => `${bgPadang("p6")}<g transform="translate(540,1180) scale(1.55)">${charSVG("d6","daus")}</g><rect width="1080" height="1920" fill="url(#g-vig)"/>` },
+        { id: "s7", svg: () => `<rect width="1080" height="1920" fill="#1e1411"/>
+            <circle id="s7-g" cx="540" cy="760" r="620" fill="url(#g-nur)" opacity=".5"/>
+            <path id="s7-rein" d="M380,260 C460,420 620,460 700,620" stroke="#8a5a36" stroke-width="14" fill="none" stroke-linecap="round"/>`,
+          html: `<div class="gal" id="s7-q" style="top:600px"><div class="h" style="font-size:118px">“BIARKAN DIA,<br><span style="color:#ffc06a">DIA DIPERINTAH.”</span></div>
+            <div class="eb" style="margin-top:34px;color:#b39c88">SIRAH IBN HISYAM</div></div>` },
+        { id: "s8", svg: () => `${bgMadinah("m8")}
+            <g id="s8-sh" fill="#5a3418" opacity=".35">${[120, 300, 820, 980].map((x, i) => `<g transform="translate(${x},${1560 + (i % 2) * 70}) rotate(-12)"><ellipse cx="0" cy="0" rx="40" ry="26"/><path d="M-60,30 Q0,10 60,30 L90,300 L-90,300 Z"/></g>`).join("")}</g>
+            <g transform="translate(470,1250) scale(.85)"><g id="u8b">${unta("u8")}${pelana("pl8")}</g></g>`,
+          html: `<div class="chip" id="s8-chip">TALI DILEPAS</div>` },
+        { id: "s9", svg: () => `${bgMadinah("m9")}${mirbad()}
+            <g transform="translate(470,1200) scale(.85)"><g id="u9s">${unta("u9")}${pelana("pl9")}</g><g id="u9k" opacity="0">${untaDuduk("u9d")}${pelana("pl9d",-160)}</g></g>
+            ${dust("s9-dust", 470, 1290)}`,
+          html: `<div class="lab" id="s9-l1" style="left:540px;top:230px;font-size:42px;white-space:nowrap">MIRBAD · TEMPAT JEMUR KURMA</div>
+                 <div class="lab" id="s9-l2" style="left:540px;top:320px;font-size:36px;white-space:nowrap;background:#2f7f7a">MILIK SAHL &amp; SUHAIL, ANAK YATIM</div>
+                 <div class="tag" id="s9-tag" style="left:620px;top:1570px"><div class="l">HR. BUKHARI 3906</div></div>` },
+        { id: "s10", svg: () => `<rect width="1080" height="1920" fill="url(#g-dusk2)"/><circle cx="540" cy="760" r="560" fill="url(#g-nur)" opacity=".45"/>
+            ${P("0,1270 1080,1260 1080,1920 0,1920","#e8d9b8")}
+            <g id="s10-a">${mirbad()}<g transform="translate(470,1310) scale(.85)">${untaDuduk("u10")}</g></g>
+            <g id="s10-b" opacity="0">${masjidAwal()}</g>
+            <g id="s10-c" opacity="0">${masjidNabawi()}</g>
+            <rect id="s10-fl" width="1080" height="1920" fill="#fffaf0" opacity="0"/>`,
+          html: `<div class="gal" id="s10-t" style="top:230px"><div class="eb" style="color:#2b1d14">SEKARANG</div><div class="h">MASJID NABAWI</div></div>` },
+        { id: "s11", svg: () => `${bgPadang("p11")}${fence(1180)}
+            <g transform="translate(540,1180) scale(.55)"><g id="u11s">${unta("u11")}</g><g id="u11k" opacity="0">${untaDuduk("u11d")}</g></g>
+            <g transform="translate(220,1150) scale(.8)">${charSVG("a11","amir")}</g>
+            <g transform="translate(860,1150) scale(.8)"><g id="d11j">${charSVG("d11","daus")}</g></g>
+            <rect width="1080" height="1920" fill="url(#g-vig)"/>` },
+        { id: "s12", svg: () => `${bgPadang("p12")}${fence(1190)}
+            <g transform="translate(250,1140) scale(.5)"><g id="z1">${unta("z1c")}</g></g>
+            <g transform="translate(800,1150) scale(.62)"><g id="z2">${kuda("z2c")}</g></g>
+            <g transform="translate(560,1040) scale(.55)"><g id="z3">${rusa("z3c")}</g></g>
+            <g transform="translate(900,900) scale(.5)"><g id="z4">${merak("z4c")}</g></g>
+            <g transform="translate(420,1230) scale(.7)"><g id="z5">${kambing("z5c")}</g></g>
+            <g transform="translate(680,1240) scale(.7)"><g id="z6">${arnab("z6c")}</g></g>`,
+          html: `<div class="cta" style="top:120px"><div class="eb" id="s12-eb" style="color:#2b1d14">JOM DATANG KE</div>
+              <h1 id="s12-h" style="color:#2b1d14;text-shadow:0 6px 0 #fffaf3">PERKAMPUNGAN<br><span style="color:#e0761f">AL-HIJRAH</span></h1>
+              <div class="eb" id="s12-sub" style="margin-top:20px;color:#2b1d14;font-size:42px;letter-spacing:.02em">Tengok unta &amp; binatang lain</div></div>
+            <div class="wa" id="s12-wa" style="top:1560px;font-size:46px;flex-direction:column;height:190px;border-radius:40px">Lenggeng, Seremban<span style="font-size:36px;font-weight:700">Buka 9 pagi – 6 petang</span></div>
+            <div style="position:absolute;left:0;right:0;top:1800px;text-align:center;font-family:var(--font-mono);font-size:28px;color:#2b1d14" id="s12-src">Sumber: HR. Bukhari 3906, 3905 · Sirah Ibn Hisyam</div>` },
+      ];
+
+      /* ---------- build DOM ---------- */
+      const root = document.getElementById("root");
+      let html = "";
+      SCENES.forEach((s) => {
+        html += `<div class="clip scene" id="${s.id}" data-start="${S(s.id)}" data-duration="${SD(s.id)}" data-track-index="0"><div class="cam" id="${s.id}-cam"><svg class="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">${s.svg()}</svg>${s.html || ""}</div></div>`;
+      });
+      const CAPS = TIMING.caps.filter(c => !(c.t0 >= LN.L8.start - 0.1 && c.t0 < LN.L8.end));
+      CAPS.forEach((c, i) => {
+        html += `<div class="clip cap" id="cap${i}" data-start="${c.t0}" data-duration="${(c.t1 - c.t0).toFixed(3)}" data-track-index="1"><div class="who">${c.who}</div><div class="txt">${c.html}</div></div>`;
+      });
+      const T = TIMING.total;
+      const DUR = { camel:1.6, goat:1.2, peacock:1.2, pop:0.5, whoosh:0.7, chime:2.0, crowd:5.0, bells:5.0, kneel:2.0, shimmer:3.0, wind:6.0, scribble:1.5, door:1.0, neigh:1.5, rise:1.8, gong:1.5, laugh:2.0 };
+      const sf = (k, t, v, d) => [`sfx/${k}.${k==="whoosh"||k==="chime"?"wav":"mp3"}`, Math.max(0, t), Math.min(d ?? DUR[k], DUR[k]), v];
+      const AUD = [
+        ...(TIMING.estimate ? [] : TIMING.lines.map(l => [`vo/${l.id}.mp3`, l.start, l.end - l.start + 0.05, 1.0])),
+        ["sfx/music_bed.mp3", 0, Math.min(S("s7") + 0.2, 72), 0.15],
+        ["sfx/music_bed.mp3", S("s8"), Math.min(T - S("s8"), 40), 0.13],
+        ...["s1","s2","s6","s11","s12"].map(id => ["sfx/birds_loop.mp3", S(id), Math.min(SD(id), 22), 0.28]),
+        sf("camel", S("s1") + 0.6, 0.7), sf("bells", S("s1"), 0.35, SD("s1")), sf("pop", S("s1") + 0.2, 0.5),
+        sf("whoosh", S("s2") - 0.2, 0.45), sf("pop", S("s2") + 0.3, 0.35),
+        sf("gong", S("s3") - 0.05, 0.7), sf("bells", S("s3"), 0.35, SD("s3")),
+        sf("whoosh", S("s4") - 0.2, 0.45), sf("scribble", S("s4") + 0.2, 0.55), sf("pop", EV.quba, 0.55), sf("pop", EV.quba + 0.35, 0.45), sf("scribble", EV.quba + 1.2, 0.45), sf("pop", EV.madinah, 0.55),
+        sf("crowd", S("s5") + 0.1, 0.5, SD("s5")), sf("bells", S("s5"), 0.3, SD("s5")), sf("door", S("s5") + 0.3, 0.6), sf("door", S("s5") + 0.9, 0.5),
+        sf("whoosh", EV.berebut - 0.15, 0.4), sf("pop", EV.singgah, 0.55), sf("pop", EV.singgah + 0.9, 0.55),
+        sf("whoosh", S("s6") - 0.15, 0.5), sf("pop", S("s6") + 0.25, 0.4),
+        sf("shimmer", S("s7") + 0.1, 0.55), sf("wind", S("s7"), 0.3, SD("s7")), sf("shimmer", LN.L8.start - 0.2, 0.5),
+        sf("bells", S("s8"), 0.45, SD("s8")), sf("wind", S("s8"), 0.25, SD("s8")), sf("crowd", S("s8") + 0.4, 0.15, SD("s8") - 0.4),
+        sf("bells", S("s9"), 0.4, EV.duduk - S("s9")), sf("kneel", EV.duduk - 0.1, 0.85), sf("camel", EV.duduk + 0.9, 0.5), sf("pop", S("s9") + 0.4, 0.45), sf("pop", S("s9") + 0.8, 0.45), sf("pop", LN.L12.start, 0.4),
+        sf("rise", S("s10") + 0.2, 0.55), sf("shimmer", EV.masjid - 0.3, 0.55), sf("wind", S("s10"), 0.25, SD("s10")),
+        sf("whoosh", S("s11") - 0.2, 0.45), sf("kneel", S("s11") + 0.5, 0.6), sf("laugh", LN.L16.end - 0.3, 0.5),
+        sf("whoosh", S("s12") - 0.2, 0.45), sf("pop", S("s12") + 0.3, 0.5),
+        sf("camel", EV.unta17, 0.6), sf("pop", EV.unta17, 0.4), sf("neigh", EV.kuda, 0.6), sf("pop", EV.kuda, 0.4), sf("pop", EV.rusa, 0.45),
+        sf("peacock", EV.merak, 0.55), sf("pop", EV.merak, 0.4), sf("goat", EV.macam + 0.2, 0.6), sf("pop", EV.macam, 0.4), sf("pop", EV.macam + 0.3, 0.4),
+        sf("chime", LN.L18.start, 0.4), sf("pop", LN.L18.start + 0.1, 0.5),
+      ];
+      AUD.forEach(([src, t, d, v], i) => { html += `<audio id="au${i}" class="clip" src="${src}" data-start="${t.toFixed(3)}" data-duration="${d.toFixed(3)}" data-volume="${v}" data-track-index="${2 + (i % 4)}"></audio>`; });
+      root.innerHTML = html;
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true });
+      const blink = (p, times) => times.forEach(t => { tl.to(`#${p}-eyes`, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06 }, t); tl.to(`#${p}-eyes`, { scaleY: 1, duration: 0.08 }, t + 0.07); });
+      const flap = (p, a, b) => { let k = 0; for (let t = a; t < b - 0.05; t += 0.11, k++) { const open = k % 2 === 0 && k % 7 !== 6; tl.set(`#${p}-mo`, { opacity: open ? 1 : 0 }, t); } tl.set(`#${p}-mo`, { opacity: 0 }, b); };
+      const cam = (id, from, to, origin = "50% 45%") => tl.fromTo(`#${id}-cam`, { scale: from }, { scale: to, duration: SD(id), ease: "none", transformOrigin: origin }, S(id));
+      const pop = (sel, t) => tl.from(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.35, ease: "back.out(2.6)" }, t);
+      const rep = (d, p) => Math.max(1, Math.floor(d / p));
+      const walk = (p, s, d) => { // kaki & leher unta bergoyang
+        tl.fromTo(`#${p}-neck`, { rotation: -3, transformOrigin: "60% 95%" }, { rotation: 4, duration: 0.45, yoyo: true, repeat: rep(d, 0.45), ease: "sine.inOut" }, s); };
+      const glow = (p, s, d) => tl.fromTo(`#${p}-g`, { scale: 0.94, transformOrigin: "50% 50%" }, { scale: 1.08, duration: 0.9, yoyo: true, repeat: rep(d, 0.9), ease: "sine.inOut" }, s);
+
+      CAPS.forEach((c, i) => tl.from(`#cap${i} .txt`, { scale: 0.72, opacity: 0, duration: 0.16, ease: "back.out(2.4)" }, c.t0));
+      const MOUTH = { L1: "d1", L2: "a2", L6: "d6", L15: "a11", L16: "d11" };
+      Object.entries(MOUTH).forEach(([l, m]) => flap(m, LN[l].start, LN[l].end));
+
+      // S1 hook: unta jalan ikut suka
+      { const s = S("s1"), d = SD("s1");
+        tl.fromTo("#u1w", { x: 60 }, { x: -80, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: rep(d, 0.9) }, s);
+        [0.9, 2.7].forEach(o => { tl.to("#u1f", { scaleX: -1, transformOrigin: "50% 50%", duration: 0.15 }, s + o); });
+        [1.8].forEach(o => { tl.to("#u1f", { scaleX: 1, duration: 0.15 }, s + o); });
+        tl.fromTo("#d1w", { x: 40 }, { x: -30, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: rep(d, 0.9) }, s + 0.15);
+        tl.fromTo("#u1-jaw", { y: 0 }, { y: 10, duration: 0.18, yoyo: true, repeat: rep(d, 0.18) }, s);
+        tl.to("#d1-brows", { y: 12, duration: 0.2 }, s + 0.1);
+        walk("u1", s, d); pop("#s1-chip", s + 0.2);
+        cam("s1", 1, 1.08, "40% 50%"); }
+
+      // S2 Amir masuk
+      { const s = S("s2"), d = SD("s2");
+        tl.from("#a2w", { x: -600, duration: 0.45, ease: "back.out(1.4)" }, s);
+        tl.to("#a2-brows", { y: -12, duration: 0.2, yoyo: true, repeat: 1 }, s + 0.7);
+        tl.to("#d2-head", { rotation: -8, transformOrigin: "50% 95%", duration: 0.3 }, s + 0.4);
+        blink("a2", [s + 1.9]); blink("d2", [s + 2.6]); walk("u2", s, d);
+        cam("s2", 1, 1.05); }
+
+      // S3 tajuk
+      { const s = S("s3"), d = SD("s3");
+        tl.fromTo("#s3-u", { x: -300 }, { x: 1300, duration: d + 0.4, ease: "none" }, s);
+        walk("u3", s, d); glow("pl3", s, d);
+        tl.from("#s3-t .h", { scale: 0.7, opacity: 0, duration: 0.45, ease: "back.out(2)" }, s + 0.1);
+        tl.from("#s3-t .eb", { opacity: 0, y: 20, duration: 0.3, stagger: 0.2 }, s); }
+
+      // S4 peta
+      { const s = S("s4"), d = SD("s4"), q = EV.quba, m = EV.madinah;
+        tl.fromTo("#s4-mask", { strokeDashoffset: 0 }, { strokeDashoffset: -760, duration: q - s, ease: "none" }, s);
+        tl.to("#s4-mask", { strokeDashoffset: -1400, duration: Math.max(0.5, m - q - 0.6), ease: "power1.inOut" }, q + 0.6);
+        tl.fromTo("#s4-u", { x: 300, y: 1540 }, { x: 650, y: 680, duration: q - s, ease: "none" }, s);
+        tl.to("#s4-u", { x: 740, y: 410, duration: Math.max(0.5, m - q - 0.6), ease: "power1.inOut" }, q + 0.6);
+        walk("u4", s, d); glow("pl4", s, d);
+        pop("#s4-l1", s + 0.1); pop("#s4-l2", q); pop("#s4-mq", q + 0.1); pop("#s4-tag", q + 0.35); pop("#s4-l3", m);
+        cam("s4", 1, 1.06, "60% 40%"); }
+
+      // S5 Madinah: Ansar berebut
+      { const s = S("s5"), d = SD("s5");
+        tl.fromTo("#m5-far", { x: 60 }, { x: -60, duration: d, ease: "none" }, s);
+        tl.fromTo("#m5-near", { x: 120 }, { x: -120, duration: d, ease: "none" }, s);
+        tl.to(["#m5-d1", "#m5-d2"], { scaleX: 0.08, transformOrigin: "0% 50%", duration: 0.35, stagger: 0.6 }, s + 0.3);
+        tl.fromTo("#u5b", { y: 0 }, { y: -8, duration: 0.22, yoyo: true, repeat: rep(d, 0.22) }, s);
+        walk("u5", s, d); glow("pl5", s, d);
+        tl.fromTo("#h5a", { x: -420 }, { x: 0, duration: 0.35, ease: "back.out(1.6)" }, EV.berebut - 0.1);
+        tl.fromTo("#h5b", { x: 420 }, { x: 0, duration: 0.35, ease: "back.out(1.6)" }, EV.berebut + 0.2);
+        tl.to(["#h5a", "#h5b"], { y: -14, duration: 0.12, yoyo: true, repeat: 7 }, EV.berebut + 0.5);
+        pop("#s5-b1", EV.singgah); pop("#s5-b2", EV.singgah + 0.9); pop("#s5-chip", s + 0.15);
+        cam("s5", 1.04, 1); }
+
+      // S6 Daus tanya
+      { const s = S("s6");
+        tl.fromTo("#s6-cam", { scale: 1 }, { scale: 1.22, duration: 0.22, ease: "power3.out", transformOrigin: "50% 40%" }, s);
+        tl.to("#d6-brows", { y: -14, duration: 0.15 }, s + 0.1);
+        tl.set("#d6-weyes", { opacity: 1 }, s + 0.1); tl.set("#d6-ew", { opacity: 0 }, s + 0.1);
+        tl.to("#d6-head", { rotation: -6, transformOrigin: "50% 95%", duration: 0.25, yoyo: true, repeat: 3 }, s + 0.3); }
+
+      // S7 "Biarkan dia"
+      { const s = S("s7"), d = SD("s7");
+        tl.fromTo("#s7-g", { scale: 0.85, opacity: 0.3, transformOrigin: "50% 50%" }, { scale: 1.1, opacity: 0.6, duration: d, ease: "sine.inOut" }, s);
+        tl.fromTo("#s7-rein", { y: -200, rotation: -10, opacity: 1, transformOrigin: "50% 0%" }, { y: 900, rotation: 25, opacity: 0.6, duration: d, ease: "power1.in" }, s);
+        tl.from("#s7-q .h", { opacity: 0, letterSpacing: "0.12em", duration: 0.8, ease: "power2.out" }, LN.L8.start - 0.1);
+        tl.from("#s7-q .eb", { opacity: 0, duration: 0.5 }, LN.L8.start + 0.6);
+        tl.set("#s7-q", { opacity: 0 }, s); tl.set("#s7-q", { opacity: 1 }, LN.L8.start - 0.1);
+        cam("s7", 1, 1.05); }
+
+      // S8 unta jalan sendiri
+      { const s = S("s8"), d = SD("s8");
+        tl.fromTo("#m8-far", { x: 80 }, { x: -80, duration: d, ease: "none" }, s);
+        tl.fromTo("#m8-near", { x: 200 }, { x: -200, duration: d, ease: "none" }, s);
+        tl.fromTo("#s8-sh", { x: 0 }, { x: -60, duration: d, ease: "none" }, s);
+        tl.fromTo("#u8b", { y: 0 }, { y: -8, duration: 0.25, yoyo: true, repeat: rep(d, 0.25) }, s);
+        tl.to("#u8-head", { rotation: -10, transformOrigin: "20% 80%", duration: 0.3, yoyo: true, repeat: 1 }, s + 1.2);
+        tl.to("#pl8-rein", { rotation: 8, transformOrigin: "0% 0%", duration: 0.5, yoyo: true, repeat: rep(d, 0.5) }, s);
+        walk("u8", s, d); glow("pl8", s, d); pop("#s8-chip", s + 0.2);
+        cam("s8", 1, 1.06); }
+
+      // S9 berlutut di mirbad
+      { const s = S("s9"), d = SD("s9"), k = EV.duduk;
+        tl.fromTo("#u9s", { x: -700 }, { x: 0, duration: Math.max(0.6, k - s - 0.3), ease: "power1.out" }, s);
+        tl.fromTo("#u9s", { y: 0 }, { y: -8, duration: 0.25, yoyo: true, repeat: rep(k - s, 0.25) }, s);
+        walk("u9", s, k - s); glow("pl9", s, k - s);
+        tl.to("#u9s", { y: 120, opacity: 0, duration: 0.3, ease: "power2.in" }, k - 0.15);
+        tl.to("#u9k", { opacity: 1, duration: 0.2 }, k);
+        tl.fromTo("#u9k", { y: -40 }, { y: 0, duration: 0.35, ease: "bounce.out" }, k);
+        tl.fromTo("#s9-dust circle", { opacity: 0.85, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.6, y: -50, duration: 0.8, stagger: 0.03 }, k + 0.1);
+        glow("pl9d", k, s + d - k);
+        tl.to("#s9-cam", { y: 8, duration: 0.05, yoyo: true, repeat: 5 }, k + 0.1);
+        pop("#s9-l1", s + 0.4); pop("#s9-l2", s + 0.8); pop("#s9-tag", LN.L12.start);
+        cam("s9", 1, 1.07, "45% 70%"); }
+
+      // S10 jadi Masjid Nabawi
+      { const s = S("s10"), d = SD("s10"), m = EV.masjid;
+        const b = s + Math.max(0.5, (m - s) * 0.45);
+        [b, m - 0.05].forEach(t => { tl.to("#s10-fl", { opacity: 0.95, duration: 0.08 }, t - 0.08); tl.to("#s10-fl", { opacity: 0, duration: 0.3 }, t); });
+        tl.set("#s10-a", { opacity: 0 }, b); tl.set("#s10-b", { opacity: 1 }, b);
+        tl.set("#s10-b", { opacity: 0 }, m - 0.05); tl.set("#s10-c", { opacity: 1 }, m - 0.05);
+        tl.from("#dome", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.5, ease: "back.out(1.6)" }, m);
+        tl.from("#s10-t", { opacity: 0, y: -40, duration: 0.5, ease: "back.out(1.6)" }, m + 0.2);
+        tl.set("#s10-t", { opacity: 0 }, s); tl.set("#s10-t", { opacity: 1 }, m + 0.2);
+        cam("s10", 1.1, 1, "50% 40%"); }
+
+      // S11 pengajaran
+      { const s = S("s11"), d = SD("s11");
+        tl.to("#u11s", { opacity: 0, y: 60, duration: 0.25 }, s + 0.5); tl.to("#u11k", { opacity: 1, duration: 0.2 }, s + 0.55);
+        tl.to("#d11j", { y: -60, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, s + 0.6);
+        tl.set("#d11-weyes", { opacity: 1 }, s + 0.6); tl.set("#d11-ew", { opacity: 0 }, s + 0.6);
+        tl.set("#d11-weyes", { opacity: 0 }, s + 1.6); tl.set("#d11-ew", { opacity: 1 }, s + 1.6);
+        tl.set("#d11-mc", { opacity: 0 }, LN.L16.end); tl.set("#d11-ms", { opacity: 1 }, LN.L16.end);
+        tl.set("#a11-mc", { opacity: 0 }, LN.L16.end); tl.set("#a11-ms", { opacity: 1 }, LN.L16.end);
+        tl.to("#a11-head", { rotation: 5, transformOrigin: "50% 95%", duration: 0.25, yoyo: true, repeat: 3 }, LN.L15.start + 0.4);
+        blink("a11", [s + 2.2]); blink("d11", [s + 3.4]);
+        cam("s11", 1, 1.05); }
+
+      // S12 CTA
+      { const s = S("s12"), d = SD("s12");
+        tl.from("#s12-eb", { opacity: 0, y: 30, duration: 0.3 }, s + 0.05);
+        tl.from("#s12-h", { opacity: 0, scale: 0.85, duration: 0.5, ease: "back.out(1.8)" }, s + 0.2);
+        tl.from("#s12-sub", { opacity: 0, y: 20, duration: 0.3 }, s + 0.6);
+        pop("#z1", EV.unta17); pop("#z2", EV.kuda); pop("#z3", EV.rusa); pop("#z4", EV.merak); pop("#z5", EV.macam); pop("#z6", EV.macam + 0.3);
+        tl.fromTo("#z4c-fan", { scale: 0.2, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.6, ease: "back.out(1.6)" }, EV.merak + 0.1);
+        tl.fromTo("#z6", { y: 0 }, { y: -40, duration: 0.25, yoyo: true, repeat: 5, ease: "power1.out" }, EV.macam + 0.8);
+        tl.from("#s12-wa", { y: 80, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, LN.L18.start);
+        tl.to("#s12-wa", { scale: 1.05, duration: 0.4, yoyo: true, repeat: rep(s + d - LN.L18.start - 0.8, 0.4), ease: "sine.inOut" }, LN.L18.start + 0.6);
+        tl.from("#s12-src", { opacity: 0, duration: 0.4 }, s + 1.0);
+        cam("s12", 1, 1.04); }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
