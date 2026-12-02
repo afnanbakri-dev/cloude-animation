@@ -123,9 +123,24 @@ def person(name, body, dark, skin, hat, loc, face=0):
     torso = cyl(body, (0, 0, 0.36), 0.3, 0.74, parent=hip, r2=0.22, v=7)
     head = emp((0, 0, 0.92), hip, name + '_head')
     ico(skin, (0, 0, 0), 0.22, scl=(1, 0.95, 1.08), parent=head)
+    eyes, brows = [], []
     for s in (-1, 1):
-        ico('#1a110d', (0.08 * s, -0.19, 0.03), 0.03, sub=1, parent=head)
-    box('#7a3d2a', (0, -0.2, -0.08), (0.08, 0.02, 0.015), parent=head)
+        ey = emp((0.08 * s, -0.19, 0.03), head, f'{name}_eye{s}')
+        ico('#fffaf3', (0, -0.005, 0), 0.036, scl=(1, 0.5, 1.1), sub=2, parent=ey)
+        ico('#1a110d', (0, -0.022, -0.003), 0.024, sub=2, parent=ey)
+        eyes.append(ey)
+        bw = emp((0.085 * s, -0.2, 0.1), head, f'{name}_brow{s}')
+        box('#2b1d14', (0, 0, 0), (0.075, 0.02, 0.018), parent=bw)
+        brows.append(bw)
+    mo = emp((0, -0.205, -0.085), head, name + '_mouth')
+    mc = emp((0, 0, 0), mo, name + '_mc')
+    box('#5a1f17', (0, 0, 0), (0.07, 0.02, 1.0), parent=mc)
+    mc.scale = (1, 1, 0.012)
+    corners = []
+    for s in (-1, 1):
+        cn = emp((0.038 * s, 0, 0), mo, f'{name}_mcorner{s}')
+        box('#5a1f17', (0.006 * s, 0, 0), (0.024, 0.02, 0.012), parent=cn)
+        corners.append(cn)
     if hat == 'kopiah':
         cyl('#f3efe6', (0, 0, 0.16), 0.2, 0.12, parent=head, v=8)
     else:
@@ -137,7 +152,7 @@ def person(name, body, dark, skin, hat, loc, face=0):
         cyl(body, (0, 0, -0.3), 0.075, 0.6, parent=sh, v=6)
         ico(skin, (0, 0, -0.62), 0.07, parent=sh)
         arms.append(sh)
-    return dict(root=root, hip=hip, head=head, armL=arms[1], armR=arms[0])
+    return dict(root=root, hip=hip, head=head, armL=arms[1], armR=arms[0], eyeL=eyes[1], eyeR=eyes[0], browL=brows[1], browR=brows[0], mc=mc, cL=corners[1], cR=corners[0], name=name)
 
 def camel(name, loc, face=0, orb=False, scale=1.0):
     root = emp(loc, name=name, rot=(0, 0, face))
@@ -249,6 +264,61 @@ def shadowfig(loc, rotz, parent=None, length=2.2, col='#6e4428'):
     box(col, (length * 0.12, -0.09, 0.02), (length * 0.3, 0.1, 0.02), parent=r)
     cyl(col, (length * 0.98, 0, 0.02), 0.16, 0.02, parent=r, v=8)
     return r
+
+
+# ---------- muka: ekspresi, kelip mata, gerak mulut ----------
+ALIGN = json.load(open(os.path.join(ROOT, 'tools', 'align.json')))
+EXPR = {  # (kening dalam turun +/ naik -, kening naik z, sudut mulut + senyum, saiz mata)
+    'neutral': (0, 0, 0, 1.0), 'angry': (22, -0.01, -25, 0.95), 'smile': (-5, 0.008, 28, 1.0),
+    'happy': (-10, 0.015, 38, 1.05), 'surprised': (-12, 0.03, -5, 1.35), 'awe': (-18, 0.02, 8, 1.2),
+    'sincere': (-10, 0.006, 15, 1.0), 'smug': (8, 0.01, 30, 0.9), 'curious': (-6, 0.02, 5, 1.12),
+}
+def expr(p, f, kind, i='BEZIER'):
+    a, z, sm, es = EXPR[kind]
+    krot(p['browL'], f, (0, a, 0), i); krot(p['browR'], f, (0, -a, 0), i)
+    kloc(p['browL'], f, (0.085, -0.2, 0.1 + z), i); kloc(p['browR'], f, (-0.085, -0.2, 0.1 + z), i)
+    krot(p['cL'], f, (0, -sm, 0), i); krot(p['cR'], f, (0, sm, 0), i)
+    kscl(p['eyeL'], f, es, i); kscl(p['eyeR'], f, es, i)
+    p['es'] = es
+def blinks(p, f0, f1, every=95, off=0):
+    f = f0 + 20 + off
+    while f < f1 - 6:
+        es = p.get('es', 1.0)
+        for e in (p['eyeL'], p['eyeR']):
+            kscl(e, f, es); kscl(e, f + 2, (es, es, 0.12)); kscl(e, f + 5, es)
+        f += every + (17 if (f // every) % 2 else -9)
+VOW = {'a': (1.0, 1.15), 'e': (0.6, 1.25), 'i': (0.45, 1.3), 'o': (0.85, 0.8), 'u': (0.7, 0.7)}
+def lipsync(p, lid):
+    a = ALIGN[lid]; t0 = LN[lid]['start']
+    fa, fb = F(t0) - 1, F(LN[lid]['end']) + 2
+    kscl(p['mc'], fa, (1, 1, 0.012))
+    ch = a['chars']; st = a['st']; et = a['et']
+    for f in range(fa + 1, fb, 2):
+        t = (f - 1) / FPS - t0; op, w = 0.0, 1.0
+        for c, s_, e_ in zip(ch, st, et):
+            if s_ <= t < e_ + 0.02:
+                c = c.lower()
+                if c in VOW: op, w = VOW[c]
+                elif c in 'mbp': op, w = 0.0, 0.95
+                elif c.isalpha(): op, w = 0.3, 1.05
+                break
+        kscl(p['mc'], f, (w, 1, 0.012 + op * 0.055))
+    kscl(p['mc'], fb, (1, 1, 0.012))
+def talk(p, lid, arms=True, amp=1.0):
+    fa, fb = F(LN[lid]['start']), F(LN[lid]['end'])
+    k = 0
+    for f in range(fa, fb, 9):
+        krot(p['head'], f, (amp * (6 if k % 2 else -3), amp * (4 if k % 3 == 0 else -3), amp * (5 if k % 4 < 2 else -4)))
+        k += 1
+    krot(p['head'], fb + 6, (0, 0, 0))
+    if arms:
+        g = p['armR'] if lid not in ('L16',) else p['armL']
+        krot(g, fa, (0, 0, 0)); krot(g, fa + 10, (-55, 0, 0 if g is p['armR'] else 0)); krot(g, fa + 22, (-35, 0, 0))
+        krot(g, max(fa + 23, fb - 10), (-50, 0, 0)); krot(g, fb + 6, (0, 0, 0))
+def listen(p, f0, f1):
+    k = 0
+    for f in range(f0, f1, 24):
+        krot(p['head'], f, (5 if k % 2 else 0, 0, 3 if k % 3 == 0 else -2)); k += 1
 
 # ---------- set ----------
 SKY_FARM, SKY_DUSK, SKY_DARK, SKY_SEPIA = '#8fd0dc', '#f0a46a', '#1e1411', '#d9b48a'
@@ -537,6 +607,43 @@ for a, evn in CTA_ANIMALS:
     s0 = a.scale.x; fa = F(EV[evn]); kscl(a, 1, 0, 'CONSTANT'); kscl(a, fa - 1, 0); kscl(a, fa + 5, s0 * 1.15); kscl(a, fa + 9, s0)
 for f in range(F(LN['L18']['start']), E('s12'), 16):
     krot(AMIR['armR'], f, (0, 150, 0)); krot(AMIR['armR'], f + 8, (0, 120, 0))
+
+
+# ---------- ekspresi watak ikut dialog ----------
+for P_ in (DAUS, AMIR): expr(P_, 1, 'neutral', 'CONSTANT')
+blinks(DAUS, 1, END, 97, 0); blinks(AMIR, 1, END, 103, 40)
+# s1: Daus geram
+expr(DAUS, S('s1'), 'angry'); lipsync(DAUS, 'L1'); 
+for f in range(S('s1'), E('s1'), 14): krot(DAUS['head'], f, (-6, 0, 4)); krot(DAUS['head'], f + 7, (2, 0, -4))
+# s2: Amir senyum nakal, Daus ingin tahu
+expr(AMIR, S('s2'), 'smile'); expr(DAUS, S('s2') + 4, 'curious')
+lipsync(AMIR, 'L2'); talk(AMIR, 'L2', arms=False)
+krot(AMIR['root'], S('s2') + 32, (0, 0, 90)); krot(AMIR['root'], S('s2') + 42, (0, 0, 35))
+c2b = camera('c2b', 34); cut(LN['L2']['start'] + 1.3, c2b)
+look(c2b, F(LN['L2']['start'] + 1.3), (-1.75, -2.05, 1.7), (-3.6, 0.6, 1.5)); look(c2b, E('s2'), (-1.95, -1.8, 1.7), (-3.6, 0.6, 1.5))
+# s6b: Daus ketawa, tunjuk
+expr(DAUS, F(EV['daus7']), 'smug'); lipsync(DAUS, 'L7'); talk(DAUS, 'L7', arms=False, amp=1.4)
+# s11: Amir ikhlas, Daus dengar; unta bangun, Daus terkejut lalu senyum
+expr(AMIR, S('s11'), 'sincere'); expr(DAUS, S('s11'), 'neutral')
+lipsync(AMIR, 'L15'); talk(AMIR, 'L15'); listen(DAUS, F(LN['L15']['start']), F(LN['L15']['end']))
+c11a = camera('c11a', 34); cut(LN['L15']['start'] + 0.6, c11a)
+look(c11a, F(LN['L15']['start'] + 0.6), (-1.4, -2.35, 1.7), (-3.0, 0.4, 1.5)); look(c11a, F(LN['L15']['end']), (-1.55, -2.1, 1.7), (-3.0, 0.4, 1.5))
+cut(LN['L15']['end'] - 0.1, c11)
+fe_ = F(EV['eh16'])
+expr(DAUS, fe_ - 2, 'neutral'); expr(DAUS, fe_ + 3, 'surprised'); expr(AMIR, fe_ + 3, 'curious')
+lipsync(DAUS, 'L16')
+expr(DAUS, fe_ + 40, 'happy'); expr(AMIR, fe_ + 40, 'happy')
+c11b = camera('c11b', 34); cut(EV['eh16'] + 1.4, c11b)
+look(c11b, fe_ + 42, (-2.6, -3.1, 1.7), (-1.0, -0.4, 1.5)); look(c11b, E('s11'), (-2.4, -2.85, 1.7), (-1.0, -0.4, 1.5))
+# s12: dua-dua gembira
+expr(DAUS, S('s12'), 'happy'); expr(AMIR, S('s12'), 'smile')
+lipsync(DAUS, 'L17'); talk(DAUS, 'L17', arms=False, amp=1.2); listen(AMIR, F(LN['L17']['start']), F(LN['L17']['end']))
+lipsync(AMIR, 'L18'); talk(AMIR, 'L18', arms=False)
+expr(AMIR, F(LN['L18']['start']), 'happy')
+# nafas (badan naik turun perlahan)
+for P_ in (DAUS, AMIR):
+    for f in range(1, END, 40):
+        kloc(P_['hip'], f, (0, 0, 0.82)); kloc(P_['hip'], f + 20, (0, 0, 0.835))
 
 # ---------- tahan nilai merentas potongan babak ----------
 BOUND = sorted(S(k) for k in SC)
