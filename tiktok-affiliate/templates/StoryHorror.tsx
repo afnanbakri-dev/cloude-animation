@@ -28,6 +28,9 @@ export const STORY_LINES: {id: string; shot: number; text: string; who?: string}
 ];
 
 const END_CARD = {from: 690, to: 752};
+/** Frame mula setiap baris suara/sari kata (diselaraskan dengan panjang suara ElevenLabs) */
+const LINE_AT: Record<string, number> = {s1: 2, s2: SHOT[1] + 22, s4: SHOT[3] + 8, s5: SHOT[4] + 8, s6: SHOT[5] + 8, s7: SHOT[6] + 8, s8: SHOT[7] - 4};
+const lineAt = (id: string, shot: number) => LINE_AT[id] ?? SHOT[shot] + 8;
 const TAIL = 758;
 
 const clampI = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -124,8 +127,9 @@ export const StoryHorror: React.FC<TemplateProps> = ({info, media, showSafeZone}
 
       <Sequence from={0} durationInFrames={90} layout="none"><Hook /></Sequence>
       {STORY_LINES.map((l) => {
-        const from = SHOT[l.shot] + (l.shot === 0 ? 40 : 6);
-        const len = (l.id === 's8' ? END_CARD.from : SHOT[l.shot + 1]) - from - 2;
+        const from = lineAt(l.id, l.shot);
+        const next = STORY_LINES.find((x) => x.shot > l.shot);
+        const len = (l.id === 's8' ? END_CARD.from : next ? lineAt(next.id, next.shot) : SHOT[l.shot + 1]) - from - 2;
         return (
           <Sequence key={l.id} from={from} durationInFrames={len} layout="none">
             <Subtitle text={l.text} who={l.who} len={len} />
@@ -148,7 +152,7 @@ export const StoryHorror: React.FC<TemplateProps> = ({info, media, showSafeZone}
         segs.map((s) => {
           const line = STORY_LINES.find((l) => l.id === s.id);
           if (!line) return null;
-          const at = SHOT[line.shot] + (line.shot === 0 ? 40 : 8);
+          const at = lineAt(line.id, line.shot);
           return (
             <Sequence key={s.id} from={at} durationInFrames={Math.ceil((s.tamat - s.mula) * fps) + 2} layout="none" name={`VO ${s.id}`}>
               <Audio src={media.voiceover!} startFrom={Math.floor(s.mula * fps)} endAt={Math.ceil(s.tamat * fps)} />
