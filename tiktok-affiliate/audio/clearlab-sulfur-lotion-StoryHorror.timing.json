@@ -1,0 +1,370 @@
+{
+  "suara": "ElevenLabs TU0cgcQ7DzW4dNE2DO2C",
+  "segments": [
+    {
+      "id": "s1",
+      "mula": 0,
+      "tamat": 3.555,
+      "teks": "Jam dua empat puluh tujuh pagi. Setiap malam... benda yang sama."
+    },
+    {
+      "id": "s2",
+      "mula": 3.555,
+      "tamat": 7.006,
+      "teks": "Mula-mula... rasa macam ada benda merayap atas kulit."
+    },
+    {
+      "id": "s4",
+      "mula": 7.006,
+      "tamat": 9.255,
+      "teks": "Makin aku garu... makin dia suka."
+    },
+    {
+      "id": "s5",
+      "mula": 9.255,
+      "tamat": 11.505,
+      "teks": "Dah tiga minggu aku tak tidur betul-betul."
+    },
+    {
+      "id": "s6",
+      "mula": 11.505,
+      "tamat": 14.459,
+      "teks": "Kau ni kenapa garu macam kena rasuk? Nah, sapu ni."
+    },
+    {
+      "id": "s7",
+      "mula": 14.459,
+      "tamat": 18.067,
+      "teks": "ClearLab Sulfur Body Lotion. Sapu... dan rasa lebih selesa."
+    },
+    {
+      "id": "s8",
+      "mula": 18.067,
+      "tamat": 22.275,
+      "teks": "Malam ni aku tidur lena. Tekan beg kuning... sebelum dia jumpa bilik kau."
+    }
+  ],
+  "words": [
+    {
+      "perkataan": "Jam",
+      "mula": 0,
+      "tamat": 0.36
+    },
+    {
+      "perkataan": "dua",
+      "mula": 0.43,
+      "tamat": 0.557
+    },
+    {
+      "perkataan": "empat",
+      "mula": 0.58,
+      "tamat": 0.824
+    },
+    {
+      "perkataan": "puluh",
+      "mula": 0.871,
+      "tamat": 1.01
+    },
+    {
+      "perkataan": "tujuh",
+      "mula": 1.033,
+      "tamat": 1.231
+    },
+    {
+      "perkataan": "pagi",
+      "mula": 1.254,
+      "tamat": 1.614
+    },
+    {
+      "perkataan": "Setiap",
+      "mula": 1.776,
+      "tamat": 2.113
+    },
+    {
+      "perkataan": "malam",
+      "mula": 2.183,
+      "tamat": 2.589
+    },
+    {
+      "perkataan": "benda",
+      "mula": 2.659,
+      "tamat": 2.844
+    },
+    {
+      "perkataan": "yang",
+      "mula": 2.891,
+      "tamat": 2.995
+    },
+    {
+      "perkataan": "sama",
+      "mula": 3.042,
+      "tamat": 3.483
+    },
+    {
+      "perkataan": "Mula-mula",
+      "mula": 3.555,
+      "tamat": 4.414
+    },
+    {
+      "perkataan": "rasa",
+      "mula": 4.716,
+      "tamat": 4.925
+    },
+    {
+      "perkataan": "macam",
+      "mula": 4.971,
+      "tamat": 5.204
+    },
+    {
+      "perkataan": "ada",
+      "mula": 5.262,
+      "tamat": 5.401
+    },
+    {
+      "perkataan": "benda",
+      "mula": 5.447,
+      "tamat": 5.668
+    },
+    {
+      "perkataan": "merayap",
+      "mula": 5.703,
+      "tamat": 6.098
+    },
+    {
+      "perkataan": "atas",
+      "mula": 6.167,
+      "tamat": 6.376
+    },
+    {
+      "perkataan": "kulit",
+      "mula": 6.434,
+      "tamat": 6.945
+    },
+    {
+      "perkataan": "Makin",
+      "mula": 7.006,
+      "tamat": 7.447
+    },
+    {
+      "perkataan": "aku",
+      "mula": 7.505,
+      "tamat": 7.679
+    },
+    {
+      "perkataan": "garu",
+      "mula": 7.749,
+      "tamat": 8.132
+    },
+    {
+      "perkataan": "makin",
+      "mula": 8.237,
+      "tamat": 8.469
+    },
+    {
+      "perkataan": "dia",
+      "mula": 8.492,
+      "tamat": 8.573
+    },
+    {
+      "perkataan": "suka",
+      "mula": 8.608,
+      "tamat": 9.189
+    },
+    {
+      "perkataan": "Dah",
+      "mula": 9.255,
+      "tamat": 9.545
+    },
+    {
+      "perkataan": "tiga",
+      "mula": 9.568,
+      "tamat": 9.801
+    },
+    {
+      "perkataan": "minggu",
+      "mula": 9.847,
+      "tamat": 10.114
+    },
+    {
+      "perkataan": "aku",
+      "mula": 10.161,
+      "tamat": 10.3
+    },
+    {
+      "perkataan": "tak",
+      "mula": 10.346,
+      "tamat": 10.439
+    },
+    {
+      "perkataan": "tidur",
+      "mula": 10.462,
+      "tamat": 10.671
+    },
+    {
+      "perkataan": "betul-betul",
+      "mula": 10.695,
+      "tamat": 11.438
+    },
+    {
+      "perkataan": "Kau",
+      "mula": 11.505,
+      "tamat": 11.726
+    },
+    {
+      "perkataan": "ni",
+      "mula": 11.76,
+      "tamat": 11.829
+    },
+    {
+      "perkataan": "kenapa",
+      "mula": 11.864,
+      "tamat": 12.213
+    },
+    {
+      "perkataan": "garu",
+      "mula": 12.271,
+      "tamat": 12.537
+    },
+    {
+      "perkataan": "macam",
+      "mula": 12.585,
+      "tamat": 12.781
+    },
+    {
+      "perkataan": "kena",
+      "mula": 12.816,
+      "tamat": 12.991
+    },
+    {
+      "perkataan": "rasuk",
+      "mula": 13.049,
+      "tamat": 13.396
+    },
+    {
+      "perkataan": "Nah",
+      "mula": 13.444,
+      "tamat": 13.64
+    },
+    {
+      "perkataan": "sapu",
+      "mula": 13.663,
+      "tamat": 14.001
+    },
+    {
+      "perkataan": "ni",
+      "mula": 14.036,
+      "tamat": 14.383
+    },
+    {
+      "perkataan": "ClearLab",
+      "mula": 14.459,
+      "tamat": 14.935
+    },
+    {
+      "perkataan": "Sulfur",
+      "mula": 15.005,
+      "tamat": 15.26
+    },
+    {
+      "perkataan": "Body",
+      "mula": 15.33,
+      "tamat": 15.539
+    },
+    {
+      "perkataan": "Lotion",
+      "mula": 15.585,
+      "tamat": 16.015
+    },
+    {
+      "perkataan": "Sapu",
+      "mula": 16.084,
+      "tamat": 16.584
+    },
+    {
+      "perkataan": "dan",
+      "mula": 16.746,
+      "tamat": 16.874
+    },
+    {
+      "perkataan": "rasa",
+      "mula": 16.944,
+      "tamat": 17.141
+    },
+    {
+      "perkataan": "lebih",
+      "mula": 17.176,
+      "tamat": 17.361
+    },
+    {
+      "perkataan": "selesa",
+      "mula": 17.385,
+      "tamat": 17.988
+    },
+    {
+      "perkataan": "Malam",
+      "mula": 18.067,
+      "tamat": 18.45
+    },
+    {
+      "perkataan": "ni",
+      "mula": 18.497,
+      "tamat": 18.636
+    },
+    {
+      "perkataan": "aku",
+      "mula": 18.706,
+      "tamat": 18.868
+    },
+    {
+      "perkataan": "tidur",
+      "mula": 18.915,
+      "tamat": 19.112
+    },
+    {
+      "perkataan": "lena",
+      "mula": 19.147,
+      "tamat": 19.507
+    },
+    {
+      "perkataan": "Tekan",
+      "mula": 19.623,
+      "tamat": 19.913
+    },
+    {
+      "perkataan": "beg",
+      "mula": 19.994,
+      "tamat": 20.157
+    },
+    {
+      "perkataan": "kuning",
+      "mula": 20.192,
+      "tamat": 20.644
+    },
+    {
+      "perkataan": "sebelum",
+      "mula": 20.842,
+      "tamat": 21.086
+    },
+    {
+      "perkataan": "dia",
+      "mula": 21.132,
+      "tamat": 21.225
+    },
+    {
+      "perkataan": "jumpa",
+      "mula": 21.271,
+      "tamat": 21.504
+    },
+    {
+      "perkataan": "bilik",
+      "mula": 21.538,
+      "tamat": 21.771
+    },
+    {
+      "perkataan": "kau",
+      "mula": 21.817,
+      "tamat": 22.2
+    }
+  ],
+  "jumlah": 22.275
+}
