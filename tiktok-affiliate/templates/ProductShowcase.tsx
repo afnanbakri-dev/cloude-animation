@@ -9,44 +9,56 @@ import {SafeArea, SafeZoneGuide} from './shared/SafeArea';
 import {fadeInOut, lerp, pop} from './shared/anim';
 import {TEXT_STROKE} from './shared/fonts';
 import {clamp, makeCalculateMetadata} from './shared/load';
+import {Sfx} from './shared/Sfx';
+import {useScenes} from './shared/timeline';
 import {COLORS} from './shared/theme';
 import type {ProductInfo, TemplateProps} from './shared/types';
 
-/** Lalai 18s. Jika ada voiceover, ikut panjang voiceover (15-20s). */
+/** Lalai 18s. Dengan voiceover: ikut panjang suara (+0.9s). */
 export const calculateProductShowcase = makeCalculateMetadata('ProductShowcase', (m) =>
-  m.voiceoverDuration ? clamp(m.voiceoverDuration + 0.8, 15, 20) : 18,
+  m.timing ? clamp(m.timing.jumlah + 0.9, 10, 30) : m.voiceoverDuration ? clamp(m.voiceoverDuration + 0.8, 10, 30) : 18,
 );
 
-// Garis masa asas (saat) untuk video 18s — diskala ikut panjang sebenar
+// Masa mula lalai (saat) untuk video 18s — diganti masa suara jika ada
 const BASE = 18;
-const SCENES = {hook: [0, 2], product: [2, 6], benefits: [6, 12], price: [12, 15], cta: [15, 18]} as const;
+const FALLBACK = {hook: 0, product: 2, benefit1: 6, benefit2: 8, benefit3: 10, price: 12, cta: 15};
 
 export const ProductShowcase: React.FC<TemplateProps> = ({info, media, showSafeZone}) => {
-  const {fps, durationInFrames} = useVideoConfig();
+  const sc = useScenes(FALLBACK, BASE, media?.timing);
   if (!info || !media) return null;
-  const k = durationInFrames / (BASE * fps);
-  const at = (s: number) => Math.round(s * fps * k);
-  const seq = (key: keyof typeof SCENES) => ({from: at(SCENES[key][0]), durationInFrames: at(SCENES[key][1]) - at(SCENES[key][0])});
   const accent = info.warna ?? COLORS.defaultAccent;
+  const on = media.sfx;
+  const bStart = sc.benefit1.from;
+  const benefitDelays = [0, sc.benefit2.from - bStart, sc.benefit3.from - bStart];
 
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.dark}}>
       <Background accent={accent} />
-      <Sequence {...seq('hook')} name="Hook">
+      <Sequence from={sc.hook.from} durationInFrames={sc.hook.dur} name="Hook">
         <Hook text={info.hook ?? `Jangan scroll! ${info.nama} ni viral gila 🔥`} />
       </Sequence>
-      <Sequence {...seq('product')} name="Produk zoom">
+      <Sequence from={sc.product.from} durationInFrames={sc.product.dur} name="Produk zoom">
         <ProductReveal info={info} image={media.image} />
       </Sequence>
-      <Sequence {...seq('benefits')} name="3 kelebihan">
-        <Benefits info={info} image={media.image} accent={accent} />
+      <Sequence from={bStart} durationInFrames={sc.price.from - bStart} name="3 kelebihan">
+        <Benefits info={info} image={media.image} accent={accent} delays={benefitDelays} />
       </Sequence>
-      <Sequence {...seq('price')} name="Harga">
+      <Sequence from={sc.price.from} durationInFrames={sc.price.dur} name="Harga">
         <PriceScene info={info} image={media.image} />
       </Sequence>
-      <Sequence from={seq('cta').from} name="CTA">
+      <Sequence from={sc.cta.from} name="CTA">
         <CtaScene info={info} image={media.image} />
       </Sequence>
+
+      <Sfx on={on} name="pop" at={sc.hook.from} volume={0.35} />
+      <Sfx on={on} name="whoosh" at={sc.product.from - 4} />
+      {benefitDelays.map((d, i) => (
+        <Sfx key={i} on={on} name="pop" at={bStart + 8 + d} />
+      ))}
+      <Sfx on={on} name="whoosh" at={sc.price.from - 4} volume={0.4} />
+      <Sfx on={on} name="kaching" at={sc.price.from + 24} />
+      <Sfx on={on} name="rise" at={sc.cta.from - 6} volume={0.4} />
+      <Sfx on={on} name="ding" at={sc.cta.from + 6} volume={0.45} />
       <AudioTracks media={media} />
       {showSafeZone && <SafeZoneGuide />}
     </AbsoluteFill>
@@ -88,17 +100,16 @@ const ProductReveal: React.FC<{info: ProductInfo; image: string}> = ({info, imag
   );
 };
 
-const Benefits: React.FC<{info: ProductInfo; image: string; accent: string}> = ({info, image, accent}) => {
+const Benefits: React.FC<{info: ProductInfo; image: string; accent: string; delays: number[]}> = ({info, image, accent, delays}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const items = info.kelebihan.slice(0, 3);
-  const step = Math.floor((durationInFrames - 20) / items.length);
   return (
     <SafeArea gap={36} style={{opacity: fadeInOut(frame, durationInFrames, 6, 8)}}>
       <ProductImage src={image} size={480} rotate={Math.sin(frame / 15) * 5} scale={pop(frame, fps, 0)} />
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, width: '100%'}}>
         {items.map((t, i) => {
-          const s = pop(frame, fps, 8 + i * step, 10);
+          const s = pop(frame, fps, 8 + (delays[i] ?? i * 60), 10);
           return (
             <div
               key={i}

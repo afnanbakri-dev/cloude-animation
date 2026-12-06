@@ -14,6 +14,7 @@ Sumber: tangkap layar TikTok Shop (6 Dis 2026), listing Lazada & Shopee Malaysia
 - Bantu legakan gatal, kulit kering, jerawat badan, kulit "ayam" (keratosis pilaris), gigitan nyamuk
 - Bantu cerahkan & kurangkan bekas jerawat
 - Wangian tahan lama 36 jam, daya serap 7x
+- pH 5.5, sesuai kulit sensitif; tekstur ringan, cepat meresap, tak melekat pada baju/tudung; bau wangi "flowery" (ulasan video TikTok @drhanafee)
 - Selalu dijual sebagai combo dengan ClearLab Sulfur Mite Removal Soap (sabun mandi)
 
 ## Sasaran pembeli
@@ -29,4 +30,5 @@ Orang yang kulit badan gatal waktu malam, kulit kering/kasar, jerawat badan/bela
   Guna "bantu legakan", "bantu lembapkan".
 - Rating bintang tidak kelihatan dalam tangkap layar. `rating` dalam info.json (4.8) ialah
   PLACEHOLDER: tukar kepada rating sebenar dari listing sebelum posting.
-- Gambar produk.png dipotong dari tangkap layar (kualiti rendah). Ganti dengan gambar PNG yang bersih.
+- produk.png diambil dari gambar rasmi listing Lazada (latar telus). Labelnya tertulis "Sulfur Anti-Itch
+  Moisturizing Lotion", manakala listing TikTok tunjuk label "Sulfur Moisturizing Lotion" (botol & warna sama).

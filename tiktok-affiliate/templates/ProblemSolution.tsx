@@ -10,26 +10,29 @@ import {Stars} from './shared/Stars';
 import {fadeInOut, lerp, pop} from './shared/anim';
 import {TEXT_STROKE} from './shared/fonts';
 import {clamp, makeCalculateMetadata} from './shared/load';
+import {Sfx} from './shared/Sfx';
+import {useScenes} from './shared/timeline';
 import {COLORS} from './shared/theme';
 import type {ProductInfo, TemplateProps} from './shared/types';
 
 export const calculateProblemSolution = makeCalculateMetadata('ProblemSolution', (m) =>
-  m.voiceoverDuration ? clamp(m.voiceoverDuration + 0.8, 15, 25) : 18,
+  m.timing ? clamp(m.timing.jumlah + 0.9, 10, 30) : m.voiceoverDuration ? clamp(m.voiceoverDuration + 0.8, 10, 30) : 18,
 );
 
 const BASE = 18;
-const SCENES = {problem: [0, 5], solution: [5, 10], proof: [10, 14], cta: [14, 18]} as const;
+const FALLBACK = {problem1: 0, problem2: 1.9, problem3: 3.3, solution: 5, proof: 10, cta: 14};
 
 export const ProblemSolution: React.FC<TemplateProps> = ({info, media, showSafeZone}) => {
-  const {fps, durationInFrames} = useVideoConfig();
   const frame = useCurrentFrame();
+  const sc = useScenes(FALLBACK, BASE, media?.timing);
   if (!info || !media) return null;
-  const k = durationInFrames / (BASE * fps);
-  const at = (s: number) => Math.round(s * fps * k);
-  const seq = (key: keyof typeof SCENES) => ({from: at(SCENES[key][0]), durationInFrames: at(SCENES[key][1]) - at(SCENES[key][0])});
   const accent = info.warna ?? COLORS.defaultAccent;
+  const on = media.sfx;
+  const pStart = sc.problem1.from;
+  const nProblems = Math.min(3, info.masalah?.length || 1);
+  const problemDelays = [0, sc.problem2.from - pStart, sc.problem3.from - pStart].slice(0, nProblems);
   // Latar kelabu masa "masalah", berwarna bila produk muncul
-  const solved = interpolate(frame, [at(5) - 6, at(5) + 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const solved = interpolate(frame, [sc.solution.from - 6, sc.solution.from + 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.dark}}>
@@ -39,29 +42,37 @@ export const ProblemSolution: React.FC<TemplateProps> = ({info, media, showSafeZ
       <AbsoluteFill style={{opacity: solved}}>
         <Background accent={accent} />
       </AbsoluteFill>
-      <Sequence {...seq('problem')} name="Masalah">
-        <Problem info={info} />
+      <Sequence from={pStart} durationInFrames={sc.solution.from - pStart} name="Masalah">
+        <Problem info={info} delays={problemDelays} />
       </Sequence>
-      <Sequence {...seq('solution')} name="Penyelesaian">
+      <Sequence from={sc.solution.from} durationInFrames={sc.solution.dur} name="Penyelesaian">
         <Solution info={info} image={media.image} />
       </Sequence>
-      <Sequence {...seq('proof')} name="Bukti / rating">
+      <Sequence from={sc.proof.from} durationInFrames={sc.proof.dur} name="Bukti / rating">
         <Proof info={info} />
       </Sequence>
-      <Sequence from={seq('cta').from} name="CTA">
+      <Sequence from={sc.cta.from} name="CTA">
         <Closing info={info} image={media.image} />
       </Sequence>
+
+      {problemDelays.map((d, i) => (
+        <Sfx key={i} on={on} name="pop" at={pStart + (i === 0 ? 10 : d)} />
+      ))}
+      <Sfx on={on} name="whoosh" at={sc.solution.from - 4} />
+      <Sfx on={on} name="ding" at={sc.solution.from + 10} volume={0.4} />
+      <Sfx on={on} name="pop" at={sc.proof.from} volume={0.35} />
+      <Sfx on={on} name="kaching" at={sc.cta.from + 24} />
+      <Sfx on={on} name="rise" at={sc.cta.from + 26} volume={0.35} />
       <AudioTracks media={media} />
       {showSafeZone && <SafeZoneGuide />}
     </AbsoluteFill>
   );
 };
 
-const Problem: React.FC<{info: ProductInfo}> = ({info}) => {
+const Problem: React.FC<{info: ProductInfo; delays: number[]}> = ({info, delays}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const items = (info.masalah?.length ? info.masalah : [{teks: 'Ada masalah ni?', emoji: '😩'}]).slice(0, 3);
-  const step = Math.floor((durationInFrames - 30) / items.length);
   const shake = Math.sin(frame * 1.3) * lerp(frame, [0, 12], [10, 0]);
   return (
     <SafeArea gap={44} style={{opacity: fadeInOut(frame, durationInFrames, 1, 8)}}>
@@ -70,7 +81,7 @@ const Problem: React.FC<{info: ProductInfo}> = ({info}) => {
       </div>
       <div style={{display: 'flex', flexDirection: 'column', gap: 34, width: '100%'}}>
         {items.map((m, i) => {
-          const s = pop(frame, fps, 10 + i * step, 9);
+          const s = pop(frame, fps, i === 0 ? 10 : (delays[i] ?? 10 + i * 45), 9);
           const wobble = Math.sin((frame - i * 10) / 5) * 8;
           return (
             <div

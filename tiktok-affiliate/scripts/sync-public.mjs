@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
-const FOLDERS = ['products', 'clips', 'audio'];
+const FOLDERS = ['products', 'clips', 'audio', 'sfx'];
 
 const walk = (dir) => {
   if (!fs.existsSync(dir)) return [];

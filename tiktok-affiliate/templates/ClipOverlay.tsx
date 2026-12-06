@@ -9,6 +9,7 @@ import {SafeArea, SafeZoneGuide} from './shared/SafeArea';
 import {lerp, pop} from './shared/anim';
 import {FONT, TEXT_STROKE} from './shared/fonts';
 import {clamp, makeCalculateMetadata} from './shared/load';
+import {Sfx} from './shared/Sfx';
 import {COLORS, SAFE, formatPrice} from './shared/theme';
 import type {ProductInfo, ResolvedMedia, TemplateProps} from './shared/types';
 
@@ -16,7 +17,7 @@ const CTA_SECONDS = 3.5;
 
 /** Panjang = panjang klip (atau voiceover jika lebih panjang). Tiada klip & voiceover = 15s. */
 export const calculateClipOverlay = makeCalculateMetadata('ClipOverlay', (m) => {
-  const vo = m.voiceoverDuration ? m.voiceoverDuration + 0.8 : 0;
+  const vo = m.timing ? m.timing.jumlah + 0.9 : m.voiceoverDuration ? m.voiceoverDuration + 0.8 : 0;
   const clip = m.clipDuration ?? 0;
   const len = Math.max(vo, clip);
   return len > 0 ? clamp(len, 6, 60) : 15;
@@ -25,7 +26,11 @@ export const calculateClipOverlay = makeCalculateMetadata('ClipOverlay', (m) => 
 export const ClipOverlay: React.FC<TemplateProps> = ({info, media, showSafeZone}) => {
   const {fps, durationInFrames} = useVideoConfig();
   if (!info || !media) return null;
-  const ctaFrom = durationInFrames - Math.round(CTA_SECONDS * fps);
+  // CTA bermula bila suara sebut ayat CTA (jika ada timing), jika tidak 3.5s terakhir
+  const ctaSeg = media.timing?.segments.find((x) => x.id === 'cta');
+  const ctaFrom = ctaSeg ? Math.round(ctaSeg.mula * fps) - 3 : durationInFrames - Math.round(CTA_SECONDS * fps);
+  const voiceWords = media.timing?.words.filter((w) => !ctaSeg || w.mula < ctaSeg.mula - 0.05);
+  const on = media.sfx;
 
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.dark}}>
@@ -36,11 +41,14 @@ export const ClipOverlay: React.FC<TemplateProps> = ({info, media, showSafeZone}
         <ProductChip info={info} image={media.image} />
       </Sequence>
       <Sequence durationInFrames={ctaFrom} name="Caption">
-        <Captions info={info} />
+        <Captions info={info} voiceWords={voiceWords} />
       </Sequence>
       <Sequence from={ctaFrom} name="CTA">
         <ClosingCta info={info} image={media.image} />
       </Sequence>
+      <Sfx on={on} name="whoosh" at={Math.round(0.5 * fps) - 4} volume={0.35} />
+      <Sfx on={on} name="rise" at={ctaFrom - 6} volume={0.4} />
+      <Sfx on={on} name="kaching" at={ctaFrom + 24} />
       <AudioTracks media={media} />
       {showSafeZone && <SafeZoneGuide />}
     </AbsoluteFill>
@@ -61,7 +69,6 @@ const ClipBackground: React.FC<{media: ResolvedMedia; info: ProductInfo}> = ({me
   return (
     <AbsoluteFill>
       <Background accent={info.warna ?? COLORS.defaultAccent} />
-      <Img src={media.image} style={{position: 'absolute', inset: -200, width: 'calc(100% + 400px)', height: 'calc(100% + 400px)', objectFit: 'cover', filter: 'blur(60px) brightness(0.6)', opacity: 0.7}} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', paddingBottom: 300}}>
         <ProductImage src={media.image} size={900} scale={zoom} rotate={Math.sin(frame / 30) * 3} />
       </AbsoluteFill>
@@ -106,7 +113,11 @@ const ProductChip: React.FC<{info: ProductInfo; image: string}> = ({info, image}
 type Word = {text: string; start: number; end: number};
 
 /** Bina masa setiap perkataan: guna captionMasa jika ada, jika tidak bahagi sama rata */
-const buildWords = (info: ProductInfo, totalSec: number): Word[] => {
+const buildWords = (info: ProductInfo, totalSec: number, voiceWords?: {perkataan: string; mula: number; tamat: number}[]): Word[] => {
+  if (voiceWords?.length) {
+    // Teks ikut suara; perkataan dipapar sehingga perkataan seterusnya bermula
+    return voiceWords.map((w) => ({text: w.perkataan, start: w.mula, end: w.tamat}));
+  }
   if (info.captionMasa?.length) {
     return info.captionMasa.map((w) => ({text: w.perkataan, start: w.mula, end: w.tamat}));
   }
@@ -125,7 +136,9 @@ const toPages = (words: Word[]) => {
   let cur: Word[] = [];
   for (const w of words) {
     const len = cur.reduce((n, x) => n + x.text.length + 1, 0);
-    if (cur.length && (cur.length >= 4 || len + w.text.length > 22)) {
+    // Jeda > 0.25s dalam suara = hujung ayat, mulakan halaman baru
+    const pause = cur.length > 0 && w.start - cur[cur.length - 1].end > 0.25;
+    if (cur.length && (pause || cur.length >= 4 || len + w.text.length > 22)) {
       pages.push(cur);
       cur = [];
     }
@@ -139,11 +152,11 @@ const toPages = (words: Word[]) => {
   return pages;
 };
 
-const Captions: React.FC<{info: ProductInfo}> = ({info}) => {
+const Captions: React.FC<{info: ProductInfo; voiceWords?: {perkataan: string; mula: number; tamat: number}[]}> = ({info, voiceWords}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const t = frame / fps;
-  const pages = React.useMemo(() => toPages(buildWords(info, durationInFrames / fps)), [info, durationInFrames, fps]);
+  const pages = React.useMemo(() => toPages(buildWords(info, durationInFrames / fps, voiceWords)), [info, durationInFrames, fps, voiceWords]);
   const pageIdx = pages.findIndex((p, i) => t < (pages[i + 1]?.[0].start ?? Infinity));
   const page = pages[pageIdx];
   if (!page || t < page[0].start) return null;
@@ -171,8 +184,8 @@ const Captions: React.FC<{info: ProductInfo}> = ({info}) => {
       }}
     >
       {page.map((w, i) => {
-        const active = t >= w.start && t < w.end;
-        const done = t >= w.end;
+        const active = t >= w.start && t < (page[i + 1]?.start ?? w.end + 0.4);
+        const done = !active && t >= w.start;
         const s = active ? pop(frame - Math.round(w.start * fps), fps, 0, 10) : 0;
         return (
           <span

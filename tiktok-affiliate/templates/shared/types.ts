@@ -36,11 +36,23 @@ export type ProductInfo = {
   muzik?: string;
   /** Teks CTA. Lalai "Tekan beg kuning 🛒" */
   cta?: string;
+  /** Suara TTS untuk `npm run voice` (lalai ms-MY-YasminNeural, atau ms-MY-OsmanNeural) */
+  suara?: string;
+  /** Ganti ayat voiceover ikut babak, cth {"ProductShowcase": {"hook": "..."}} */
+  skrip?: Partial<Record<TemplateName, Record<string, string>>>;
+  /** Kesan bunyi (whoosh, pop, ka-ching). Lalai true */
+  sfx?: boolean;
   /** Warna utama (hex) */
   warna?: string;
 };
 
 export type TemplateName = 'ProductShowcase' | 'ProblemSolution' | 'ClipOverlay';
+
+export type VoiceTiming = {
+  segments: {id: string; mula: number; tamat: number}[];
+  words: {perkataan: string; mula: number; tamat: number}[];
+  jumlah: number;
+};
 
 export type ResolvedMedia = {
   image: string;
@@ -49,6 +61,9 @@ export type ResolvedMedia = {
   voiceover: string | null;
   voiceoverDuration: number | null;
   music: string | null;
+  /** Masa babak & perkataan dari `npm run voice` (audio/<produk>-<Template>.timing.json) */
+  timing: VoiceTiming | null;
+  sfx: boolean;
 };
 
 export type TemplateProps = {

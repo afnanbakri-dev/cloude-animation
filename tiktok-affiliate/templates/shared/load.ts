@@ -1,7 +1,7 @@
 import {CalculateMetadataFunction, staticFile} from 'remotion';
 import {getAudioDurationInSeconds, getVideoMetadata} from '@remotion/media-utils';
 import {FPS} from './theme';
-import type {ProductInfo, ResolvedMedia, TemplateName, TemplateProps} from './types';
+import type {ProductInfo, ResolvedMedia, TemplateName, TemplateProps, VoiceTiming} from './types';
 
 type MediaList = {clips: string[]; audio: string[]};
 
@@ -27,11 +27,11 @@ const validate = (info: ProductInfo, folder: string) => {
 };
 
 /** Fail media hanya digunakan jika betul-betul wujud; jika tidak, template guna senyap/placeholder */
-const pick = (path: string | undefined, available: string[]) => {
+const pick = (path: string | undefined, available: string[], quiet = false) => {
   if (!path) return null;
   const clean = path.replace(/^\.?\//, '');
   if (!available.includes(clean)) {
-    console.warn(`[tiktok-affiliate] Fail "${clean}" tiada — diabaikan (placeholder/senyap).`);
+    if (!quiet) console.warn(`[tiktok-affiliate] Fail "${clean}" tiada — diabaikan (placeholder/senyap).`);
     return null;
   }
   return staticFile(clean);
@@ -45,12 +45,17 @@ export const makeCalculateMetadata = (
     const folder = props.product;
     const info = await fetchJson<ProductInfo>(`products/${folder}/info.json`);
     validate(info, folder);
-    const list = await fetchJson<MediaList>('media.json').catch(() => ({clips: [], audio: []}));
+    const list: MediaList = await fetchJson<MediaList>('media.json').catch((): MediaList => ({clips: [], audio: []}));
 
-    const vo = typeof info.voiceover === 'string' ? info.voiceover : info.voiceover?.[template];
+    // Voiceover: laluan dalam info.json, atau ikut nama dari `npm run voice`: audio/<produk>-<Template>.mp3
+    const auto = `audio/${folder}-${template}`;
+    const vo = (typeof info.voiceover === 'string' ? info.voiceover : info.voiceover?.[template]) ?? `${auto}.mp3`;
     const clip = template === 'ClipOverlay' ? pick(info.klip, list.clips) : null;
-    const voiceover = pick(vo, list.audio);
+    const voiceover = pick(vo, list.audio, !info.voiceover);
     const music = pick(info.muzik, list.audio);
+    const timingPath = vo.replace(/\.[a-z0-9]+$/i, '.timing.json');
+    const timing =
+      voiceover && list.audio.includes(timingPath) ? await fetchJson<VoiceTiming>(timingPath).catch(() => null) : null;
 
     const media: ResolvedMedia = {
       image: staticFile(`products/${folder}/${info.gambar}`),
@@ -59,6 +64,8 @@ export const makeCalculateMetadata = (
       voiceover,
       voiceoverDuration: voiceover ? await getAudioDurationInSeconds(voiceover) : null,
       music,
+      timing,
+      sfx: info.sfx !== false,
     };
 
     const seconds = durationFor(media, info);

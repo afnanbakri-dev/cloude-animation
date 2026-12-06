@@ -1,0 +1,73 @@
+// Skrip voiceover lalai untuk setiap template, dibina dari info.json.
+// Boleh ganti terus dalam info.json: "skrip": { "ProductShowcase": { "hook": "...", ... } }
+// Setiap "id" ialah babak dalam template, jadi animasi ikut masa suara.
+export const TEMPLATES = ['ProductShowcase', 'ProblemSolution', 'ClipOverlay'];
+
+/** 19.79 -> "19 ringgit 79 sen" supaya TTS sebut dengan betul */
+export const sayPrice = (n) => {
+  const rm = Math.floor(n);
+  const sen = Math.round((n - rm) * 100);
+  return sen ? `${rm} ringgit ${sen} sen` : `${rm} ringgit`;
+};
+
+// Buang emoji & simbol yang TTS tak boleh sebut
+const clean = (s) =>
+  String(s ?? '')
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/&/g, 'dan')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** Tukar harga & singkatan supaya disebut betul: "RM19.79" -> "19 ringgit 79 sen", "1.6K+" -> "1600 lebih" */
+const speakify = (s) =>
+  s
+    .replace(/RM\s?(\d+(?:\.\d+)?)/gi, (_, n) => sayPrice(parseFloat(n)))
+    .replace(/(\d+(?:\.\d+)?)\s?[kK]\+?/g, (_, n) => `${Math.round(parseFloat(n) * 1000)} lebih`)
+    .replace(/(\d)\+/g, '$1 lebih');
+
+const sentence = (s) => {
+  const c = clean(s);
+  return /[.!?]$/.test(c) ? c : `${c}.`;
+};
+
+export const buildScript = (template, info) => {
+  const k = info.kelebihan ?? [];
+  const cta = info.ctaSuara ?? 'Tekan beg kuning sekarang, sebelum stok habis!';
+  const harga = `Harga asal ${sayPrice(info.hargaAsal)}, sekarang cuma ${sayPrice(info.harga)} je!`;
+  let segs;
+  if (template === 'ProductShowcase') {
+    segs = [
+      {id: 'hook', text: info.hook ?? `Jangan scroll! ${info.nama} ni tengah viral!`},
+      {id: 'product', text: `Ni dia, ${info.nama}.`},
+      {id: 'benefit1', text: k[0]},
+      {id: 'benefit2', text: k[1]},
+      {id: 'benefit3', text: k[2]},
+      {id: 'price', text: harga},
+      {id: 'cta', text: cta},
+    ];
+  } else if (template === 'ProblemSolution') {
+    const m = info.masalah?.length ? info.masalah : [{teks: 'Ada masalah ni?'}];
+    segs = [
+      ...m.slice(0, 3).map((x, i) => ({id: `problem${i + 1}`, text: i === 0 ? `Korang pernah tak? ${x.teks}` : x.teks})),
+      {id: 'solution', text: `Ni penyelesaian dia. ${info.nama}. ${info.penyelesaian ?? k[0] ?? ''}`},
+      {
+        id: 'proof',
+        text: [
+          `Rating ${String(info.rating).replace('.', ' perpuluhan ')} bintang`,
+          info.terjual ? `dan dah ${info.terjual} terjual` : '',
+        ].join(' '),
+      },
+      {id: 'cta', text: `Sekarang cuma ${sayPrice(info.harga)}. ${cta}`},
+    ];
+  } else {
+    segs = [
+      {id: 'caption', text: info.caption ?? `${info.nama}. ${k.join('. ')}. ${harga}`},
+      {id: 'cta', text: cta},
+    ];
+  }
+  const custom = info.skrip?.[template] ?? {};
+  return segs
+    .map((s) => ({...s, text: custom[s.id] ?? s.text}))
+    .filter((s) => clean(s.text))
+    .map((s) => ({...s, text: sentence(speakify(clean(s.text)))}));
+};
