@@ -42,7 +42,13 @@ npm run voice -- contoh-botol-air                  # ketiga-tiga template
 npm run voice -- contoh-botol-air ProductShowcase  # satu template
 ```
 
-Skrip ini guna suara neural Microsoft Edge (percuma, perlu internet) dan simpan:
+Enjin suara:
+
+- **ElevenLabs** (lebih natural): salin `.env.example` jadi `.env` dan isi `ELEVENLABS_API_KEY=...`.
+  Tukar suara dengan `"suaraElevenLabs": "<voice ID>"` dalam info.json. Fail `.env` tidak masuk git.
+- **Microsoft Edge TTS** (percuma, tanpa kunci): digunakan bila tiada kunci ElevenLabs.
+
+Skrip ini simpan:
 
 - `audio/<produk>-<Template>.mp3`: voiceover
 - `audio/<produk>-<Template>.timing.json`: masa setiap ayat & perkataan

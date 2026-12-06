@@ -8,3 +8,6 @@ clips/*
 !clips/.gitkeep
 audio/*
 !audio/.gitkeep
+
+# Kunci API (jangan commit)
+.env
