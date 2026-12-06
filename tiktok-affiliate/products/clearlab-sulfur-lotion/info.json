@@ -1,7 +1,7 @@
 {
   "nama": "ClearLab Sulfur Body Lotion",
   "harga": 19.79,
-  "hargaAsal": 39.0,
+  "hargaAsal": 39,
   "mataWang": "RM",
   "kelebihan": [
     "Lembapkan kulit, tak melekit",
@@ -32,5 +32,9 @@
   "klip": "clips/clearlab-sulfur-lotion.mp4",
   "muzik": "audio/muzik-latar.mp3",
   "cta": "Tekan beg kuning 🛒",
-  "suara": "ms-MY-YasminNeural"
+  "suara": "ms-MY-YasminNeural",
+  "suaraWatak": {
+    "Aina": "EXAVITQu4vr4xnSDxMaL",
+    "Sofea": "cgSgspJ2msm6clMCkdW9"
+  }
 }
