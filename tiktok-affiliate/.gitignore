@@ -1,0 +1,10 @@
+node_modules/
+# Dijana automatik dari /products, /clips, /audio
+public/
+# Video siap & media besar (tak masuk git)
+output/*
+!output/.gitkeep
+clips/*
+!clips/.gitkeep
+audio/*
+!audio/.gitkeep

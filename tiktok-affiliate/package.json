@@ -1,0 +1,26 @@
+{
+  "name": "tiktok-affiliate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template video menegak TikTok affiliate (1080x1920, 30fps) dengan Remotion",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-public.mjs",
+    "studio": "node scripts/sync-public.mjs && remotion studio",
+    "render": "node scripts/render.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

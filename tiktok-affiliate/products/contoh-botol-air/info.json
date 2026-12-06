@@ -1,0 +1,34 @@
+{
+  "nama": "Botol Air Pintar 1L",
+  "harga": 29.90,
+  "hargaAsal": 59.90,
+  "mataWang": "RM",
+  "kelebihan": [
+    "Sejuk 24 jam, panas 12 jam",
+    "Paparan suhu LED pada penutup",
+    "Kalis bocor, muat dalam beg"
+  ],
+  "rating": 4.8,
+  "jumlahUlasan": 12450,
+  "terjual": "20k+",
+  "gambar": "produk.png",
+  "warna": "#00B8D9",
+
+  "hook": "Air sejuk sampai petang? Serius ke ni?! 🤯",
+  "masalah": [
+    {"teks": "Air ais cair dalam sejam", "emoji": "🥵"},
+    {"teks": "Botol bocor, beg basah", "emoji": "😩"},
+    {"teks": "Tak tahu air panas ke sejuk", "emoji": "🤔"}
+  ],
+  "penyelesaian": "Sejuk 24 jam + tunjuk suhu!",
+  "testimoni": "Bawa pergi kerja, petang air masih sejuk. Berbaloi!",
+  "caption": "Ni botol air yang semua orang cari! Air sejuk sampai 24 jam, ada paparan suhu, dan langsung tak bocor.",
+  "klip": "clips/contoh-botol-air.mp4",
+  "voiceover": {
+    "ProductShowcase": "audio/contoh-botol-air-showcase.mp3",
+    "ProblemSolution": "audio/contoh-botol-air-problem.mp3",
+    "ClipOverlay": "audio/contoh-botol-air-clip.mp3"
+  },
+  "muzik": "audio/muzik-latar.mp3",
+  "cta": "Tekan beg kuning 🛒"
+}
