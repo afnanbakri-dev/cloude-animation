@@ -1,0 +1,36 @@
+{
+  "nama": "ClearLab Sulfur Body Lotion",
+  "harga": 19.79,
+  "hargaAsal": 39.0,
+  "mataWang": "RM",
+  "kelebihan": [
+    "Lembapkan kulit, tak melekit",
+    "Bantu legakan gatal & kulit kering",
+    "Wangi tahan lama sampai 36 jam"
+  ],
+  "rating": 4.8,
+  "terjual": "1.6K+",
+  "gambar": "produk.png",
+  "warna": "#FFB300",
+  "hook": "Badan selalu gatal waktu malam? 😣 Tengok ni!",
+  "masalah": [
+    {
+      "teks": "Badan gatal, susah nak tidur",
+      "emoji": "😣"
+    },
+    {
+      "teks": "Kulit kering & kasar",
+      "emoji": "🥵"
+    },
+    {
+      "teks": "Jerawat badan & bekas hitam",
+      "emoji": "😩"
+    }
+  ],
+  "penyelesaian": "Lotion sulfur, lembap & selesa!",
+  "caption": "Kulit badan selalu gatal dan kering? Cuba lotion sulfur ClearLab ni. Lembap, tak melekit, wangi tahan lama. Sekarang cuma RM19.79 je!",
+  "klip": "clips/clearlab-sulfur-lotion.mp4",
+  "muzik": "audio/muzik-latar.mp3",
+  "cta": "Tekan beg kuning 🛒",
+  "suara": "ms-MY-YasminNeural"
+}
