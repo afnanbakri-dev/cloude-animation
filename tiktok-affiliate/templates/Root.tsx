@@ -48,7 +48,7 @@ export const RemotionRoot: React.FC = () => (
       width={WIDTH}
       height={HEIGHT}
       fps={FPS}
-      durationInFrames={STORY_SECONDS * FPS}
+      durationInFrames={Math.round(STORY_SECONDS * FPS)}
       defaultProps={{...defaultProps, product: 'clearlab-sulfur-lotion'}}
       calculateMetadata={calculateStoryHorror}
     />

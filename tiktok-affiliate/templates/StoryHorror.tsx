@@ -10,11 +10,11 @@ import type {TemplateProps} from './shared/types';
 
 // Cerita seram "Jangan Garu Jam 2:47". Animasi watak dirender dalam Blender
 // (clips/<produk>-cerita.mp4); template ini tambah teks, sari kata, kesan, bunyi dan CTA.
-export const STORY_SECONDS = 26;
+export const STORY_SECONDS = 1286 / 30;
 export const calculateStoryHorror = makeCalculateMetadata('StoryHorror', () => STORY_SECONDS);
 
 /** Frame mula setiap shot (mesti sama dengan story3d.py) */
-const SHOT = [0, 90, 180, 270, 360, 450, 540, 660, 780];
+const SHOT = [0, 198, 388, 478, 586, 700, 890, 1076, 1286];
 
 /** Sari kata = skrip VO. id sama dengan scripts/voice-script.mjs (StoryHorror) */
 export const STORY_LINES: {id: string; shot: number; text: string; who?: string}[] = [
@@ -27,11 +27,11 @@ export const STORY_LINES: {id: string; shot: number; text: string; who?: string}
   {id: 's8', shot: 7, text: 'Malam ni aku tidur lena.'},
 ];
 
-const END_CARD = {from: 690, to: 752};
+const END_CARD = {from: SHOT[7] + 75, to: SHOT[7] + 172};
 /** Frame mula setiap baris suara/sari kata (diselaraskan dengan panjang suara ElevenLabs) */
-const LINE_AT: Record<string, number> = {s1: 2, s2: SHOT[1] + 22, s4: SHOT[3] + 8, s5: SHOT[4] + 8, s6: SHOT[5] + 8, s7: SHOT[6] + 8, s8: SHOT[7] - 4};
+const LINE_AT: Record<string, number> = {s1: 4, s2: SHOT[1] + 4, s4: SHOT[3] + 6, s5: SHOT[4] + 6, s6: SHOT[5] + 14, s7: SHOT[6] + 6, s8: SHOT[7] + 4};
 const lineAt = (id: string, shot: number) => LINE_AT[id] ?? SHOT[shot] + 8;
-const TAIL = 758;
+const TAIL = SHOT[7] + 178;
 
 const clampI = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -56,13 +56,13 @@ const Subtitle: React.FC<{text: string; who?: string; len: number}> = ({text, wh
 
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const a = interpolate(f, [4, 14, 80, 90], [0, 1, 1, 0], clampI);
-  const b = interpolate(f, [34, 40, 82, 90], [0, 1, 1, 0], clampI);
-  const shake = f > 34 && f < 50 ? Math.sin(f * 3.1) * 8 : 0;
+  const a = interpolate(f, [4, 14, 140, 150], [0, 1, 1, 0], clampI);
+  const b = interpolate(f, [40, 46, 142, 150], [0, 1, 1, 0], clampI);
+  const shake = f > 40 && f < 56 ? Math.sin(f * 3.1) * 8 : 0;
   return (
     <AbsoluteFill style={{alignItems: 'center', paddingTop: 230, fontFamily: FONT, fontWeight: 900, textAlign: 'center'}}>
       <div style={{fontSize: 64, color: '#FFFFFF', opacity: a, maxWidth: 860, lineHeight: 1.15, ...TEXT_STROKE}}>Kalau kau terjaga jam 2:47 pagi…</div>
-      <div style={{fontSize: 104, color: '#FF3B30', opacity: b, marginTop: 24, transform: `translateX(${shake}px) scale(${pop(f, 30, 34, 8)})`, ...TEXT_STROKE}}>
+      <div style={{fontSize: 104, color: '#FF3B30', opacity: b, marginTop: 24, transform: `translateX(${shake}px) scale(${pop(f, 30, 40, 8)})`, ...TEXT_STROKE}}>
         JANGAN GARU.
       </div>
     </AbsoluteFill>
@@ -103,8 +103,8 @@ export const StoryHorror: React.FC<TemplateProps> = ({info, media, showSafeZone}
   const shakeAmt = inS4 ? interpolate(frame, [SHOT[3], SHOT[3] + 20, SHOT[4]], [0, 10, 4], clampI) : 0;
   const shake = `translate(${Math.sin(frame * 2.3) * shakeAmt}px, ${Math.cos(frame * 1.7) * shakeAmt}px) scale(${1 + (inS4 ? 0.03 : 0)})`;
   const redPulse = inS4 ? 0.25 + 0.15 * Math.sin(frame / 3) : 0;
-  const flash = interpolate(frame, [SHOT[5] + 14, SHOT[5] + 18, SHOT[5] + 28], [0, 0.85, 0], clampI);
-  const warm = interpolate(frame, [SHOT[6] + 60, SHOT[7]], [0, 1], clampI);
+  const flash = interpolate(frame, [SHOT[5] + 30, SHOT[5] + 38, SHOT[5] + 58], [0, 0.85, 0], clampI);
+  const warm = interpolate(frame, [SHOT[6] + 93, SHOT[7]], [0, 1], clampI);
 
   // voiceover: satu fail, setiap babak dipotong & diletak pada shot masing-masing
   const segs = media.timing?.segments ?? [];
@@ -125,7 +125,7 @@ export const StoryHorror: React.FC<TemplateProps> = ({info, media, showSafeZone}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(255,0,0,0) 40%, rgba(255,20,20,0.9) 100%)', opacity: redPulse}} />
       <AbsoluteFill style={{background: '#FFF4D6', opacity: flash}} />
 
-      <Sequence from={0} durationInFrames={90} layout="none"><Hook /></Sequence>
+      <Sequence from={0} durationInFrames={150} layout="none"><Hook /></Sequence>
       {STORY_LINES.map((l) => {
         const from = lineAt(l.id, l.shot);
         const next = STORY_LINES.find((x) => x.shot > l.shot);
@@ -166,19 +166,19 @@ export const StoryHorror: React.FC<TemplateProps> = ({info, media, showSafeZone}
           <Sequence from={0} durationInFrames={SHOT[5] + 20} layout="none" name="drone">
             <Audio src={staticFile('sfx/drone.wav')} loop volume={(f) => interpolate(f, [0, 20, SHOT[5] - 10, SHOT[5] + 20], [0, 0.55, 0.55, 0], clampI)} />
           </Sequence>
-          {[0, 30, 60, 100, 130, 160].map((t) => <S key={`t${t}`} name="tick" at={t} volume={0.5} dur={10} />)}
-          {[184, 210, 236, 262].map((t) => <S key={`h${t}`} name="heartbeat" at={t} volume={0.8} dur={30} />)}
-          {[278, 296, 314, 332, 350].map((t) => <S key={`hb${t}`} name="heartbeat" at={t} volume={0.9} dur={30} />)}
+          {[0, 40, 80, 120, 160, 200, 240, 280, 320, 360].map((t) => <S key={`t${t}`} name="tick" at={t} volume={t < SHOT[1] ? 0.5 : 0.3} dur={10} />)}
+          {[SHOT[2] + 4, SHOT[2] + 30, SHOT[2] + 56, SHOT[2] + 82].map((t) => <S key={`h${t}`} name="heartbeat" at={t} volume={0.8} dur={30} />)}
+          {[0, 18, 36, 54, 72, 90].map((x) => SHOT[3] + 10 + x).map((t) => <S key={`hb${t}`} name="heartbeat" at={t} volume={0.9} dur={30} />)}
           <S name="stinger" at={SHOT[3] + 6} volume={0.8} dur={70} />
           <S name="scratch" at={SHOT[3] + 20} volume={0.7} dur={50} />
-          <S name="scratch" at={SHOT[4] + 10} volume={0.6} dur={50} />
-          {[SHOT[4] + 5, SHOT[4] + 30, SHOT[4] + 52].map((t) => <S key={`sw${t}`} name="switch" at={t} volume={0.4} dur={6} />)}
-          <S name="creak" at={SHOT[5] + 2} volume={0.7} dur={45} />
-          <S name="switch" at={SHOT[5] + 14} volume={0.6} dur={6} />
-          <S name="pop" at={SHOT[6] + 26} volume={0.5} dur={20} />
-          <S name="squeal" at={SHOT[6] + 32} volume={0.6} dur={30} />
-          <S name="bubbles" at={SHOT[6] + 62} volume={0.7} dur={50} />
-          <S name="musicbox" at={SHOT[6] + 100} volume={0.5} dur={150} />
+          <S name="scratch" at={SHOT[4] + 12} volume={0.6} dur={50} />
+          {[SHOT[4] + 6, SHOT[4] + 38, SHOT[4] + 66].map((t) => <S key={`sw${t}`} name="switch" at={t} volume={0.4} dur={6} />)}
+          <S name="creak" at={SHOT[5] + 12} volume={0.7} dur={45} />
+          <S name="switch" at={SHOT[5] + 36} volume={0.6} dur={6} />
+          <S name="pop" at={SHOT[6] + 40} volume={0.5} dur={20} />
+          <S name="squeal" at={SHOT[6] + 50} volume={0.6} dur={30} />
+          <S name="bubbles" at={SHOT[6] + 96} volume={0.7} dur={50} />
+          <S name="musicbox" at={SHOT[6] + 150} volume={0.4} dur={150} />
           <S name="ding" at={END_CARD.from + 6} volume={0.5} dur={40} />
           <S name="kaching" at={END_CARD.from + 14} volume={0.5} dur={40} />
           <S name="tailhit" at={TAIL - 6} volume={0.9} dur={40} />

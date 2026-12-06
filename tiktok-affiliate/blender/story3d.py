@@ -15,7 +15,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 random.seed(7)
 
-SHOTS = [90, 90, 90, 90, 90, 90, 120, 120]  # frames per shot
+SHOTS = [90, 90, 90, 90, 90, 90, 120, 120]  # base timing the animation keys are written for
+# final lengths (match SHOT in templates/StoryHorror.tsx); override with env SHOTS=...
+os.environ.setdefault("SHOTS", "198,190,90,108,114,190,186,210")
 START = []
 f = 1
 for n in SHOTS:
@@ -700,6 +702,37 @@ for idb in ids:
                 last = max(inside, key=lambda k: k[0])
                 fc.keyframe_points.insert(b, last[1])
         fc.update()
+# ---- retime: stretch each shot to its final length (frames remapped linearly) ----
+NEW_SHOTS = [int(x) for x in os.environ.get("SHOTS", "").split(",") if x] or SHOTS
+NSTART = []
+_f = 1
+for n in NEW_SHOTS:
+    NSTART.append(_f); _f += n
+NEW_END = _f - 1
+
+def remap(x):
+    for i in range(8):
+        a, b = START[i], START[i] + SHOTS[i]
+        if x < b or i == 7:
+            t = (x - a) / SHOTS[i]
+            return NSTART[i] + t * NEW_SHOTS[i]
+    return x
+
+if NEW_SHOTS != SHOTS:
+    for idb in list(bpy.data.objects) + list(bpy.data.lights):
+        ad = idb.animation_data
+        if not ad or not ad.action:
+            continue
+        for fc in fcurves_of(ad.action):
+            for k in fc.keyframe_points:
+                x0 = k.co[0]
+                nx = remap(x0) if x0 >= 1 else x0
+                d = nx - x0
+                k.co[0] = nx; k.handle_left[0] += d; k.handle_right[0] += d
+            fc.update()
+    for m in sc.timeline_markers:
+        m.frame = int(round(remap(m.frame)))
+    END_FRAME = NEW_END
 # set scene
 sc.render.engine = "BLENDER_EEVEE"
 sc.eevee.taa_render_samples = 8

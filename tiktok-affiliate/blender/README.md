@@ -6,7 +6,7 @@ Skrip Python yang bina semula semua aset 3D toon. Perlu Blender 5.x (atau modul 
 |---|---|
 | `label.py` | Lukis semula label ClearLab jadi `label.png` (jalankan dulu) |
 | `bottle3d.py` | Botol ClearLab toon: `still` (PNG depan/tiga suku), `anim` (pusing 2s), `blend` (simpan .blend) |
-| `story3d.py` | Cerita seram "Jangan Garu Jam 2:47": bilik, Aina, Sofea, Si Gatal, 8 shot (780 frame, 30fps) |
+| `story3d.py` | Cerita seram "Jangan Garu Jam 2:47": bilik, Aina, Sofea, Si Gatal, 8 shot (1286 frame, 30fps; masa babak ikut suara) |
 | `sfx_horror.py` | Jana kesan bunyi seram ke `../sfx/` |
 
 ```bash
