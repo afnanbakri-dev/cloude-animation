@@ -129,7 +129,7 @@ export const StoryHorror: React.FC<TemplateProps> = ({info, media, showSafeZone}
       {STORY_LINES.map((l) => {
         const from = lineAt(l.id, l.shot);
         const next = STORY_LINES.find((x) => x.shot > l.shot);
-        const len = (l.id === 's8' ? END_CARD.from : next ? lineAt(next.id, next.shot) : SHOT[l.shot + 1]) - from - 2;
+        const len = (l.id === 's8' ? END_CARD.from : Math.min(next ? lineAt(next.id, next.shot) : Infinity, SHOT[l.shot + 1])) - from - 2;
         return (
           <Sequence key={l.id} from={from} durationInFrames={len} layout="none">
             <Subtitle text={l.text} who={l.who} len={len} />
