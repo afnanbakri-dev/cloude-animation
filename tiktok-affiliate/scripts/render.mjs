@@ -11,6 +11,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATES = ['ProductShowcase', 'ProblemSolution', 'ClipOverlay'];
+const EXTRA = ['StoryHorror']; // tidak termasuk dalam "all"
 const [template, product, ...extra] = process.argv.slice(2);
 
 if (!template || !product) {
@@ -24,7 +25,7 @@ if (!fs.existsSync(path.join(root, 'products', product, 'info.json'))) {
 }
 const list = template === 'all' ? TEMPLATES : [template];
 for (const t of list) {
-  if (!TEMPLATES.includes(t)) {
+  if (!TEMPLATES.includes(t) && !EXTRA.includes(t)) {
     console.error(`Template "${t}" tiada. Pilih: ${TEMPLATES.join(', ')} atau all`);
     process.exit(1);
   }

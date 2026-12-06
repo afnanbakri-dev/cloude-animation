@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {ClipOverlay, calculateClipOverlay} from './ClipOverlay';
 import {ProblemSolution, calculateProblemSolution} from './ProblemSolution';
 import {ProductShowcase, calculateProductShowcase} from './ProductShowcase';
+import {STORY_SECONDS, StoryHorror, calculateStoryHorror} from './StoryHorror';
 import {FPS, HEIGHT, WIDTH} from './shared/theme';
 import type {TemplateProps} from './shared/types';
 
@@ -40,6 +41,16 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={15 * FPS}
       defaultProps={defaultProps}
       calculateMetadata={calculateClipOverlay}
+    />
+    <Composition
+      id="StoryHorror"
+      component={StoryHorror}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={FPS}
+      durationInFrames={STORY_SECONDS * FPS}
+      defaultProps={{...defaultProps, product: 'clearlab-sulfur-lotion'}}
+      calculateMetadata={calculateStoryHorror}
     />
   </>
 );

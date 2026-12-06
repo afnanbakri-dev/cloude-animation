@@ -2,6 +2,8 @@
 // Boleh ganti terus dalam info.json: "skrip": { "ProductShowcase": { "hook": "...", ... } }
 // Setiap "id" ialah babak dalam template, jadi animasi ikut masa suara.
 export const TEMPLATES = ['ProductShowcase', 'ProblemSolution', 'ClipOverlay'];
+/** Tidak dijana bila tiada nama template diberi: npm run voice -- <produk> StoryHorror */
+export const EXTRA_TEMPLATES = ['StoryHorror'];
 
 /** 19.79 -> "19 ringgit 79 sen" supaya TTS sebut dengan betul */
 export const sayPrice = (n) => {
@@ -58,6 +60,17 @@ export const buildScript = (template, info) => {
         ].join(' '),
       },
       {id: 'cta', text: `Sekarang cuma ${sayPrice(info.harga)}. ${cta}`},
+    ];
+  } else if (template === 'StoryHorror') {
+    // Sama dengan STORY_LINES dalam templates/StoryHorror.tsx (s3 senyap)
+    segs = [
+      {id: 's1', text: 'Jam dua empat puluh tujuh pagi. Setiap malam... benda yang sama.'},
+      {id: 's2', text: 'Mula-mula... rasa macam ada benda merayap atas kulit.'},
+      {id: 's4', text: 'Makin aku garu... makin dia suka.'},
+      {id: 's5', text: 'Dah tiga minggu aku tak tidur betul-betul.'},
+      {id: 's6', text: 'Kau ni kenapa garu macam kena rasuk? Nah, sapu ni.'},
+      {id: 's7', text: `${info.nama}. Sapu... dan rasa lebih selesa.`},
+      {id: 's8', text: 'Malam ni aku tidur lena. Tekan beg kuning... sebelum dia jumpa bilik kau.'},
     ];
   } else {
     segs = [

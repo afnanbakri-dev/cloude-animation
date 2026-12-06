@@ -15,7 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {MsEdgeTTS, OUTPUT_FORMAT} from 'msedge-tts';
-import {buildScript, TEMPLATES} from './voice-script.mjs';
+import {buildScript, EXTRA_TEMPLATES, TEMPLATES} from './voice-script.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [product, only] = process.argv.slice(2);
@@ -118,7 +118,7 @@ function parseWords(file) {
 }
 
 for (const template of list) {
-  if (!TEMPLATES.includes(template)) {
+  if (!TEMPLATES.includes(template) && !EXTRA_TEMPLATES.includes(template)) {
     console.error(`Template "${template}" tiada.`);
     process.exit(1);
   }

@@ -28,6 +28,8 @@ export type ProductInfo = {
   captionMasa?: {perkataan: string; mula: number; tamat: number}[];
   /** ClipOverlay: laluan klip, cth "clips/botol.mp4" */
   klip?: string;
+  /** StoryHorror: animasi cerita dari Blender. Lalai "clips/<folder-produk>-cerita.mp4" */
+  klipCerita?: string;
   /** Bunyi asal klip (0-1). Lalai 0 jika ada voiceover, 1 jika tiada */
   klipBunyi?: number;
   /** Voiceover: satu fail untuk semua template, atau ikut nama template */
@@ -46,7 +48,7 @@ export type ProductInfo = {
   warna?: string;
 };
 
-export type TemplateName = 'ProductShowcase' | 'ProblemSolution' | 'ClipOverlay';
+export type TemplateName = 'ProductShowcase' | 'ProblemSolution' | 'ClipOverlay' | 'StoryHorror';
 
 export type VoiceTiming = {
   segments: {id: string; mula: number; tamat: number}[];

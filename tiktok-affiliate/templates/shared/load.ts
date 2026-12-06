@@ -50,7 +50,12 @@ export const makeCalculateMetadata = (
     // Voiceover: laluan dalam info.json, atau ikut nama dari `npm run voice`: audio/<produk>-<Template>.mp3
     const auto = `audio/${folder}-${template}`;
     const vo = (typeof info.voiceover === 'string' ? info.voiceover : info.voiceover?.[template]) ?? `${auto}.mp3`;
-    const clip = template === 'ClipOverlay' ? pick(info.klip, list.clips) : null;
+    const clip =
+      template === 'ClipOverlay'
+        ? pick(info.klip, list.clips)
+        : template === 'StoryHorror'
+          ? pick(info.klipCerita ?? `clips/${folder}-cerita.mp4`, list.clips)
+          : null;
     const voiceover = pick(vo, list.audio, !info.voiceover);
     const music = pick(info.muzik, list.audio);
     const timingPath = vo.replace(/\.[a-z0-9]+$/i, '.timing.json');
