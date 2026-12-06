@@ -62,16 +62,18 @@ export const buildScript = (template, info) => {
       {id: 'cta', text: `Sekarang cuma ${sayPrice(info.harga)}. ${cta}`},
     ];
   } else if (template === 'StoryHorror') {
-    // Sama dengan STORY_LINES dalam templates/StoryHorror.tsx (s3 senyap)
+    // Sama dengan STORY_LINES dalam templates/StoryHorror.tsx (s3 senyap).
+    // [tag] = arahan emosi untuk ElevenLabs v3 (dibuang automatik untuk model lain).
+    const model = info.modelSuaraCerita ?? 'eleven_v3';
     segs = [
-      {id: 's1', text: 'Jam dua empat puluh tujuh pagi. Setiap malam... benda yang sama.'},
-      {id: 's2', text: 'Mula-mula... rasa macam ada benda merayap atas kulit.'},
-      {id: 's4', text: 'Makin aku garu... makin dia suka.'},
-      {id: 's5', text: 'Dah tiga minggu aku tak tidur betul-betul.'},
-      {id: 's6', text: 'Kau ni kenapa garu macam kena rasuk? Nah, sapu ni.'},
-      {id: 's7', text: `${info.nama}. Sapu... dan rasa lebih selesa.`},
-      {id: 's8', text: 'Malam ni aku tidur lena. Tekan beg kuning... sebelum dia jumpa bilik kau.'},
-    ];
+      {id: 's1', watak: 'Aina', text: '[whispers] Jam dua empat puluh tujuh pagi... [pause] Setiap malam... benda yang sama.'},
+      {id: 's2', watak: 'Aina', text: '[nervously] Mula-mula... rasa macam ada benda... merayap atas kulit.'},
+      {id: 's4', watak: 'Aina', text: '[scared] Makin aku garu... [shaky breath] makin dia suka!'},
+      {id: 's5', watak: 'Aina', text: '[exhausted] Dah tiga minggu... aku tak tidur betul-betul.'},
+      {id: 's6', watak: 'Sofea', text: '[annoyed] Kau ni kenapa garu macam kena rasuk?! [sighs] Nah, sapu ni.'},
+      {id: 's7', watak: 'Aina', text: `[relieved] ${info.nama}. Sapu... dan rasa lebih selesa.`},
+      {id: 's8', watak: 'Aina', text: '[calm] Malam ni aku tidur lena. [whispers] Tekan beg kuning... sebelum dia jumpa bilik kau.'},
+    ].map((x) => ({...x, model}));
   } else {
     segs = [
       {id: 'caption', text: info.caption ?? `${info.nama}. ${k.join('. ')}. ${harga}`},

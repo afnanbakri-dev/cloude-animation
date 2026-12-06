@@ -61,17 +61,26 @@ const charsToWords = (al) => {
 
 let engine;
 if (ELEVEN_KEY) {
-  const voiceId = info.suaraElevenLabs ?? 'TU0cgcQ7DzW4dNE2DO2C';
-  const settings = {stability: 0.5, similarity_boost: 0.8, style: 0.25, speed: 1.08, ...(info.tetapanSuara ?? {})};
+  const defaultVoice = info.suaraElevenLabs ?? 'TU0cgcQ7DzW4dNE2DO2C';
+  // Suara ikut watak (cth StoryHorror): info.json "suaraWatak": {"Aina": "<voice id>", "Sofea": "<voice id>"}
+  const voiceFor = (seg) => (seg?.watak && info.suaraWatak?.[seg.watak]) || defaultVoice;
   engine = {
-    name: `ElevenLabs ${voiceId}`,
-    async synth(text) {
+    name: `ElevenLabs ${defaultVoice}${info.suaraWatak ? ' + ' + JSON.stringify(info.suaraWatak) : ''}`,
+    async synth(rawText, seg = {}) {
+      const voiceId = voiceFor(seg);
+      const model = seg.model ?? info.modelSuara ?? 'eleven_multilingual_v2';
+      const v3 = model === 'eleven_v3';
+      // Tag emosi [..] hanya difahami v3; model lain akan menyebutnya, jadi buang.
+      const text = v3 ? rawText : rawText.replace(/\[[^\]]*\]\s*/g, '');
+      const settings = v3
+        ? {stability: 0.5, similarity_boost: 0.8, ...(info.tetapanSuaraCerita ?? {})}
+        : {stability: 0.5, similarity_boost: 0.8, style: 0.25, speed: 1.08, ...(info.tetapanSuara ?? {})};
       const res = await fetch(
         `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`,
         {
           method: 'POST',
           headers: {'xi-api-key': ELEVEN_KEY, 'Content-Type': 'application/json'},
-          body: JSON.stringify({text, model_id: info.modelSuara ?? 'eleven_multilingual_v2', language_code: 'ms', voice_settings: settings}),
+          body: JSON.stringify({text, model_id: model, language_code: 'ms', voice_settings: settings}),
         },
       );
       if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${(await res.text()).slice(0, 300)}`);
@@ -90,7 +99,8 @@ if (ELEVEN_KEY) {
   await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, {wordBoundaryEnabled: true});
   engine = {
     name: `Edge ${voice}`,
-    async synth(text) {
+    async synth(rawText) {
+      const text = rawText.replace(/\[[^\]]*\]\s*/g, '');
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tts-'));
       const {audioFilePath, metadataFilePath} = await tts.toFile(dir, text, {rate});
       const audio = fs.readFileSync(audioFilePath);
@@ -128,7 +138,7 @@ for (const template of list) {
   let t = 0;
   console.log(`\n🎙  ${template} (${engine.name})`);
   for (const seg of segments) {
-    const {audio, duration, words} = await engine.synth(seg.text);
+    const {audio, duration, words} = await engine.synth(seg.text, seg);
     chunks.push(audio);
     timing.segments.push({id: seg.id, mula: +t.toFixed(3), tamat: +(t + duration).toFixed(3), teks: seg.text});
     for (const w of words) {
