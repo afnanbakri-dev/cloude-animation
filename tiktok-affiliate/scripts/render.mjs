@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATES = ['ProductShowcase', 'ProblemSolution', 'ClipOverlay'];
-const EXTRA = ['StoryHorror']; // tidak termasuk dalam "all"
+const EXTRA = ['StoryHorror', 'Story2D']; // tidak termasuk dalam "all"
 const [template, product, ...extra] = process.argv.slice(2);
 
 if (!template || !product) {

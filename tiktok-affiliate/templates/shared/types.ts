@@ -48,7 +48,7 @@ export type ProductInfo = {
   warna?: string;
 };
 
-export type TemplateName = 'ProductShowcase' | 'ProblemSolution' | 'ClipOverlay' | 'StoryHorror';
+export type TemplateName = 'ProductShowcase' | 'ProblemSolution' | 'ClipOverlay' | 'StoryHorror' | 'Story2D';
 
 export type VoiceTiming = {
   segments: {id: string; mula: number; tamat: number}[];

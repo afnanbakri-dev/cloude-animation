@@ -4,6 +4,7 @@ import {ClipOverlay, calculateClipOverlay} from './ClipOverlay';
 import {ProblemSolution, calculateProblemSolution} from './ProblemSolution';
 import {ProductShowcase, calculateProductShowcase} from './ProductShowcase';
 import {STORY_SECONDS, StoryHorror, calculateStoryHorror} from './StoryHorror';
+import {STORY2D_FRAMES, Story2D, calculateStory2D} from './story2d/Story2D';
 import {FPS, HEIGHT, WIDTH} from './shared/theme';
 import type {TemplateProps} from './shared/types';
 
@@ -51,6 +52,16 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={Math.round(STORY_SECONDS * FPS)}
       defaultProps={{...defaultProps, product: 'clearlab-sulfur-lotion'}}
       calculateMetadata={calculateStoryHorror}
+    />
+    <Composition
+      id="Story2D"
+      component={Story2D}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={FPS}
+      durationInFrames={STORY2D_FRAMES}
+      defaultProps={{...defaultProps, product: 'clearlab-sulfur-lotion'}}
+      calculateMetadata={calculateStory2D}
     />
   </>
 );
