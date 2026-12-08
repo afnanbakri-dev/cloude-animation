@@ -1,0 +1,618 @@
+{
+  "suara": "ElevenLabs TU0cgcQ7DzW4dNE2DO2C + {\"Aina\":\"EXAVITQu4vr4xnSDxMaL\",\"Sofea\":\"cgSgspJ2msm6clMCkdW9\"}",
+  "segments": [
+    {
+      "id": "k1",
+      "mula": 0,
+      "tamat": 7.578,
+      "teks": "[whispers] Setiap pagi... badan aku penuh kesan garu. [pause] Jadi malam tadi... aku pasang kamera."
+    },
+    {
+      "id": "k2",
+      "mula": 7.578,
+      "tamat": 13.406,
+      "teks": "[nervously] Jam dua empat puluh tujuh pagi... selimut aku... bergerak sendiri."
+    },
+    {
+      "id": "k3",
+      "mula": 13.406,
+      "tamat": 16.988,
+      "teks": "[terrified whisper] Ada benda... keluar dari bawah selimut aku."
+    },
+    {
+      "id": "k4",
+      "mula": 16.988,
+      "tamat": 20.177,
+      "teks": "[panicked] Dia garu aku... dan aku langsung tak sedar!"
+    },
+    {
+      "id": "k5",
+      "mula": 20.177,
+      "tamat": 27.834,
+      "teks": "[screams] Weh! [laughs] Tu bukan hantu la... tu kulit kering kau! Sebab tu kau gatal."
+    },
+    {
+      "id": "k6",
+      "mula": 27.834,
+      "tamat": 34.132,
+      "teks": "[confident] Nah. Sapu ClearLab Sulfur Body Lotion ni sebelum tidur. Lembap, tak melekit."
+    },
+    {
+      "id": "k7",
+      "mula": 34.132,
+      "tamat": 40.117,
+      "teks": "[amused] Malam kedua... dia datang lagi. [giggles] Tapi kali ni... dia tergelincir!"
+    },
+    {
+      "id": "k8",
+      "mula": 40.117,
+      "tamat": 42.993,
+      "teks": "[relieved] Akhirnya... aku tidur lena sampai pagi."
+    },
+    {
+      "id": "k9",
+      "mula": 42.993,
+      "tamat": 48.351,
+      "teks": "[whispers] Tapi semalam... kamera bilik Sofea pulak... rakam sesuatu."
+    },
+    {
+      "id": "k10",
+      "mula": 48.351,
+      "tamat": 51.697,
+      "teks": "[excited] Tekan beg kuning sekarang, sebelum dia datang bilik korang!"
+    }
+  ],
+  "words": [
+    {
+      "perkataan": "[whispers]",
+      "mula": 0,
+      "tamat": 0.26
+    },
+    {
+      "perkataan": "Setiap",
+      "mula": 0.275,
+      "tamat": 0.48
+    },
+    {
+      "perkataan": "pagi",
+      "mula": 0.56,
+      "tamat": 1.36
+    },
+    {
+      "perkataan": "badan",
+      "mula": 1.44,
+      "tamat": 1.76
+    },
+    {
+      "perkataan": "aku",
+      "mula": 1.84,
+      "tamat": 2.08
+    },
+    {
+      "perkataan": "penuh",
+      "mula": 2.12,
+      "tamat": 2.48
+    },
+    {
+      "perkataan": "kesan",
+      "mula": 2.52,
+      "tamat": 2.8
+    },
+    {
+      "perkataan": "garu",
+      "mula": 2.88,
+      "tamat": 3.36
+    },
+    {
+      "perkataan": "[pause]",
+      "mula": 4,
+      "tamat": 4.693
+    },
+    {
+      "perkataan": "Jadi",
+      "mula": 4.707,
+      "tamat": 4.96
+    },
+    {
+      "perkataan": "malam",
+      "mula": 5,
+      "tamat": 5.28
+    },
+    {
+      "perkataan": "tadi",
+      "mula": 5.32,
+      "tamat": 6.48
+    },
+    {
+      "perkataan": "aku",
+      "mula": 6.54,
+      "tamat": 6.72
+    },
+    {
+      "perkataan": "pasang",
+      "mula": 6.76,
+      "tamat": 6.96
+    },
+    {
+      "perkataan": "kamera",
+      "mula": 7,
+      "tamat": 7.52
+    },
+    {
+      "perkataan": "[nervously]",
+      "mula": 7.578,
+      "tamat": 7.958
+    },
+    {
+      "perkataan": "Jam",
+      "mula": 7.983,
+      "tamat": 8.058
+    },
+    {
+      "perkataan": "dua",
+      "mula": 8.158,
+      "tamat": 8.458
+    },
+    {
+      "perkataan": "empat",
+      "mula": 8.565,
+      "tamat": 8.858
+    },
+    {
+      "perkataan": "puluh",
+      "mula": 8.918,
+      "tamat": 9.178
+    },
+    {
+      "perkataan": "tujuh",
+      "mula": 9.231,
+      "tamat": 9.618
+    },
+    {
+      "perkataan": "pagi",
+      "mula": 9.668,
+      "tamat": 10.778
+    },
+    {
+      "perkataan": "selimut",
+      "mula": 10.818,
+      "tamat": 11.178
+    },
+    {
+      "perkataan": "aku",
+      "mula": 11.338,
+      "tamat": 12.378
+    },
+    {
+      "perkataan": "bergerak",
+      "mula": 12.418,
+      "tamat": 12.778
+    },
+    {
+      "perkataan": "sendiri",
+      "mula": 12.826,
+      "tamat": 13.338
+    },
+    {
+      "perkataan": "[terrified",
+      "mula": 13.406,
+      "tamat": 13.526
+    },
+    {
+      "perkataan": "whisper]",
+      "mula": 13.531,
+      "tamat": 13.606
+    },
+    {
+      "perkataan": "Ada",
+      "mula": 13.616,
+      "tamat": 13.646
+    },
+    {
+      "perkataan": "benda",
+      "mula": 13.686,
+      "tamat": 14.206
+    },
+    {
+      "perkataan": "keluar",
+      "mula": 14.366,
+      "tamat": 15.006
+    },
+    {
+      "perkataan": "dari",
+      "mula": 15.054,
+      "tamat": 15.246
+    },
+    {
+      "perkataan": "bawah",
+      "mula": 15.286,
+      "tamat": 15.486
+    },
+    {
+      "perkataan": "selimut",
+      "mula": 15.526,
+      "tamat": 15.806
+    },
+    {
+      "perkataan": "aku",
+      "mula": 15.926,
+      "tamat": 16.366
+    },
+    {
+      "perkataan": "[panicked]",
+      "mula": 16.988,
+      "tamat": 17.18
+    },
+    {
+      "perkataan": "Dia",
+      "mula": 17.192,
+      "tamat": 17.228
+    },
+    {
+      "perkataan": "garu",
+      "mula": 17.288,
+      "tamat": 17.548
+    },
+    {
+      "perkataan": "aku",
+      "mula": 17.668,
+      "tamat": 18.428
+    },
+    {
+      "perkataan": "dan",
+      "mula": 18.528,
+      "tamat": 18.828
+    },
+    {
+      "perkataan": "aku",
+      "mula": 18.888,
+      "tamat": 19.068
+    },
+    {
+      "perkataan": "langsung",
+      "mula": 19.108,
+      "tamat": 19.388
+    },
+    {
+      "perkataan": "tak",
+      "mula": 19.428,
+      "tamat": 19.548
+    },
+    {
+      "perkataan": "sedar",
+      "mula": 19.628,
+      "tamat": 20.108
+    },
+    {
+      "perkataan": "[screams]",
+      "mula": 20.177,
+      "tamat": 20.497
+    },
+    {
+      "perkataan": "Weh",
+      "mula": 20.55,
+      "tamat": 20.977
+    },
+    {
+      "perkataan": "[laughs]",
+      "mula": 21.377,
+      "tamat": 21.937
+    },
+    {
+      "perkataan": "Tu",
+      "mula": 22.204,
+      "tamat": 22.737
+    },
+    {
+      "perkataan": "bukan",
+      "mula": 22.79,
+      "tamat": 23.057
+    },
+    {
+      "perkataan": "hantu",
+      "mula": 23.097,
+      "tamat": 23.537
+    },
+    {
+      "perkataan": "la",
+      "mula": 23.67,
+      "tamat": 24.337
+    },
+    {
+      "perkataan": "tu",
+      "mula": 24.364,
+      "tamat": 24.417
+    },
+    {
+      "perkataan": "kulit",
+      "mula": 24.457,
+      "tamat": 24.657
+    },
+    {
+      "perkataan": "kering",
+      "mula": 24.697,
+      "tamat": 25.057
+    },
+    {
+      "perkataan": "kau",
+      "mula": 25.097,
+      "tamat": 25.697
+    },
+    {
+      "perkataan": "Sebab",
+      "mula": 25.83,
+      "tamat": 26.337
+    },
+    {
+      "perkataan": "tu",
+      "mula": 26.444,
+      "tamat": 26.657
+    },
+    {
+      "perkataan": "kau",
+      "mula": 26.697,
+      "tamat": 26.817
+    },
+    {
+      "perkataan": "gatal",
+      "mula": 26.857,
+      "tamat": 27.777
+    },
+    {
+      "perkataan": "[confident]",
+      "mula": 27.834,
+      "tamat": 28.218
+    },
+    {
+      "perkataan": "Nah",
+      "mula": 28.242,
+      "tamat": 28.394
+    },
+    {
+      "perkataan": "Sapu",
+      "mula": 28.574,
+      "tamat": 29.194
+    },
+    {
+      "perkataan": "ClearLab",
+      "mula": 29.261,
+      "tamat": 29.834
+    },
+    {
+      "perkataan": "Sulfur",
+      "mula": 29.914,
+      "tamat": 30.234
+    },
+    {
+      "perkataan": "Body",
+      "mula": 30.298,
+      "tamat": 30.554
+    },
+    {
+      "perkataan": "Lotion",
+      "mula": 30.594,
+      "tamat": 30.954
+    },
+    {
+      "perkataan": "ni",
+      "mula": 30.981,
+      "tamat": 31.034
+    },
+    {
+      "perkataan": "sebelum",
+      "mula": 31.114,
+      "tamat": 31.434
+    },
+    {
+      "perkataan": "tidur",
+      "mula": 31.494,
+      "tamat": 31.914
+    },
+    {
+      "perkataan": "Lembap",
+      "mula": 32.194,
+      "tamat": 33.034
+    },
+    {
+      "perkataan": "tak",
+      "mula": 33.134,
+      "tamat": 33.434
+    },
+    {
+      "perkataan": "melekit",
+      "mula": 33.461,
+      "tamat": 34.074
+    },
+    {
+      "perkataan": "[amused]",
+      "mula": 34.132,
+      "tamat": 34.332
+    },
+    {
+      "perkataan": "Malam",
+      "mula": 34.342,
+      "tamat": 34.452
+    },
+    {
+      "perkataan": "kedua",
+      "mula": 34.512,
+      "tamat": 35.172
+    },
+    {
+      "perkataan": "dia",
+      "mula": 35.312,
+      "tamat": 35.732
+    },
+    {
+      "perkataan": "datang",
+      "mula": 35.792,
+      "tamat": 36.052
+    },
+    {
+      "perkataan": "lagi",
+      "mula": 36.132,
+      "tamat": 36.612
+    },
+    {
+      "perkataan": "[giggles]",
+      "mula": 36.892,
+      "tamat": 37.412
+    },
+    {
+      "perkataan": "Tapi",
+      "mula": 37.652,
+      "tamat": 38.052
+    },
+    {
+      "perkataan": "kali",
+      "mula": 38.1,
+      "tamat": 38.292
+    },
+    {
+      "perkataan": "ni",
+      "mula": 38.372,
+      "tamat": 39.012
+    },
+    {
+      "perkataan": "dia",
+      "mula": 39.052,
+      "tamat": 39.172
+    },
+    {
+      "perkataan": "tergelincir",
+      "mula": 39.232,
+      "tamat": 40.052
+    },
+    {
+      "perkataan": "[relieved]",
+      "mula": 40.117,
+      "tamat": 40.245
+    },
+    {
+      "perkataan": "Akhirnya",
+      "mula": 40.256,
+      "tamat": 41.317
+    },
+    {
+      "perkataan": "aku",
+      "mula": 41.357,
+      "tamat": 41.477
+    },
+    {
+      "perkataan": "tidur",
+      "mula": 41.517,
+      "tamat": 41.797
+    },
+    {
+      "perkataan": "lena",
+      "mula": 41.857,
+      "tamat": 42.117
+    },
+    {
+      "perkataan": "sampai",
+      "mula": 42.149,
+      "tamat": 42.357
+    },
+    {
+      "perkataan": "pagi",
+      "mula": 42.457,
+      "tamat": 42.917
+    },
+    {
+      "perkataan": "[whispers]",
+      "mula": 42.993,
+      "tamat": 43.206
+    },
+    {
+      "perkataan": "Tapi",
+      "mula": 43.233,
+      "tamat": 43.313
+    },
+    {
+      "perkataan": "semalam",
+      "mula": 43.393,
+      "tamat": 44.273
+    },
+    {
+      "perkataan": "kamera",
+      "mula": 44.473,
+      "tamat": 44.993
+    },
+    {
+      "perkataan": "bilik",
+      "mula": 45.033,
+      "tamat": 45.233
+    },
+    {
+      "perkataan": "Sofea",
+      "mula": 45.293,
+      "tamat": 45.713
+    },
+    {
+      "perkataan": "pulak",
+      "mula": 45.773,
+      "tamat": 46.593
+    },
+    {
+      "perkataan": "rakam",
+      "mula": 46.673,
+      "tamat": 47.073
+    },
+    {
+      "perkataan": "sesuatu",
+      "mula": 47.133,
+      "tamat": 47.873
+    },
+    {
+      "perkataan": "[excited]",
+      "mula": 48.351,
+      "tamat": 48.538
+    },
+    {
+      "perkataan": "Tekan",
+      "mula": 48.551,
+      "tamat": 48.671
+    },
+    {
+      "perkataan": "beg",
+      "mula": 48.731,
+      "tamat": 48.911
+    },
+    {
+      "perkataan": "kuning",
+      "mula": 48.951,
+      "tamat": 49.231
+    },
+    {
+      "perkataan": "sekarang",
+      "mula": 49.284,
+      "tamat": 50.111
+    },
+    {
+      "perkataan": "sebelum",
+      "mula": 50.164,
+      "tamat": 50.511
+    },
+    {
+      "perkataan": "dia",
+      "mula": 50.531,
+      "tamat": 50.591
+    },
+    {
+      "perkataan": "datang",
+      "mula": 50.651,
+      "tamat": 50.911
+    },
+    {
+      "perkataan": "bilik",
+      "mula": 50.951,
+      "tamat": 51.151
+    },
+    {
+      "perkataan": "korang",
+      "mula": 51.191,
+      "tamat": 51.631
+    }
+  ],
+  "jumlah": 51.697
+}
