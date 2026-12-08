@@ -3,7 +3,7 @@
 // Setiap "id" ialah babak dalam template, jadi animasi ikut masa suara.
 export const TEMPLATES = ['ProductShowcase', 'ProblemSolution', 'ClipOverlay'];
 /** Tidak dijana bila tiada nama template diberi: npm run voice -- <produk> StoryHorror */
-export const EXTRA_TEMPLATES = ['StoryHorror'];
+export const EXTRA_TEMPLATES = ['StoryHorror', 'Story2D'];
 
 /** 19.79 -> "19 ringgit 79 sen" supaya TTS sebut dengan betul */
 export const sayPrice = (n) => {
@@ -73,6 +73,21 @@ export const buildScript = (template, info) => {
       {id: 's6', watak: 'Sofea', text: '[annoyed] Kau ni kenapa garu macam kena rasuk?! [sighs] Nah, sapu ni.'},
       {id: 's7', watak: 'Aina', text: `[relieved] ${info.nama}. Sapu... dan rasa lebih selesa.`},
       {id: 's8', watak: 'Aina', text: '[calm] Malam ni aku tidur lena. [whispers] Tekan beg kuning... sebelum dia jumpa bilik kau.'},
+    ].map((x) => ({...x, model}));
+  } else if (template === 'Story2D') {
+    // Cerita "Kamera 2:47" (found-footage + twist). Sama dengan LINES dalam templates/story2d/Story2D.tsx
+    const model = info.modelSuaraCerita ?? 'eleven_v3';
+    segs = [
+      {id: 'k1', watak: 'Aina', text: '[whispers] Setiap pagi... badan aku penuh kesan garu. [pause] Jadi malam tadi... aku pasang kamera.'},
+      {id: 'k2', watak: 'Aina', text: '[nervously] Jam dua empat puluh tujuh pagi... selimut aku... bergerak sendiri.'},
+      {id: 'k3', watak: 'Aina', text: '[terrified whisper] Ada benda... keluar dari bawah selimut aku.'},
+      {id: 'k4', watak: 'Aina', text: '[panicked] Dia garu aku... dan aku langsung tak sedar!'},
+      {id: 'k5', watak: 'Sofea', text: '[screams] Weh! [laughs] Tu bukan hantu la... tu kulit kering kau! Sebab tu kau gatal.'},
+      {id: 'k6', watak: 'Sofea', text: `[confident] Nah. Sapu ${info.nama} ni sebelum tidur. Lembap, tak melekit.`},
+      {id: 'k7', watak: 'Aina', text: '[amused] Malam kedua... dia datang lagi. [giggles] Tapi kali ni... dia tergelincir!'},
+      {id: 'k8', watak: 'Aina', text: '[relieved] Akhirnya... aku tidur lena sampai pagi.'},
+      {id: 'k9', watak: 'Aina', text: '[whispers] Tapi semalam... kamera bilik Sofea pulak... rakam sesuatu.'},
+      {id: 'k10', watak: 'Sofea', text: '[excited] Tekan beg kuning sekarang, sebelum dia datang bilik korang!'},
     ].map((x) => ({...x, model}));
   } else {
     segs = [
