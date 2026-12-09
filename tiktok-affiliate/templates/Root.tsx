@@ -5,6 +5,7 @@ import {ProblemSolution, calculateProblemSolution} from './ProblemSolution';
 import {ProductShowcase, calculateProductShowcase} from './ProductShowcase';
 import {STORY_SECONDS, StoryHorror, calculateStoryHorror} from './StoryHorror';
 import {STORY2D_FRAMES, Story2D, calculateStory2D} from './story2d/Story2D';
+import {BOARD2_PANELS, Board2} from './story2d/Board2';
 import {FPS, HEIGHT, WIDTH} from './shared/theme';
 import type {TemplateProps} from './shared/types';
 
@@ -63,5 +64,6 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{...defaultProps, product: 'clearlab-sulfur-lotion'}}
       calculateMetadata={calculateStory2D}
     />
+    <Composition id="Storyboard2" component={Board2} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={BOARD2_PANELS} />
   </>
 );

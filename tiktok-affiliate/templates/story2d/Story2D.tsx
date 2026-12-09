@@ -11,23 +11,23 @@ import {SofeaBody} from './Art';
 
 // "Kamera 2:47" — cerita 2D (found-footage + twist) untuk ClearLab.
 // Masa babak ikut suara audio/<produk>-Story2D.mp3 (npm run voice -- <produk> Story2D).
-export const STORY2D_FRAMES = 1800;
+export const STORY2D_FRAMES = 1968;
 export const calculateStory2D = makeCalculateMetadata('Story2D', () => STORY2D_FRAMES / 30);
 
 /** Frame mula setiap babak */
-const SH = {A: 0, B: 240, C: 430, D: 550, E: 670, F: 930, G: 1135, Hh: 1360, I: 1460, J: 1635, END: 1800};
+const SH = {A: 0, B: 300, C: 505, D: 657, E: 792, F: 1052, G: 1257, Hh: 1482, I: 1607, J: 1803, END: 1968};
 
 export const LINES: {id: string; at: number; to: number; text: string; who?: string}[] = [
   {id: 'k1', at: 6, to: SH.B, text: 'Setiap pagi, badan aku penuh kesan garu. Jadi malam tadi… aku pasang kamera.'},
-  {id: 'k2', at: 250, to: SH.C, text: '2:47 pagi… selimut aku bergerak sendiri.'},
-  {id: 'k3', at: 436, to: SH.D, text: 'Ada benda… keluar dari bawah selimut aku.'},
-  {id: 'k4', at: 556, to: SH.E - 14, text: 'Dia garu aku… dan aku langsung tak sedar!'},
-  {id: 'k5', at: 690, to: SH.F, text: 'Weh! Tu bukan hantu la… tu kulit kering kau! Sebab tu kau gatal.', who: 'Sofea'},
-  {id: 'k6', at: 936, to: SH.G, text: 'Nah. Sapu ClearLab Sulfur Body Lotion ni sebelum tidur. Lembap, tak melekit.', who: 'Sofea'},
-  {id: 'k7', at: 1140, to: SH.Hh, text: 'Malam kedua… dia datang lagi. Tapi kali ni… dia tergelincir!'},
-  {id: 'k8', at: 1365, to: SH.I, text: 'Akhirnya… aku tidur lena sampai pagi.'},
-  {id: 'k9', at: 1466, to: SH.J, text: 'Tapi semalam… kamera bilik Sofea pulak rakam sesuatu.'},
-  {id: 'k10', at: 1640, to: SH.END, text: 'Tekan beg kuning sekarang, sebelum dia datang bilik korang!', who: 'Sofea'},
+  {id: 'k2', at: 310, to: SH.C, text: '2:47 pagi… selimut aku bergerak sendiri.'},
+  {id: 'k3', at: 511, to: SH.D, text: 'Ada benda… keluar dari bawah selimut aku.'},
+  {id: 'k4', at: 663, to: SH.E - 14, text: 'Dia garu aku… dan aku langsung tak sedar!'},
+  {id: 'k5', at: 812, to: SH.F, text: 'Weh! Tu bukan hantu la… tu kulit kering kau! Sebab tu kau gatal.', who: 'Sofea'},
+  {id: 'k6', at: 1058, to: SH.G, text: 'Nah. Sapu ClearLab Sulfur Body Lotion ni sebelum tidur. Lembap, tak melekit.', who: 'Sofea'},
+  {id: 'k7', at: 1262, to: SH.Hh, text: 'Malam kedua… dia datang lagi. Tapi kali ni… dia tergelincir!'},
+  {id: 'k8', at: 1487, to: SH.I, text: 'Akhirnya… aku tidur lena sampai pagi.'},
+  {id: 'k9', at: 1613, to: SH.J, text: 'Tapi semalam… kamera bilik Sofea pulak rakam sesuatu.'},
+  {id: 'k10', at: 1808, to: SH.END, text: 'Tekan beg kuning sekarang, sebelum dia datang bilik korang!', who: 'Sofea'},
 ];
 
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -43,7 +43,7 @@ const S: React.FC<{name: string; at: number; volume?: number; dur?: number}> = (
   </Sequence>
 );
 
-const Title: React.FC<{text: string; color?: string; size?: number; top?: number; f: number; len: number}> = ({text, color = '#fff', size = 72, top = 200, f, len}) => {
+export const Title: React.FC<{text: string; color?: string; size?: number; top?: number; f: number; len: number}> = ({text, color = '#fff', size = 72, top = 200, f, len}) => {
   const {fps} = useVideoConfig();
   const sc = spring({frame: f, fps, config: {damping: 12}});
   const o = li(f, len - 8, len, 1, 0);
@@ -69,23 +69,23 @@ const Subtitle: React.FC<{text: string; who?: string; len: number; top?: boolean
 
 // ---------------------------------------------------------------- babak
 const ShotA: React.FC<{f: number}> = ({f}) => {
-  if (f >= 180) {
+  if (f >= 230) {
     // kamera mula rakam: bilik malam biasa
     return (
       <AbsoluteFill>
         <Stage>
-          <Cam x={540} y={1120} s={li(f, 180, 240, 1.0, 1.06)}>
+          <Cam x={540} y={1120} s={li(f, 230, 300, 1.0, 1.06)}>
             <Bedroom frame={f} face={{eyes: 'closed', mouth: 'small', brows: 'worried'}} />
           </Cam>
-          <rect width={W} height={H} fill="#000" opacity={li(f, 200, 236, 0.15, 0.55)} />
+          <rect width={W} height={H} fill="#000" opacity={li(f, 250, 296, 0.15, 0.55)} />
         </Stage>
         <CamOverlay frame={f} label="CAM 01" time="23:58:12" />
-        <AbsoluteFill style={{background: '#fff', opacity: li(f, 180, 188, 0.9, 0)}} />
+        <AbsoluteFill style={{background: '#fff', opacity: li(f, 230, 238, 0.9, 0)}} />
       </AbsoluteFill>
     );
   }
   const armIn = li(f, 40, 70, 900, 0);
-  const tap = li(f, 150, 178, 0, 1);
+  const tap = li(f, 200, 228, 0, 1);
   return (
     <AbsoluteFill>
       <Stage>
@@ -116,14 +116,14 @@ const ShotA: React.FC<{f: number}> = ({f}) => {
           </g>
         )}
       </Stage>
-      <Sequence from={0} durationInFrames={175} layout="none">
-        <Title text="Aku pasang kamera dalam bilik… 📹" size={66} top={210} f={f} len={175} />
+      <Sequence from={0} durationInFrames={225} layout="none">
+        <Title text="Aku pasang kamera dalam bilik… 📹" size={66} top={210} f={f} len={225} />
       </Sequence>
     </AbsoluteFill>
   );
 };
 
-const NightCam: React.FC<{children: React.ReactNode; f: number; label: string; time: string; shake?: number; glitch?: number}> = ({children, f, label, time, shake = 0, glitch = 0}) => {
+export const NightCam: React.FC<{children: React.ReactNode; f: number; label: string; time: string; shake?: number; glitch?: number}> = ({children, f, label, time, shake = 0, glitch = 0}) => {
   const dx = shake ? (random(`sx${f}`) - 0.5) * shake : 0;
   const dy = shake ? (random(`sy${f}`) - 0.5) * shake : 0;
   return (
@@ -137,7 +137,7 @@ const NightCam: React.FC<{children: React.ReactNode; f: number; label: string; t
   );
 };
 
-const clock = (base: number, secs: number) => {
+export const clock = (base: number, secs: number) => {
   const t = base + Math.floor(secs);
   const hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
   return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
@@ -266,7 +266,7 @@ const ShotE: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-const Rays: React.FC<{f: number; color?: string}> = ({f, color = '#FFE7A8'}) => (
+export const Rays: React.FC<{f: number; color?: string}> = ({f, color = '#FFE7A8'}) => (
   <g transform={`translate(540 860) rotate(${f * 0.6})`}>
     {Array.from({length: 14}).map((_, i) => (
       <path key={i} d="M0 0 L-70 -1400 L70 -1400 Z" fill={color} opacity={0.22} transform={`rotate(${(i * 360) / 14})`} />
@@ -473,7 +473,7 @@ export const Story2D: React.FC<TemplateProps> = ({info, media, showSafeZone}) =>
 
       {LINES.map((l) => (
         <Sequence key={l.id} from={l.at} durationInFrames={l.to - l.at - 2} layout="none" name={`Sari ${l.id}`}>
-          {l.id !== 'k10' && <Subtitle text={l.text} who={l.who} len={l.to - l.at - 2} top={l.id === 'k5'} pad={l.id === 'k1' ? 260 : 410} />}
+          {l.id !== 'k10' && <Subtitle text={l.text} who={l.who} len={l.to - l.at - 2} top={l.id === 'k5'} pad={410} />}
         </Sequence>
       ))}
 
@@ -490,13 +490,13 @@ export const Story2D: React.FC<TemplateProps> = ({info, media, showSafeZone}) =>
 
       {on && (
         <>
-          <Sequence from={SH.A + 180} durationInFrames={SH.E - SH.A - 180} layout="none" name="drone 1">
+          <Sequence from={SH.A + 230} durationInFrames={SH.E - SH.A - 230} layout="none" name="drone 1">
             <Audio src={staticFile('sfx/drone.wav')} loop volume={(f) => interpolate(f, [0, 20, SH.E - 200, SH.E - 180], [0, 0.4, 0.4, 0], cl)} />
           </Sequence>
           <Sequence from={SH.G} durationInFrames={SH.Hh - SH.G} layout="none" name="drone 2">
             <Audio src={staticFile('sfx/drone.wav')} loop volume={(f) => interpolate(f, [0, 20, 200, 225], [0, 0.3, 0.3, 0], cl)} />
           </Sequence>
-          <S name="beep" at={180} volume={0.5} dur={10} />
+          <S name="beep" at={230} volume={0.5} dur={10} />
           {[240, 252, 264, 276, 288].map((t) => <S key={t} name="tick" at={t} volume={0.4} dur={6} />)}
           {[300, 330, 360, 390, 412].map((t) => <S key={t} name="heartbeat" at={t} volume={0.8} dur={30} />)}
           <S name="stinger" at={SH.C + 12} volume={0.75} dur={70} />
