@@ -69,6 +69,7 @@ def kind(o):
     return 'cyl'
 for o in list(bpy.data.objects):
     if o.type != 'MESH' or o.location.z < -40: continue
+    if o.name.startswith(('amir', 'daus')) or (o.parent and o.parent.name in ('amir', 'daus')): continue
     k = kind(o)
     mats = [hex_of(m) for m in o.data.materials if m]
     h = mats[0] if mats else None

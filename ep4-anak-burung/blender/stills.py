@@ -369,11 +369,25 @@ ico('#ffffff', (-12, 50, 22), 3, scl=(2.2, 1, 0.7)); ico('#ffffff', (10, 55, 28)
 peacock('merakBg', (-3.5, 4.2, 0), -60)
 bird('perch1', (3.8, 5.0, 1.2), -100, 0.8, 'fold')
 
-DAUS = person('daus', '#2f7f7a', '#2b3440', '#d6a07a', 'cap', (0, 0, 0), face=0)
-AMIR = person('amir', '#b5532b', '#3b2a20', '#c99067', 'kopiah', (-2, 0, 0), face=0)
-PHONE = box('#1a110d', (0, -0.07, -0.66), (0.09, 0.02, 0.17), parent=DAUS['armR'])
-box('#5aa6b0', (0, -0.012, 0), (0.8, 0.5, 0.85), parent=PHONE)
-HCH = chick((0, -0.06, -0.72), 0, 1.0, parent=DAUS['armL'])
+MPFB = '--mpfb' in ARGS
+if MPFB:
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mpfb_chars.py')).read())
+    DAUS = build_human('daus', (0, 0, 0), 0); AMIR = build_human('amir', (-2, 0, 0), 0)
+    amir_extras(AMIR)
+    for H_ in (DAUS, AMIR): H_['root'] = H_['rig']
+    rigD = DAUS['rig']; bpy.context.view_layer.update()
+    wR = rigD.matrix_world @ rigD.pose.bones['wrist.R'].tail; wL = rigD.matrix_world @ rigD.pose.bones['wrist.L'].tail
+    PHONE = box('#1a110d', (wR.x - 0.02, wR.y - 0.03, wR.z - 0.05), (0.075, 0.012, 0.15))
+    box('#5aa6b0', (0, -0.6, 0), (0.85, 0.3, 0.88), parent=PHONE)
+    attach(PHONE, DAUS, 'wrist.R')
+    HCH = chick((wL.x + 0.03, wL.y - 0.02, wL.z - 0.02), 0, 0.6)
+    attach(HCH, DAUS, 'wrist.L')
+else:
+    DAUS = person('daus', '#2f7f7a', '#2b3440', '#d6a07a', 'cap', (0, 0, 0), face=0)
+    AMIR = person('amir', '#b5532b', '#3b2a20', '#c99067', 'kopiah', (-2, 0, 0), face=0)
+    PHONE = box('#1a110d', (0, -0.07, -0.66), (0.09, 0.02, 0.17), parent=DAUS['armR'])
+    box('#5aa6b0', (0, -0.012, 0), (0.8, 0.5, 0.85), parent=PHONE)
+    HCH = chick((0, -0.06, -0.72), 0, 1.0, parent=DAUS['armL'])
 MOM = bird('mom', (0, -40, -50), 0, 1.0, 'up')
 
 # ---------- set 2: Padang pasir senja (x=200) ----------
@@ -455,7 +469,7 @@ def wings(b, mode):
 
 # ---------- still ----------
 def s1():  # hook: Daus pegang anak burung + telefon, mak burung serang
-    env(*FARM); HCH.scale = (globals().get('HCH_S', 1.3),) * 3
+    env(*FARM); HCH.scale = ((0.6 if MPFB else globals().get('HCH_S', 1.3)),) * 3
     pose(DAUS, (0.2, 0.9, 0), 20, armL=(-55, 0, -30), armR=(-110, 0, -45), head=(-6, 0, -10))
     face(DAUS, 'excited'); mouth(DAUS, 0.8)
     hide([AMIR['root']]); place(ZCH[0], (0.8, 1.6, 1.68)); hide([ZCH[1]])
@@ -476,9 +490,10 @@ def s4():  # rombongan berhenti, cahaya menjauh
 def s7():  # Daus rasa bersalah, close-up
     env(*FARM); hide([AMIR['root']]); place(ZCH[0], (0.8, 1.6, 1.68)); hide([ZCH[1]])
     pose(DAUS, (0.2, 0.9, 0), 0, armL=(-55, 0, -30), armR=(0, 0, 0), head=(8, 0, 12))
-    HCH.scale = (globals().get('HCH_S', 1.3),) * 3; face(DAUS, 'guilty'); mouth(DAUS, 0.15)
+    HCH.scale = ((0.6 if MPFB else globals().get('HCH_S', 1.3)),) * 3; face(DAUS, 'guilty'); mouth(DAUS, 0.15)
     place(MOM, (1.25, 0.6, 2.05), (0, 0, 150), 1.0); wings(MOM, 'fold')
-    shoot((0.15, -1.5, 1.85), (0.45, 0.9, 1.75), 38)
+    if MPFB: shoot((0.0, -1.35, 1.5), (0.3, 0.9, 1.42), 34)
+    else: shoot((0.15, -1.5, 1.85), (0.45, 0.9, 1.75), 38)
 def s5():  # sahabat ambil anak burung
     env(*DUSK)
     place(DCH[0], (HX - 0.42, 1.4, 1.15)); place(DCH[1], (HX - 0.05, 1.05, 1.32), (0, 0, -60))
@@ -514,6 +529,47 @@ def s12():  # CTA
     HCH.scale = (0, 0, 0); place(MOM, (0.82, 1.62, 1.82), (0, 0, -100), 0.95); wings(MOM, 'fold')
     shoot((0, -5.5, 1.9), (0, 1.5, 1.6), 30)
 
+if MPFB:
+    EXU = {
+        'neutral': {}, 'smile': {'mouthSmileLeft': .55, 'mouthSmileRight': .55},
+        'happy': {'mouthSmileLeft': .85, 'mouthSmileRight': .85, 'cheekSquintLeft': .4, 'cheekSquintRight': .4, 'eyeSquintLeft': .25, 'eyeSquintRight': .25},
+        'surprised': {'browInnerUp': .8, 'browOuterUpLeft': .7, 'browOuterUpRight': .7, 'eyeWideLeft': .7, 'eyeWideRight': .7},
+        'sincere': {'mouthSmileLeft': .3, 'mouthSmileRight': .3, 'browInnerUp': .3},
+        'curious': {'browOuterUpLeft': .6, 'browInnerUp': .3, 'mouthSmileRight': .15},
+        'guilty': {'browInnerUp': .8, 'mouthFrownLeft': .5, 'mouthFrownRight': .5, 'eyeLookDownLeft': .4, 'eyeLookDownRight': .4, 'mouthPressLeft': .3, 'mouthPressRight': .3},
+        'excited': {'mouthSmileLeft': .9, 'mouthSmileRight': .9, 'eyeWideLeft': .35, 'eyeWideRight': .35, 'browInnerUp': .4},
+    }
+    def _apply(p):
+        d = dict(p.get('ex', {})); d['jawOpen'] = p.get('jaw', 0.0)
+        expression(p, d)
+    def face(p, kind):
+        p['ex'] = EXU[kind]; _apply(p)
+    def mouth(p, op=0.0):
+        p['jaw'] = op * 0.38; _apply(p)
+    from mathutils import Euler, Matrix
+    def aim(p, bone, d):
+        rig = p['rig']; b = rig.pose.bones[bone]
+        bpy.context.view_layer.update()
+        M = b.matrix.copy()
+        y = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
+        q = y.rotation_difference(d.normalized())
+        R3 = q.to_matrix() @ M.to_3x3()
+        b.matrix = Matrix.Translation(M.translation) @ R3.to_4x4()
+    def _dir(e):
+        return Euler([math.radians(a) for a in e], 'XYZ').to_matrix() @ Vector((0, 0, -1))
+    def pose(p, loc, rotz, armL=(0, 0, 0), armR=(0, 0, 0), head=(0, 0, 0), hip=(0, 0, 0)):
+        p['root'].location = loc; R(p['root'], (0, 0, rotz))
+        for b in p['rig'].pose.bones: b.rotation_mode = 'XYZ'; b.rotation_euler = (0, 0, 0); b.rotation_quaternion = (1, 0, 0, 0)
+        for side, e in (('L', armL), ('R', armR)):
+            d = _dir(e)
+            if e == (0, 0, 0): d = Vector((0.12 if side == 'L' else -0.12, 0.0, -1))
+            aim(p, f'upperarm01.{side}', d)
+            raised = d.z > -0.6
+            d2 = (d + Vector((0, -0.45, 0.25)) if raised else d + Vector((0, -0.18, 0.0)))
+            aim(p, f'lowerarm01.{side}', d2)
+        bend(p, 'head', head[0], head[2] * 0.6, -head[1])
+        bend(p, 'neck01', head[0] * 0.4, 0, 0)
+    for P_ in (DAUS, AMIR): pose(P_, tuple(P_['root'].location), 0)
 for P_ in (DAUS, AMIR):
     face(P_, 'neutral'); mouth(P_, 0)
 
