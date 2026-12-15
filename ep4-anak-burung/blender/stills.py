@@ -256,6 +256,9 @@ def shadowfig(loc, rotz, parent=None, length=2.2, col='#6e4428'):
     cyl(col, (length * 0.98, 0, 0.02), 0.16, 0.02, parent=r, v=8)
     return r
 
+if '--real' in ARGS:
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chars.py')).read())
+
 # ---------- aset baru EP4 ----------
 def R(o, deg): o.rotation_euler = [math.radians(a) for a in deg]
 
@@ -303,10 +306,13 @@ def bush(loc, s=1.0, col='#56722f'):
     return r
 
 def hand(loc, rot, parent=None):
-    """Tangan sahabat: lengan jubah putih + tangan, tiada wajah."""
+    """Tangan sahabat: lengan jubah putih + tangan berjari, tiada wajah."""
     r = emp(loc, parent, rot=rot)
-    cyl('#f3efe6', (0, 0, 0.3), 0.075, 0.55, parent=r, v=6, r2=0.11)
-    ico('#c99067', (0, 0, -0.04), 0.065, scl=(1, 0.8, 1.2), parent=r)
+    cyl('#f3efe6', (0, 0, 0.3), 0.062, 0.5, parent=r, v=18, r2=0.085)
+    ico('#c99067', (0, 0, 0.02), 0.045, sub=2, scl=(0.5, 1, 1.15), parent=r)
+    for i, yy in enumerate((-0.022, -0.007, 0.008, 0.022)):
+        cyl('#c99067', (0, yy, -0.045), 0.0105, 0.07, parent=r, v=8)
+    cyl('#c99067', (0.012, -0.03, 0.025), 0.011, 0.06, rot=(40, 0, 0), parent=r, v=8)
     return r
 
 def orb(loc, e=150):
@@ -327,10 +333,10 @@ def tent(loc, rotz=0, col='#7a5233'):
 def face(p, kind):
     a, z, sm, es = EXPR[kind]
     R(p['browL'], (0, a, 0)); R(p['browR'], (0, -a, 0))
-    p['browL'].location.z = 0.1 + z; p['browR'].location.z = 0.1 + z
+    p['browL'].location.z = p.get('bz', 0.1) + z * (0.6 if 'bz' in p else 1); p['browR'].location.z = p['browL'].location.z
     R(p['cL'], (0, -sm, 0)); R(p['cR'], (0, sm, 0))
     p['eyeL'].scale = (es,) * 3; p['eyeR'].scale = (es,) * 3
-def mouth(p, op=0.0): p['mc'].scale = (1, 1, 0.012 + op * 0.055)
+def mouth(p, op=0.0): p['mc'].scale = (1, 1, 0.012 + op * 0.045)
 EXPR = {
     'neutral': (0, 0, 0, 1.0), 'smile': (-5, 0.008, 28, 1.0), 'happy': (-10, 0.015, 38, 1.05),
     'surprised': (-12, 0.03, -5, 1.35), 'sincere': (-10, 0.006, 15, 1.0), 'curious': (-6, 0.02, 5, 1.12),
@@ -449,7 +455,7 @@ def wings(b, mode):
 
 # ---------- still ----------
 def s1():  # hook: Daus pegang anak burung + telefon, mak burung serang
-    env(*FARM); HCH.scale = (1.3,) * 3
+    env(*FARM); HCH.scale = (globals().get('HCH_S', 1.3),) * 3
     pose(DAUS, (0.2, 0.9, 0), 20, armL=(-55, 0, -30), armR=(-110, 0, -45), head=(-6, 0, -10))
     face(DAUS, 'excited'); mouth(DAUS, 0.8)
     hide([AMIR['root']]); place(ZCH[0], (0.8, 1.6, 1.68)); hide([ZCH[1]])
@@ -470,7 +476,7 @@ def s4():  # rombongan berhenti, cahaya menjauh
 def s7():  # Daus rasa bersalah, close-up
     env(*FARM); hide([AMIR['root']]); place(ZCH[0], (0.8, 1.6, 1.68)); hide([ZCH[1]])
     pose(DAUS, (0.2, 0.9, 0), 0, armL=(-55, 0, -30), armR=(0, 0, 0), head=(8, 0, 12))
-    HCH.scale = (1.3,) * 3; face(DAUS, 'guilty'); mouth(DAUS, 0.15)
+    HCH.scale = (globals().get('HCH_S', 1.3),) * 3; face(DAUS, 'guilty'); mouth(DAUS, 0.15)
     place(MOM, (1.25, 0.6, 2.05), (0, 0, 150), 1.0); wings(MOM, 'fold')
     shoot((0.15, -1.5, 1.85), (0.45, 0.9, 1.75), 38)
 def s5():  # sahabat ambil anak burung
@@ -511,11 +517,18 @@ def s12():  # CTA
 for P_ in (DAUS, AMIR):
     face(P_, 'neutral'); mouth(P_, 0)
 
+if '--real' in ARGS:
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'real.py')).read())
 eng = arg('--engine', 'EEVEE')
 scn.render.engine = {'EEVEE': 'BLENDER_EEVEE', 'WORKBENCH': 'BLENDER_WORKBENCH', 'CYCLES': 'CYCLES'}[eng]
 try:
     scn.eevee.taa_render_samples = int(arg('--samples', 24)); scn.eevee.use_shadows = True
 except Exception: pass
+if eng == 'CYCLES':
+    scn.cycles.device = 'CPU'; scn.cycles.samples = int(arg('--samples', 64))
+    scn.cycles.use_denoising = True; scn.cycles.use_adaptive_sampling = True
+    scn.cycles.max_bounces = 6; scn.cycles.diffuse_bounces = 3; scn.cycles.glossy_bounces = 2
+    scn.cycles.transmission_bounces = 4; scn.cycles.transparent_max_bounces = 8
 scn.render.image_settings.file_format = 'PNG'
 out = os.path.abspath(arg('--render', '/tmp/ep4stills')); os.makedirs(out, exist_ok=True)
 SHOTS = dict(s1=s1, s2=s2, s3=s3, s4=s4, s5=s5, s6=s6, s7=s7, s8=s8, s9=s9, s10=s10, s11=s11, s12=s12)
