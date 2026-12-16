@@ -48,6 +48,12 @@ def reset():
     _reset(); place(POST, (5.0, -40, -50))
     for w in TOUCH_RESET: w()
 TOUCH_RESET = []
+def s09():  # draf 2: Raja sampaikan sabda kepada Ameng (bukan set gelap)
+    reset(); hide([ZCH[1]])
+    pose(AMENG, (3.5, -4.1, 0), -62, armL=(-40, 0, 10), foreL=-75, head=(6, 0, 0)); face(AMENG, 'curious')
+    pose(RAJA, (1.8, -5.0, 0), 118, armR=(-35, 0, 0), foreR=-40, head=(-4, 0, 0)); face(RAJA, 'sincere')
+    place(MOM, (4.6, -3.0, 2.2), (0, 0, 200), 0.9); wings(MOM, 'fold')
+    shoot((5.24, -9.39, 1.6), (2.65, -4.55, 1.25), 30, focus=H(RAJA), f=2.8)
 BASE = dict(s01=s01, s02=s02, s03=s03, s04=s04, s05=s05, s06=s06, s07=s07, s08=s08, s09=s09, s10=s10, s11=s11, s12=s12, s13=s13)
 
 # ---------- set semula benda yang syot gurun/gelap ubah ----------
@@ -61,6 +67,16 @@ def reset_desert():
         l, r, s = DEF[o.name]; o.location = l; o.rotation_euler = r; o.scale = s
     DORB_L.data.energy = 150; SORB_L.data.energy = 300; FL.data.energy = 200
 TOUCH_RESET.append(reset_desert)
+# orang ramai & anak burung tajuk: pose tetap, simpan dan pulihkan setiap frame (elak putaran terkumpul)
+FIXED = []
+for c_ in CROWD:
+    FIXED += [c_['head'], c_['hip'], c_['armL'], c_['armR'], c_['root']]
+FIXED += list(TCH) + [SORB]
+FIX0 = {o.name: (tuple(o.location), tuple(o.rotation_euler), tuple(o.scale)) for o in FIXED}
+def reset_fixed():
+    for o in FIXED:
+        l, r, s_ = FIX0[o.name]; o.location = l; o.rotation_euler = r; o.scale = s_
+TOUCH_RESET.append(reset_fixed)
 
 # ---------- utiliti masa ----------
 def ss(x):  # smoothstep
@@ -114,13 +130,14 @@ def add_rot(o, d):
 def idle(p, nm, t, sc, talking_amp=1.0):
     """nafas, kelip, gerak kepala ketika bercakap"""
     add_rot(p['hip'], (0.8 * math.sin(t * 1.7), 0, 1.2 * math.sin(t * 0.9)))
-    op = talk(sc, nm, t)
+    tg_ = sc['start'] + t                      # masa global (perkataan dalam timing.json guna masa global)
+    op = talk(sc, nm, tg_)
     mouth(p, op * talking_amp)
-    if speaking(sc, nm, t):
+    if speaking(sc, nm, tg_):
         add_rot(p['head'], (3.5 * math.sin(t * 4.1) + 3 * op, 0, 4 * math.sin(t * 1.3)))
     else:
         add_rot(p['head'], (1.0 * math.sin(t * 1.1), 0, 2 * math.sin(t * 0.7)))
-    b = blink(nm, t)
+    b = blink(nm, tg_)
     if b:
         for e in (p['eyeL'], p['eyeR']): e.scale = (e.scale[0], e.scale[1], e.scale[2] * (1 - 0.9 * b))
 
@@ -174,7 +191,7 @@ def a02(t, D, sc):
         flap(MOM, t, 9, 55); face(AMENG, 'surprised')
         add_rot(AMENG['hip'], (-10 * k, 0, 0)); R(AMENG['armR'], (lerp(-115, -150, k), 0, -10))
         R(AMENG['armL'], (-45 - 20 * k, 0, 10)); add_rot(AMENG['head'], (-8 * k, 0, 0))
-    mouth(AMENG, talk(sc, 'ameng', t) * 1.1)
+    mouth(AMENG, talk(sc, 'ameng', sc['start'] + t) * 1.1)
 def a03(t, D, sc):
     p, tg, l, r = cam_move('push', ss(t / D), 0.12); finish_cam(p, tg, l, r, focus=H(RAJA))
     idle(RAJA, 'raja', t, sc); idle(AMENG, 'ameng', t, sc)
@@ -201,9 +218,11 @@ def a06(t, D, sc):
     FL.data.energy = 200 + 40 * math.sin(t * 13)
 def a07(t, D, sc):
     p, tg, l, r = cam_move('orbit', ss(t / D), 30); r = r + 6 * math.sin(t * 0.8)
-    c = Vector((HX - 0.3, 1.2, 2.3)); a = t * 2.2
-    DMOM.location = c + Vector((0.7 * math.cos(a), 0.7 * math.sin(a), 0.15 * math.sin(a * 2)))
+    c = Vector((HX - 0.5, 2.6, 3.0)); a = t * 2.0
+    DMOM.location = c + Vector((0.55 * math.cos(a), 0.45 * math.sin(a), 0.12 * math.sin(a * 2)))
+    DMOM.scale = (0.8,) * 3
     R(DMOM, (0, 15, math.degrees(a) + 90)); flap(DMOM, t, 7, 55)
+    tg = tg.lerp(c, 0.7)
     finish_cam(p, tg, l, r, focus=DMOM.location, f=2.0)
 def a08(t, D, sc):
     p, tg, l, r = cam_move('push', ss(t / D), 0.3)
@@ -212,9 +231,19 @@ def a08(t, D, sc):
     add_rot(AMENG['head'], (0, 0, -18 * ss(t / 1.0)))           # toleh ke mak burung
     add_rot(MOM, (0, 0, 10 * math.sin(t * 3)))
 def a09(t, D, sc):
-    p, tg, l, r = cam_move('push', ss(t / D), 0.25); finish_cam(p, tg, l, r)
-    SORB_L.data.energy = 300 + 120 * ss((t - 2.0) / 2) + 40 * math.sin(t * 2.5)
-    s = 1 + 0.06 * math.sin(t * 2.5); SORB.scale = (s, s, s); add_rot(SORB, (0, 0, t * 8))
+    tq = word_time(sc, 'Siapa', sc['start'] + D * 0.4) - sc['start']     # mula petik sabda
+    # dua-syot, kemudian tolak perlahan ke arah Raja bila sabda dibaca
+    u = ss((t - tq + 0.5) / 2.5)
+    p, tg, l, r = cam_move('push', ss(t / D) * 0.3 + u * 0.7, 0.45)
+    tg = tg.lerp(H(RAJA) - Vector((0, 0, 0.15)), u * 0.6)
+    finish_cam(p, tg, l, r, focus=H(RAJA), f=2.4)
+    idle(RAJA, 'raja', t, sc); idle(AMENG, 'ameng', t, sc)
+    k = ss((t - tq) / 0.8)                   # Raja angkat tangan, serius
+    R(RAJA['armR'], (lerp(-35, -80, k) + 6 * math.sin(t * 3) * k, 0, lerp(0, -15, k))); R(RAJA['foreR'], (lerp(-40, -70, k), 0, 0))
+    if t > tq: face(RAJA, 'guilty' if False else 'sincere')
+    g = ss((t - tq - 2.0) / 1.0)             # Ameng tunduk tengok anak burung di tangan
+    add_rot(AMENG['head'], (14 * g, 0, 8 * g))
+    if t > tq + 2.0: face(AMENG, 'guilty')
 def a10(t, D, sc):
     p, tg, l, r = cam_move('crane', ss(t / D), frm=(0, 0, 0.4))
     k = ss(t / (D * 0.5)); land = ss((t - D * 0.35) / (D * 0.4))
@@ -225,6 +254,7 @@ def a10(t, D, sc):
     else: wings(DMOM, 'fold')
     finish_cam(p, tg, l, r, focus=SHOT['focus'], f=2.4)
 def a11(t, D, sc):
+    env('#f2c08a', 4.6, '#ffd2a0', (55, 0, -150), 1.15)   # lebih terang dari senja biasa
     p, tg, l, r = cam_move('crane', ss(t / D), frm=(-0.8, -1.5, 1.6)); finish_cam(p, tg, l, r, focus=SHOT['focus'], f=2.0)
     FL.data.energy = 200 + 40 * math.sin(t * 13)
 def a12(t, D, sc):
@@ -254,11 +284,12 @@ def finish_cam(p, tg, l, r, focus=None, f=None):
     apply_cam(p, tg, l, focus if focus is not None else SHOT['focus'], f if f is not None else SHOT['f'], r)
 
 ANIM = dict(s01=a01, s02=a02, s03=a03, s04=a04, s05=a05, s06=a06, s07=a07, s08=a08, s09=a09, s10=a10, s11=a11, s12=a12, s13=a13)
-ZOO_SHOTS = {'s01', 's02', 's03', 's08', 's12', 's13'}
+ZOO_SHOTS = {'s01', 's02', 's03', 's08', 's09', 's12', 's13'}
 
 def state_at(f):
     t = (f - 1) / FPS
     sc = next((s for s in SCENES if s['start'] <= t < s['end']), SCENES[-1])
+    for w in TOUCH_RESET: w()
     BASE[sc['id']]()
     tl = t - sc['start']; D = sc['end'] - sc['start']
     if sc['id'] in ZOO_SHOTS:
@@ -367,6 +398,10 @@ try: scn.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 scn.render.image_settings.file_format = 'PNG'
 if arg('--save'): bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg('--save')))
+if arg('--probe'):
+    for f in [int(x) for x in arg('--probe').split(',')]:
+        scn.frame_set(f)
+        print('PROBE', f, 'cam', tuple(round(v, 2) for v in CAM.matrix_world.translation), 'raja', tuple(round(v, 2) for v in RAJA['root'].matrix_world.translation), 'ameng', tuple(round(v, 2) for v in AMENG['root'].matrix_world.translation), 'fwd', tuple(round(v, 2) for v in (CAM.matrix_world.to_3x3() @ Vector((0, 0, -1)))), 'lens', round(cd.lens, 1), 'rh', tuple(round(v, 2) for v in RAJA['head'].matrix_world.translation), 'ah', tuple(round(v, 2) for v in AMENG['head'].matrix_world.translation), 'rs', tuple(round(v, 2) for v in RAJA['root'].scale), 'hip', tuple(round(math.degrees(v)) for v in RAJA['hip'].rotation_euler), 'rot', tuple(round(math.degrees(v)) for v in CAM.rotation_euler), flush=True)
 OUT = arg('--render')
 if OUT:
     OUT = os.path.abspath(OUT); os.makedirs(OUT, exist_ok=True)

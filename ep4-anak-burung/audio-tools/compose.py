@@ -94,7 +94,7 @@ def wt(sc, txt):
     return SC[sc]['start']
 ev = []  # (file, start, vol, dur or None, fade)
 def bed(f, a, b, v): ev.append((f, a, v, b - a, 0.4))
-for sc in ('s01', 's02', 's03', 's08', 's12', 's13'): bed('amb_zoo_1.mp3', SC[sc]['start'], SC[sc]['end'], 0.35)
+for sc in ('s01', 's02', 's03', 's08', 's09', 's12', 's13'): bed('amb_zoo_1.mp3', SC[sc]['start'], SC[sc]['end'], 0.35)
 for sc in ('s05', 's06', 's07', 's10', 's11'): bed('desert_1.mp3', SC[sc]['start'], SC[sc]['end'], 0.4)
 bed('fire_1.mp3', SC['s11']['start'], SC['s11']['end'], 0.5)
 ev.append(('shutter_1.mp3', wt('s02', 'selfie') + 0.4, 0.9, None, 0))
@@ -104,11 +104,11 @@ ev.append(('chicks_1.mp3', SC['s04']['start'], 0.5, SC['s04']['end'] - SC['s04']
 ev.append(('chicks_2.mp3', SC['s06']['start'], 0.45, SC['s06']['end'] - SC['s06']['start'], 0.3))
 ev.append(('mombird_1.mp3', SC['s07']['start'], 0.5, SC['s07']['end'] - SC['s07']['start'], 0.5))
 ev.append(('mombird_2.mp3', SC['s08']['start'], 0.25, SC['s08']['end'] - SC['s08']['start'], 0.3))
-ev.append(('boom_1.mp3', SC['s09']['start'], 0.8, None, 0))
+ev.append(('boom_1.mp3', wt('s09', 'Siapa') - 0.2, 0.55, None, 0))
 ev.append(('boom_2.mp3', wt('s09', 'Pulangkan') - 0.1, 0.45, None, 0))
 ev.append(('chime_1.mp3', SC['s10']['start'] + 0.8, 0.5, None, 0))
 ev.append(('chime_2.mp3', SC['s12']['lines'][-1]['start'] + 1.2, 0.45, None, 0))
-for sc in ('s04', 's05', 's08', 's09', 's12'): ev.append(('whoosh_1.mp3', SC[sc]['start'] - 0.35, 0.45, None, 0))
+for sc in ('s04', 's05', 's08', 's10', 's12'): ev.append(('whoosh_1.mp3', SC[sc]['start'] - 0.35, 0.45, None, 0))
 
 def mix(out):
     cmd = ['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'vo_track.wav'), '-i', os.path.join(SFX, 'music.mp3')]
@@ -137,5 +137,5 @@ if __name__ == '__main__':
             fl.append(f"[{last}][{i + 2}:v]overlay={x}:{y}:enable='between(t,{a:.3f},{b:.3f})':shortest=1[v{i + 1}]"); last = f'v{i + 1}'
         open('/tmp/fc.txt', 'w').write(';'.join(fl))
         subprocess.run(cmd + ['-filter_complex_script', '/tmp/fc.txt', '-map', f'[{last}]', '-map', '1:a', '-c:v', 'libx264', '-crf', '19',
-                              '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(T['total']), '-movflags', '+faststart', out], check=True)
+                              '-preset', os.environ.get('PRESET','medium'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(T['total']), '-movflags', '+faststart', out], check=True)
         print('video ok', out)
