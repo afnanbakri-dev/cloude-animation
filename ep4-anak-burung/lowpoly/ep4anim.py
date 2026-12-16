@@ -171,27 +171,51 @@ def a01(t, D, sc):
     AMENG['root'].location = vl((1.8, -6.5, 0), (3.5, -4.1, 0), ss(t / D * 1.1))
     R(AMENG['root'], (0, 0, 150)); walk(AMENG, t)
     idle(AMENG, 'ameng', t, sc)
+    HCH.scale = (0, 0, 0); place(ZCH[1], (3.86, -3.33, 1.66))
 def walk(p, t, sp=7.0, a=22):
     s = math.sin(t * sp)
     R(p['armL'], (a * s, 0, 4)); R(p['armR'], (-a * s, 0, -4)); add_rot(p['hip'], (0, 0, 3 * s))
     p['root'].location.z = 0.02 * abs(math.cos(t * sp))
 def a02(t, D, sc):
-    te = word_time(sc, 'eh', D * 0.55) - sc['start']
-    p, tg, l, r = cam_move('push', ss(t / D), 0.12)
-    if t > te: p = p + Vector((math.sin(t * 37) * 0.025, 0, math.cos(t * 29) * 0.02)) * max(0, 1 - (t - te) / 1.2)  # kamera goyang
-    finish_cam(p, tg, l, r, focus=H(AMENG))
-    idle(AMENG, 'ameng', t, sc)
-    if t < te:
-        R(AMENG['armR'], (lerp(-60, -115, ss(t / 0.8)), 0, -30)); R(MOM, (0, -25, 160))
-        MOM.location = (3.6 + 2.5, -4.3 + 3.0, 2.45 + 3.5)   # belum nampak
-        face(AMENG, 'excited')
+    """draf 3: Ameng AMBIL anak burung dari sarang (jelas), selfie, baru mak burung serang"""
+    st = sc['start']
+    tg_ = word_time(sc, 'Meh', st + 1.4) - st          # saat tangan ambil anak burung
+    tself = word_time(sc, 'selfie', st + 3.5) - st
+    te = word_time(sc, 'eh', st + D * 0.7) - st
+    grab = t >= tg_
+    # anak burung: dalam sarang sebelum diambil, kemudian dalam tangan kiri Ameng
+    place(ZCH[1], (3.86, -3.33, 1.66) if not grab else (3.86, -40, -50))
+    HCH.scale = ((0.85,) * 3) if grab else (0, 0, 0)
+    # badan: menghadap sarang & jengket -> pusing ke kamera
+    turn = ss((t - tg_ - 0.1) / 0.7)
+    AMENG['root'].location = vl((3.68, -3.98, 0.04 * (1 - turn)), (3.5, -4.1, 0), turn)
+    R(AMENG['root'], (0, 0, lerp(172, 350, turn)))
+    reach = ss(t / max(0.3, tg_ - 0.1))
+    if not grab or turn < 0.05:
+        R(AMENG['armL'], (lerp(-20, -150, reach), 0, lerp(4, 18, reach))); R(AMENG['foreL'], (lerp(-10, -5, reach), 0, 0))
+        R(AMENG['armR'], (-10, 0, -4)); R(AMENG['head'], (lerp(0, -22, reach), 0, 0))
     else:
-        k = ss((t - te) / 0.5)
-        MOM.location = vl((6.1, -1.3, 5.9), (3.6, -4.3, 2.45), k) + Vector((0.08 * math.sin(t * 9), 0, 0.06 * math.sin(t * 11)))
-        flap(MOM, t, 9, 55); face(AMENG, 'surprised')
-        add_rot(AMENG['hip'], (-10 * k, 0, 0)); R(AMENG['armR'], (lerp(-115, -150, k), 0, -10))
-        R(AMENG['armL'], (-45 - 20 * k, 0, 10)); add_rot(AMENG['head'], (-8 * k, 0, 0))
-    mouth(AMENG, talk(sc, 'ameng', sc['start'] + t) * 1.1)
+        R(AMENG['armL'], (lerp(-150, -45, turn), 0, lerp(18, 10, turn))); R(AMENG['foreL'], (lerp(-5, -75, turn), 0, 0))
+        up = ss((t - tself + 0.6) / 0.6)
+        R(AMENG['armR'], (lerp(-10, -115, up), 0, lerp(-4, -30, up))); R(AMENG['foreR'], (-50, 0, 0))
+    # kamera: mula sisi (nampak sarang + tangan), kemudian masuk ke depan Ameng
+    k = ss((t - tg_) / 1.1)
+    p0, t0 = Vector((2.05, -4.75, 1.65)), Vector((3.8, -3.4, 1.45))
+    p1, tg1, l, r = cam_move('push', ss(t / D), 0.12)
+    p = p0.lerp(p1, k); tgt = t0.lerp(tg1, k)
+    if t > te: p = p + Vector((math.sin(t * 37) * 0.025, 0, math.cos(t * 29) * 0.02)) * max(0, 1 - (t - te) / 1.2)
+    finish_cam(p, tgt, lerp(28, l, k), r, focus=Vector((3.8, -3.4, 1.6)).lerp(H(AMENG), k))
+    idle(AMENG, 'ameng', t, sc)
+    face(AMENG, 'excited')
+    if t < te:
+        R(MOM, (0, -25, 160)); MOM.location = (6.1, -1.3, 5.9)          # belum nampak
+    else:
+        kk = ss((t - te) / 0.5)
+        MOM.location = vl((6.1, -1.3, 5.9), (3.6, -4.3, 2.45), kk) + Vector((0.08 * math.sin(t * 9), 0, 0.06 * math.sin(t * 11)))
+        R(MOM, (0, -25, 160)); flap(MOM, t, 9, 55); face(AMENG, 'surprised')
+        add_rot(AMENG['hip'], (-10 * kk, 0, 0)); R(AMENG['armR'], (lerp(-115, -150, kk), 0, -10))
+        R(AMENG['armL'], (-45 - 20 * kk, 0, 10)); add_rot(AMENG['head'], (-8 * kk, 0, 0))
+    mouth(AMENG, talk(sc, 'ameng', st + t) * 1.1)
 def a03(t, D, sc):
     p, tg, l, r = cam_move('push', ss(t / D), 0.12); finish_cam(p, tg, l, r, focus=H(RAJA))
     idle(RAJA, 'raja', t, sc); idle(AMENG, 'ameng', t, sc)

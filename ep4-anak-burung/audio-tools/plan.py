@@ -56,10 +56,13 @@ for sc in SC:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_t.wav', '-af', f'atempo={TEMPO}', fn], check=True)
         d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', fn], capture_output=True, text=True).stdout)
-        words = []
+        words = []; inb = False
         for w_ in l['words']:
             if w_.get('type', 'word') != 'word' or not w_['text'].strip(): continue
-            tag = w_['text'].startswith('[')
+            tx = w_['text']
+            tag = inb or tx.startswith('[')            # tag berbilang perkataan: [short pause], [laughs softly]
+            if tx.startswith('['): inb = True
+            if ']' in tx: inb = False
             words.append(dict(text=w_['text'], tag=tag, t0=round(t + mp(w_['start']) / TEMPO, 3), t1=round(t + mp(w_['end']) / TEMPO, 3)))
         lines.append(dict(who=l['who'], file=os.path.basename(fn), start=round(t, 3), dur=round(d, 3), words=words))
         track.append((t, fn)); t += d + GAP

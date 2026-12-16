@@ -12,7 +12,7 @@ ORANGE = (255, 166, 60); WHITE = (255, 255, 255)
 KEY = {'nabi', 'burung', 'anaknya', 'anak', 'mak', 'api', 'sayang', 'kacau', 'al-hijrah', 'selfie', 'serang', 'semut',
        'pulangkan', 'menyakiti', 'humarah', 'merayu', 'tenang', 'menyeksa', 'tuhan', 'perasaan', 'sorry', 'merak', 'arnab'}
 
-def clean(w): return w.strip()
+def clean(w): return w.strip().replace('Chomel', 'Comel').replace('chomel', 'comel')
 def is_key(w): return re.sub(r'[^\w-]', '', w.lower()) in KEY
 
 def text_img(words, size=66, path=None, maxw=940):
