@@ -104,9 +104,7 @@ def build_makjah(P, tud='#5b3d78', tud2='#4a3066'):
     ico(tud, (0, 0.045, 0.215), 0.15, sub=2, scl=(1.02, 0.95, 1.08), parent=h)            # belakang kepala
     # tudung labuh: tutup bahu & dada, hujung depan meruncing
     cyl(tud, (0, 0.0, 0.47), 0.13, 0.12, parent=hp, r2=0.17, v=10, scl=(1, 0.85, 1))
-    cyl(tud, (0, 0.01, 0.33), 0.17, 0.22, parent=hp, r2=0.3, v=10, scl=(1, 0.78, 1))
-    bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.16, radius2=0.0, depth=0.22)
-    _fin(bpy.context.object, tud2, (0, -0.17, 0.2), (-90 + 8, 0, 0), (1.0, 1.0, 0.25), hp, None)
+    cyl(tud, (0, 0.0, 0.3), 0.17, 0.28, parent=hp, r2=0.265, v=10, scl=(1, 0.8, 1))
     ico('#e8c45a', (0, -0.15, 0.52), 0.016, sub=1, parent=hp)                                 # kerongsang
     for s_ in (-1, 1): ico('#e48a7a', (0.062 * s_, -0.1, 0.15), 0.018, sub=1, scl=(1, 0.3, 0.7), parent=h)  # pipi
 build_makjah(MAK)
@@ -178,7 +176,7 @@ def day_room():
 # ---- syot asas (pose & kamera permulaan) ----
 def b01():  # 2 pagi: Danish baring main phone, Ameng intai di pintu
     base_common(); night_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16); PGLOW.data.energy = 6
+    lie(DANISH, (LX - 1.55, 1.85, 0.66)); DPHONE.scale = (0.085, 0.015, 0.16); PGLOW.data.energy = 6
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70, head=(0, 0, 0))
     R(DANISH['root'], (0, 90, 0))
     pose(AMENG, (LX + 4.3, 0.95, 0), -80, armL=(-80, 0, 20), foreL=-30); face(AMENG, 'surprised')
@@ -190,20 +188,20 @@ def b02():  # bilik: Danish bawah selimut, Ameng goyang
     shoot((BEDX + 0.05, BEDY - 3.6, 1.7), (BEDX + 0.05, BEDY - 0.3, 0.95), 26, focus=(BEDX + 0.3, BEDY - 0.3, 0.9), f=4.5)
 def b03():  # Mak Jah minta tolong
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.66)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
     pose(MAK, (LX + 1.0, 0.75, 0), -50, armL=(-55, 0, 25), foreL=-55, armR=(-55, 0, -25), foreR=-55); face(MAK, 'sincere')
     BAKUL.location = (LX + 0.72, 0.5, 0.5); BAKUL.scale = (1, 1, 1)
     shoot((LX - 0.6, -3.7, 1.45), (LX + 0.1, 1.2, 1.05), 24, focus=H(MAK), f=3.5)
 def b04():  # problem statement: Ameng ke kamera
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.66)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
     pose(AMENG, (LX + 0.9, 1.0, 0), -8, armL=(-35, 0, 40), foreL=-110, armR=(-35, 0, -40), foreR=-110); face(AMENG, 'guilty')
     shoot((LX + 0.7, -3.0, 1.45), (LX + 0.3, 1.2, 1.15), 30, focus=H(AMENG), f=2.4)
 def b05():  # Raja masuk ikut pintu
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.66)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
     pose(AMENG, (LX + 0.6, 0.6, 0), -10, armL=(-20, 0, 10)); face(AMENG, 'surprised')
     pose(RAJA, (LX + 3.4, 0.9, 0), -90, armR=(-60, 0, 0), foreR=-40); face(RAJA, 'smile')
@@ -246,7 +244,7 @@ def b10():  # Tadabbur alam
     shoot((FX + 0.8, FY - 5.0, 0.9), (FX - 0.3, FY + 0.5, 1.9), 28, focus=H(DANISH), f=3.5)
 def b11():  # info kem: Raja & Ameng di ruang tamu
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.66)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
     pose(AMENG, (LX + 0.3, 0.2, 0), 22, armL=(-15, 0, 6), foreL=-20, armR=(-15, 0, -6), foreR=-20); face(AMENG, 'happy')
     pose(RAJA, (LX + 1.5, 0.3, 0), -20, armR=(-70, 0, -15), foreR=-40); face(RAJA, 'happy')
