@@ -140,10 +140,11 @@ def doa(p):
 def kenduri_room():
     env(*INDOOR); KDL.data.energy = 220
 def kenduri_guests():
-    sit(TOKWAN, (KDX - 0.3, 1.05), 180); face(TOKWAN, 'happy')
-    sit(GUESTS[0], (KDX - 1.6, 1.05), 180); sit(GUESTS[2], (KDX + 1.0, 1.05), 180)
-    sit(GUESTS[1], (KDX + 2.1, 1.0), 200); sit(GUESTS[4], (KDX - 2.4, 0.95), 160)
-    sit(GUESTS[3], (KDX - 2.6, -0.55), 20)
+    # seberang saprah: hadap -y (ke saprah & kamera); rotz 0 = hadap kamera
+    sit(TOKWAN, (KDX - 0.3, 1.05), 0); face(TOKWAN, 'happy')
+    sit(GUESTS[0], (KDX - 1.6, 1.05), 10); sit(GUESTS[2], (KDX + 1.0, 1.05), -10)
+    sit(GUESTS[1], (KDX + 2.1, 1.0), -25); sit(GUESTS[4], (KDX - 2.4, 0.95), 25)
+    sit(GUESTS[3], (KDX - 2.6, -0.55), -60)
     for g in [TOKWAN] + GUESTS: face(g, 'smile')
 
 # ======================= SYOT ASAS =======================
@@ -275,7 +276,7 @@ def a03(t, D, sc):
     p, tg, l, r = cam_move('push', ss(t / D), 0.3); finish_cam(p, tg, l, r)
     for g in [TOKWAN] + GUESTS: idle(g, None, t, sc)
     idle(MAK, 'mak', t, sc, 0.5); idle(AISYAH14, 'aisyah', t, sc, 0.5); idle(DANISH2, None, t, sc)
-    add_rot(TOKWAN['head'], (0, 0, -10)); add_rot(DANISH2['head'], (0, 0, -25))
+    add_rot(TOKWAN['head'], (0, 0, 15)); add_rot(DANISH2['head'], (0, 0, -25))
     add_rot(MAK['head'], (0, 0, -32 * ss(t / 0.4)))                                # Mak toleh bisik ke Aisyah
     k = ss((t - 0.8) / 0.5)
     add_rot(AISYAH14['hip'], (-6 * k, 0, 0))
