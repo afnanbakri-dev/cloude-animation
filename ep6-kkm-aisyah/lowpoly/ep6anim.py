@@ -49,7 +49,7 @@ for g in [AISYAH14] + GIRLS + GUESTS + [TOKWAN]: face(g, 'smile')
 # riba (untuk duduk bersila)
 LAPS = {}
 def make_lap(P, col):
-    LAPS[P['name']] = ico(col, (0, -0.13, -0.66), 0.3, sub=2, scl=(1.25, 1.0, 0.3), parent=P['hip'])
+    LAPS[P['name']] = ico(col, (0, -0.14, -0.24), 0.3, sub=2, scl=(1.3, 1.05, 0.32), parent=P['hip'])
 for P, col in [(AISYAH14, '#4f8aa0'), (MAK, '#7a2f4a'), (TOKWAN, '#f3efe6'), (AMENG, '#34465e'), (DANISH2, '#f3efe6')] + \
               [(GUESTS[0], '#5a8a6a'), (GUESTS[1], '#8a5a3a'), (GUESTS[2], '#6a6aa8'), (GUESTS[3], '#5a3a4a'), (GUESTS[4], '#3a5a8a')]:
     make_lap(P, col)
@@ -151,7 +151,7 @@ def b01():  # ruang tamu siang: Mak Jah baca mesej cikgu, Aisyah panik
     base6(); day_room()
     pose(MAK, (LX + 0.9, 0.6, 0), -25, armR=(-70, 0, -10), foreR=-70, armL=(-30, 0, 15), foreL=-50); face(MAK, 'excited')
     MAKPHONE.scale = (0.085, 0.015, 0.16); R(MAKPHONE, (90, 0, 0))
-    pose(AISYAH14, (LX - 0.6, 1.0, 0), 25); face(AISYAH14, 'smile')
+    pose(AISYAH14, (LX - 0.25, 1.1, 0), 20); face(AISYAH14, 'smile')
     shoot((LX + 0.5, -3.4, 1.35), (LX + 0.2, 0.9, 1.2), 28, focus=H(MAK), f=2.8)
 def b02():  # dapur pagi: Mak kemas beg, Aisyah mamai, Ameng lalu bawa cawan
     base6(); env(*MORN); KWIN.data.energy = 300
@@ -160,7 +160,7 @@ def b02():  # dapur pagi: Mak kemas beg, Aisyah mamai, Ameng lalu bawa cawan
     TELEKUNG.location = (KX + 0.0, 1.1, 0.79); TELEKUNG.scale = (1, 1, 1)
     pose(AISYAH14, (KX - 0.75, 0.2, 0), -15, head=(14, 0, 0)); face(AISYAH14, 'guilty'); eyes_closed(AISYAH14)
     pose(AMENG, (KX - 2.6, 0.0, 0), -70, armR=(-50, 0, 0), foreR=-70); CUP.scale = (1, 1, 1); face(AMENG, 'smile')
-    shoot((KX - 0.3, -3.6, 1.45), (KX - 0.2, 0.6, 1.1), 26, focus=H(AISYAH14), f=3.2)
+    shoot((KX - 0.55, -3.9, 1.45), (KX - 0.45, 0.6, 1.1), 24, focus=H(AISYAH14), f=3.2)
 def b03():  # kenduri: Mak bisik, Aisyah sorok belakang Mak
     base6(); kenduri_room(); kenduri_guests()
     sit(MAK, (KDX + 0.4, -0.55), 0); face(MAK, 'sincere')
@@ -168,13 +168,13 @@ def b03():  # kenduri: Mak bisik, Aisyah sorok belakang Mak
     sit(DANISH2, (KDX - 0.6, -0.55), 0, s=0.82); face(DANISH2, 'curious')
     shoot((KDX + 0.75, -4.2, 1.25), (KDX + 0.55, -0.5, 0.55), 30, focus=H(AISYAH14), f=2.8)
 def b04():  # malam: Mak Jah ke kamera (problem statement)
-    base6(); night_room()
+    base6(); night_room(); ROOML.data.energy = 160
     pose(MAK, (LX + 0.3, 1.2, 0), -5, armL=(-35, 0, 30), foreL=-95, armR=(-35, 0, -30), foreR=-95); face(MAK, 'guilty')
     shoot((LX + 0.25, -2.0, 1.45), (LX + 0.3, 1.2, 1.32), 34, focus=H(MAK), f=2.0)
 def b05():  # Danish tunjuk gambar kem pada Aisyah (duduk atas permaidani)
     base6(); day_room()
     sit(AISYAH14, (LX - 0.05, 0.75), -25); face(AISYAH14, 'curious')
-    pose(DANISH, (LX - 0.95, 0.6, 0), 30, armR=(-85, 0, 25), foreR=-50); DANISH['root'].scale = (0.82,) * 3; face(DANISH, 'excited')
+    pose(DANISH, (LX - 0.95, 0.6, 0), 30, armR=(-75, 0, 30), foreR=-25); DANISH['root'].scale = (0.82,) * 3; face(DANISH, 'excited')
     DPHONE.scale = (0.085, 0.015, 0.16); R(DPHONE, (90, 0, 90))
     shoot((LX - 0.4, -2.9, 1.2), (LX - 0.45, 0.7, 0.8), 30, focus=H(DANISH), f=2.6)
 def b06():  # Raja masuk bawa poster KKM
@@ -188,27 +188,28 @@ def b07():  # Asas Kepimpinan: Aisyah cakap guna mikrofon depan kumpulan
     base6(); env(*PAGI)
     pose(AISYAH14, (CX - 0.4, CY - 3.2, 0), -8, armR=(-95, 0, -20), foreR=-75, armL=(-10, 0, 8)); MIC.scale = (1, 1, 1); face(AISYAH14, 'guilty')
     for i, g in enumerate(GIRLS + PESERTA[:3]):
-        pose(g, (CX - 2.2 + (i % 4) * 1.2, CY - 5.4 - (i // 4) * 0.9, 0), 180 + (i % 3 - 1) * 12); face(g, 'happy')
+        sd = -1 if i % 2 else 1; k = i // 2
+        pose(g, (CX - 0.4 + sd * (1.3 + 0.55 * k), CY - 4.4 - 0.45 * k, 0), 180 + sd * (55 - 6 * k)); face(g, 'happy')
     pose(USTAZAH, (CX + 1.6, CY - 2.6, 0), -40)
     shoot((CX + 0.4, CY - 6.6, 0.7), (CX - 0.4, CY - 3.0, 1.5), 26, focus=H(AISYAH14), f=2.8)
 def b08():  # Latihan kumpulan: dirikan khemah
     base6(); env(*PAGI)
     TENT.location = (CX + 0.2, CY - 2.2, 0); TENT.scale = (1, 1, 0.2)
-    pose(AISYAH14, (CX - 1.5, CY - 3.0, 0), -20, armR=(-120, 0, -30), foreR=-10); face(AISYAH14, 'excited')
+    pose(AISYAH14, (CX - 0.75, CY - 3.7, 0), -15, armR=(-120, 0, -30), foreR=-10); face(AISYAH14, 'excited')
     for i, g in enumerate(GIRLS[:4]):
         pose(g, (CX + [-0.9, 1.3, 1.6, -0.6][i], CY - [3.4, 3.2, 1.3, 1.2][i], 0), [-15, 30, 140, 200][i],
              armL=(-150, 0, 0), armR=(-150, 0, 0), foreL=-10, foreR=-10); face(g, 'happy')
-    shoot((CX - 0.2, CY - 7.2, 1.5), (CX - 0.1, CY - 2.4, 0.95), 28)
+    shoot((CX - 0.75, CY - 7.2, 1.5), (CX - 0.6, CY - 2.6, 0.95), 28)
 def b09():  # Asas solat: Aisyah imam saf perempuan (sudut depan serong)
     base6(); env(*INDOOR); SURL.data.energy = 300
     pose(AISYAH14, (SX, 2.3, 0), 180, armL=(-55, 0, -35), foreL=-85, armR=(-55, 0, 35), foreR=-85)
     for i, g in enumerate(GIRLS):
         pose(g, (SX - 2.0 + i * 1.0, 0.9, 0), 180, armL=(-55, 0, -35), foreL=-85, armR=(-55, 0, 35), foreR=-85)
-    shoot((SX - 3.6, 3.4, 2.4), (SX - 0.2, 1.2, 0.9), 24)
+    shoot((SX + 2.2, 3.6, 2.1), (SX - 0.7, 1.3, 0.85), 24)
 def b10():  # Tadabbur alam: Aisyah pimpin seberang anak sungai, jalan ke arah kamera
     base6(); env(*PAGI)
-    pose(AISYAH14, (FX - 0.2, FY + 1.0, 0.05), 190, armR=(-120, 0, -35), foreR=-5); face(AISYAH14, 'excited')
-    for i, g in enumerate(GIRLS[:3]): pose(g, (FX + 0.1 + i * 0.35, FY + 2.1 + i * 0.7, 0), 190, armL=(-30, 0, 0)); face(g, 'happy')
+    pose(AISYAH14, (FX - 0.2, FY + 1.0, 0.05), 8, armR=(-120, 0, -35), foreR=-5); face(AISYAH14, 'excited')
+    for i, g in enumerate(GIRLS[:3]): pose(g, (FX + 0.1 + i * 0.35, FY + 2.1 + i * 0.7, 0), 5 + i * 5, armL=(-30, 0, 0)); face(g, 'happy')
     shoot((FX - 0.6, FY - 3.4, 1.0), (FX - 0.1, FY + 1.6, 1.25), 28, focus=H(AISYAH14), f=3.2)
 def b11():  # info kem: Mak Jah & Raja di ruang tamu, Aisyah dengar
     base6(); day_room()
@@ -231,7 +232,7 @@ def b13():  # CTA: depan banner KKM, petang keemasan
     for i, g in enumerate(GIRLS): pose(g, (CX - 2.2 + i * 1.1, CY - 1.0 + (i % 2) * 0.3, 0), 0, armR=(-160, 0, 10), foreR=0); face(g, 'happy')
     for i, p in enumerate(PESERTA[:4]): pose(p, (CX - 1.6 + i * 1.1, CY + 0.2, 0), 0, armR=(-160, 0, 10), foreR=0)
     pose(USTAZ, (CX - 3.0, CY - 1.6, 0), 15, armR=(-150, 0, 10)); pose(USTAZAH, (CX + 3.0, CY - 1.6, 0), -15)
-    shoot((CX - 0.2, CY - 7.6, 1.7), (CX - 0.3, CY - 1.4, 1.45), 30)
+    shoot((CX - 0.3, CY - 6.3, 1.6), (CX - 0.4, CY - 2.0, 1.4), 30)
 BASE = dict(s01=b01, s02=b02, s03=b03, s04=b04, s05=b05, s06=b06, s07=b07, s08=b08, s09=b09, s10=b10, s11=b11, s12=b12, s13=b13)
 
 # ======================= ANIMASI (helper dari EP5) =======================
@@ -368,5 +369,12 @@ def state_at(f):
     ANIM[sc['id']](tl, D, sc)
     return sc['id']
 
+if arg('--quick'):   # semak stills cepat tanpa bake (cloud)
+    scn.render.engine = 'BLENDER_EEVEE'; scn.eevee.taa_render_samples = int(arg('--samples', 16)); scn.view_settings.view_transform = 'AgX'
+    OUT = os.path.abspath(arg('--render')); os.makedirs(OUT, exist_ok=True)
+    for f in [int(x) for x in arg('--stills').split(',')]:
+        state_at(f); bpy.context.view_layer.update(); scn.render.filepath = os.path.join(OUT, f'f{f:05d}.png')
+        bpy.ops.render.render(write_still=True); print('STILL', f, flush=True)
+    sys.exit(0)
 exec(_bake5.replace('LIGHTS = [SUN.data, LAMP.data, ROOML.data, PGLOW.data, SURL.data, WINL.data]',
                     'LIGHTS = [SUN.data, LAMP.data, ROOML.data, PGLOW.data, SURL.data, WINL.data] + XLIGHTS'))
