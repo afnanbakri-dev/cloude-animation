@@ -1,0 +1,1074 @@
+[
+ {
+  "scene": "s01",
+  "who": "ameng",
+  "take": 1,
+  "file": "ep5_s01_ameng.mp3",
+  "text": "[shocked] Danish! Dah pukul dua pagi, tak tidur lagi?",
+  "dur": 3.68,
+  "words": [
+   {
+    "text": "[shocked]",
+    "type": "word",
+    "start": 0,
+    "end": 0.62
+   },
+   {
+    "text": "Danish!",
+    "type": "word",
+    "start": 0.646,
+    "end": 1.16
+   },
+   {
+    "text": "Dah",
+    "type": "word",
+    "start": 1.25,
+    "end": 1.52
+   },
+   {
+    "text": "pukul",
+    "type": "word",
+    "start": 1.56,
+    "end": 1.84
+   },
+   {
+    "text": "dua",
+    "type": "word",
+    "start": 1.88,
+    "end": 2
+   },
+   {
+    "text": "pagi,",
+    "type": "word",
+    "start": 2.1,
+    "end": 2.64
+   },
+   {
+    "text": "tak",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.96
+   },
+   {
+    "text": "tidur",
+    "type": "word",
+    "start": 3,
+    "end": 3.2
+   },
+   {
+    "text": "lagi?",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.68
+   }
+  ]
+ },
+ {
+  "scene": "s02a",
+  "who": "ameng",
+  "take": 1,
+  "file": "ep5_s02a_ameng.mp3",
+  "text": "[annoyed] Danish, bangun! Subuh dah nak habis!",
+  "dur": 3.6,
+  "words": [
+   {
+    "text": "[annoyed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "Danish,",
+    "type": "word",
+    "start": 0.171,
+    "end": 1.08
+   },
+   {
+    "text": "bangun!",
+    "type": "word",
+    "start": 1.152,
+    "end": 1.84
+   },
+   {
+    "text": "Subuh",
+    "type": "word",
+    "start": 2,
+    "end": 2.56
+   },
+   {
+    "text": "dah",
+    "type": "word",
+    "start": 2.58,
+    "end": 2.64
+   },
+   {
+    "text": "nak",
+    "type": "word",
+    "start": 2.68,
+    "end": 2.8
+   },
+   {
+    "text": "habis!",
+    "type": "word",
+    "start": 2.86,
+    "end": 3.6
+   }
+  ]
+ },
+ {
+  "scene": "s02b",
+  "who": "danish",
+  "take": 1,
+  "file": "ep5_s02b_danish.mp3",
+  "text": "[sleepy, groaning] Kejap laaa...",
+  "dur": 2.56,
+  "words": [
+   {
+    "text": "[sleepy,",
+    "type": "word",
+    "start": 0,
+    "end": 0.5
+   },
+   {
+    "text": "groaning]",
+    "type": "word",
+    "start": 0.535,
+    "end": 0.8
+   },
+   {
+    "text": "Kejap",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.28
+   },
+   {
+    "text": "laaa...",
+    "type": "word",
+    "start": 1.387,
+    "end": 2.56
+   }
+  ]
+ },
+ {
+  "scene": "s03a",
+  "who": "mak",
+  "take": 1,
+  "file": "ep5_s03a_mak.mp3",
+  "text": "[gentle] Danish, tolong Mak angkat kain kejap.",
+  "dur": 2.32,
+  "words": [
+   {
+    "text": "[gentle]",
+    "type": "word",
+    "start": 0,
+    "end": 0.384
+   },
+   {
+    "text": "Danish,",
+    "type": "word",
+    "start": 0.398,
+    "end": 0.56
+   },
+   {
+    "text": "tolong",
+    "type": "word",
+    "start": 0.613,
+    "end": 0.88
+   },
+   {
+    "text": "Mak",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.04
+   },
+   {
+    "text": "angkat",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.28
+   },
+   {
+    "text": "kain",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.68
+   },
+   {
+    "text": "kejap.",
+    "type": "word",
+    "start": 1.733,
+    "end": 2.32
+   }
+  ]
+ },
+ {
+  "scene": "s03b",
+  "who": "danish",
+  "take": 1,
+  "file": "ep5_s03b_danish.mp3",
+  "text": "[annoyed] Nanti la Mak, tengah game ni!",
+  "dur": 2.24,
+  "words": [
+   {
+    "text": "[annoyed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.229
+   },
+   {
+    "text": "Nanti",
+    "type": "word",
+    "start": 0.251,
+    "end": 0.32
+   },
+   {
+    "text": "la",
+    "type": "word",
+    "start": 0.373,
+    "end": 0.48
+   },
+   {
+    "text": "Mak,",
+    "type": "word",
+    "start": 0.58,
+    "end": 0.96
+   },
+   {
+    "text": "tengah",
+    "type": "word",
+    "start": 0.976,
+    "end": 1.2
+   },
+   {
+    "text": "game",
+    "type": "word",
+    "start": 1.248,
+    "end": 1.44
+   },
+   {
+    "text": "ni!",
+    "type": "word",
+    "start": 1.6,
+    "end": 2.24
+   }
+  ]
+ },
+ {
+  "scene": "s04",
+  "who": "ameng",
+  "take": 1,
+  "file": "ep5_s04_ameng.mp3",
+  "text": "[sighs] Haih... cuti enam minggu, yang naik cuma screen time.",
+  "dur": 5.04,
+  "words": [
+   {
+    "text": "[sighs]",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "Haih...",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.88
+   },
+   {
+    "text": "cuti",
+    "type": "word",
+    "start": 0.98,
+    "end": 1.4
+   },
+   {
+    "text": "enam",
+    "type": "word",
+    "start": 1.424,
+    "end": 1.52
+   },
+   {
+    "text": "minggu,",
+    "type": "word",
+    "start": 1.6,
+    "end": 2.16
+   },
+   {
+    "text": "yang",
+    "type": "word",
+    "start": 2.304,
+    "end": 2.88
+   },
+   {
+    "text": "naik",
+    "type": "word",
+    "start": 3.013,
+    "end": 3.44
+   },
+   {
+    "text": "cuma",
+    "type": "word",
+    "start": 3.58,
+    "end": 4.08
+   },
+   {
+    "text": "screen",
+    "type": "word",
+    "start": 4.149,
+    "end": 4.56
+   },
+   {
+    "text": "time.",
+    "type": "word",
+    "start": 4.64,
+    "end": 5.04
+   }
+  ]
+ },
+ {
+  "scene": "s05a",
+  "who": "raja",
+  "take": 1,
+  "file": "ep5_s05a_raja.mp3",
+  "text": "[confident] Bukan salah phone je, Meng. Budak ni perlukan tempat untuk belajar pimpin diri.",
+  "dur": 4.48,
+  "words": [
+   {
+    "text": "[confident]",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "Bukan",
+    "type": "word",
+    "start": 0.18,
+    "end": 0.24
+   },
+   {
+    "text": "salah",
+    "type": "word",
+    "start": 0.293,
+    "end": 0.56
+   },
+   {
+    "text": "phone",
+    "type": "word",
+    "start": 0.613,
+    "end": 0.88
+   },
+   {
+    "text": "je,",
+    "type": "word",
+    "start": 0.933,
+    "end": 1.12
+   },
+   {
+    "text": "Meng.",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.76
+   },
+   {
+    "text": "Budak",
+    "type": "word",
+    "start": 1.8,
+    "end": 2
+   },
+   {
+    "text": "ni",
+    "type": "word",
+    "start": 2.053,
+    "end": 2.16
+   },
+   {
+    "text": "perlukan",
+    "type": "word",
+    "start": 2.192,
+    "end": 2.56
+   },
+   {
+    "text": "tempat",
+    "type": "word",
+    "start": 2.624,
+    "end": 2.96
+   },
+   {
+    "text": "untuk",
+    "type": "word",
+    "start": 3,
+    "end": 3.2
+   },
+   {
+    "text": "belajar",
+    "type": "word",
+    "start": 3.24,
+    "end": 3.52
+   },
+   {
+    "text": "pimpin",
+    "type": "word",
+    "start": 3.568,
+    "end": 3.84
+   },
+   {
+    "text": "diri.",
+    "type": "word",
+    "start": 3.9,
+    "end": 4.48
+   }
+  ]
+ },
+ {
+  "scene": "s05b",
+  "who": "ameng",
+  "take": 1,
+  "file": "ep5_s05b_ameng.mp3",
+  "text": "[curious] Habis tu, nak buat apa?",
+  "dur": 2.32,
+  "words": [
+   {
+    "text": "[curious]",
+    "type": "word",
+    "start": 0,
+    "end": 0.192
+   },
+   {
+    "text": "Habis",
+    "type": "word",
+    "start": 0.224,
+    "end": 0.32
+   },
+   {
+    "text": "tu,",
+    "type": "word",
+    "start": 0.373,
+    "end": 0.56
+   },
+   {
+    "text": "nak",
+    "type": "word",
+    "start": 0.7,
+    "end": 1.12
+   },
+   {
+    "text": "buat",
+    "type": "word",
+    "start": 1.147,
+    "end": 1.28
+   },
+   {
+    "text": "apa?",
+    "type": "word",
+    "start": 1.38,
+    "end": 2.32
+   }
+  ]
+ },
+ {
+  "scene": "s06",
+  "who": "raja",
+  "take": 1,
+  "file": "ep5_s06_raja.mp3",
+  "text": "[excited] Hantar dia ke Kem Khalifah Muda!",
+  "dur": 2.64,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Hantar",
+    "type": "word",
+    "start": 0.072,
+    "end": 0.48
+   },
+   {
+    "text": "dia",
+    "type": "word",
+    "start": 0.52,
+    "end": 0.64
+   },
+   {
+    "text": "ke",
+    "type": "word",
+    "start": 0.693,
+    "end": 0.8
+   },
+   {
+    "text": "Kem",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.12
+   },
+   {
+    "text": "Khalifah",
+    "type": "word",
+    "start": 1.152,
+    "end": 1.52
+   },
+   {
+    "text": "Muda!",
+    "type": "word",
+    "start": 1.6,
+    "end": 2.64
+   }
+  ]
+ },
+ {
+  "scene": "s07",
+  "who": "raja",
+  "take": 1,
+  "file": "ep5_s07_raja.mp3",
+  "text": "[upbeat] Belajar jadi ketua... kerja dalam team... betulkan solat... dan kenal ciptaan Allah.",
+  "dur": 5.76,
+  "words": [
+   {
+    "text": "[upbeat]",
+    "type": "word",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Belajar",
+    "type": "word",
+    "start": 0.068,
+    "end": 0.32
+   },
+   {
+    "text": "jadi",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.56
+   },
+   {
+    "text": "ketua...",
+    "type": "word",
+    "start": 0.6,
+    "end": 1.52
+   },
+   {
+    "text": "kerja",
+    "type": "word",
+    "start": 1.56,
+    "end": 1.84
+   },
+   {
+    "text": "dalam",
+    "type": "word",
+    "start": 1.88,
+    "end": 2.08
+   },
+   {
+    "text": "team...",
+    "type": "word",
+    "start": 2.144,
+    "end": 2.96
+   },
+   {
+    "text": "betulkan",
+    "type": "word",
+    "start": 3.02,
+    "end": 3.52
+   },
+   {
+    "text": "solat...",
+    "type": "word",
+    "start": 3.56,
+    "end": 4.32
+   },
+   {
+    "text": "dan",
+    "type": "word",
+    "start": 4.36,
+    "end": 4.48
+   },
+   {
+    "text": "kenal",
+    "type": "word",
+    "start": 4.54,
+    "end": 4.88
+   },
+   {
+    "text": "ciptaan",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.36
+   },
+   {
+    "text": "Allah.",
+    "type": "word",
+    "start": 5.413,
+    "end": 5.76
+   }
+  ]
+ },
+ {
+  "scene": "s11a",
+  "who": "ameng",
+  "take": 1,
+  "file": "ep5_s11a_ameng.mp3",
+  "text": "[amazed] Tidur, makan, semua dah sedia. Tiga hari dua malam!",
+  "dur": 5.84,
+  "words": [
+   {
+    "text": "[amazed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "Tidur,",
+    "type": "word",
+    "start": 0.18,
+    "end": 0.8
+   },
+   {
+    "text": "makan,",
+    "type": "word",
+    "start": 0.92,
+    "end": 2
+   },
+   {
+    "text": "semua",
+    "type": "word",
+    "start": 2.053,
+    "end": 2.32
+   },
+   {
+    "text": "dah",
+    "type": "word",
+    "start": 2.36,
+    "end": 2.48
+   },
+   {
+    "text": "sedia.",
+    "type": "word",
+    "start": 2.52,
+    "end": 2.96
+   },
+   {
+    "text": "Tiga",
+    "type": "word",
+    "start": 3.32,
+    "end": 4.08
+   },
+   {
+    "text": "hari",
+    "type": "word",
+    "start": 4.192,
+    "end": 4.64
+   },
+   {
+    "text": "dua",
+    "type": "word",
+    "start": 4.76,
+    "end": 5.12
+   },
+   {
+    "text": "malam!",
+    "type": "word",
+    "start": 5.22,
+    "end": 5.84
+   }
+  ]
+ },
+ {
+  "scene": "s11b",
+  "who": "raja",
+  "take": 1,
+  "file": "ep5_s11b_raja.mp3",
+  "text": "[warm] Umur sepuluh hingga enam belas tahun, lelaki dan perempuan. Yuran dua ratus lapan puluh ringgit je.",
+  "dur": 6.48,
+  "words": [
+   {
+    "text": "[warm]",
+    "type": "word",
+    "start": 0,
+    "end": 0.187
+   },
+   {
+    "text": "Umur",
+    "type": "word",
+    "start": 0.204,
+    "end": 0.32
+   },
+   {
+    "text": "sepuluh",
+    "type": "word",
+    "start": 0.38,
+    "end": 0.8
+   },
+   {
+    "text": "hingga",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.12
+   },
+   {
+    "text": "enam",
+    "type": "word",
+    "start": 1.168,
+    "end": 1.36
+   },
+   {
+    "text": "belas",
+    "type": "word",
+    "start": 1.4,
+    "end": 1.6
+   },
+   {
+    "text": "tahun,",
+    "type": "word",
+    "start": 1.667,
+    "end": 2.32
+   },
+   {
+    "text": "lelaki",
+    "type": "word",
+    "start": 2.373,
+    "end": 2.8
+   },
+   {
+    "text": "dan",
+    "type": "word",
+    "start": 2.86,
+    "end": 3.04
+   },
+   {
+    "text": "perempuan.",
+    "type": "word",
+    "start": 3.08,
+    "end": 3.68
+   },
+   {
+    "text": "Yuran",
+    "type": "word",
+    "start": 4,
+    "end": 4.56
+   },
+   {
+    "text": "dua",
+    "type": "word",
+    "start": 4.6,
+    "end": 4.72
+   },
+   {
+    "text": "ratus",
+    "type": "word",
+    "start": 4.76,
+    "end": 5.04
+   },
+   {
+    "text": "lapan",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.36
+   },
+   {
+    "text": "puluh",
+    "type": "word",
+    "start": 5.38,
+    "end": 5.52
+   },
+   {
+    "text": "ringgit",
+    "type": "word",
+    "start": 5.568,
+    "end": 5.84
+   },
+   {
+    "text": "je.",
+    "type": "word",
+    "start": 5.947,
+    "end": 6.48
+   }
+  ]
+ },
+ {
+  "scene": "s12a",
+  "who": "danish",
+  "take": 1,
+  "file": "ep5_s12a_danish.mp3",
+  "text": "[cheerful] Abang, bangun! Subuh!",
+  "dur": 2.32,
+  "words": [
+   {
+    "text": "[cheerful]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Abang,",
+    "type": "word",
+    "start": 0.142,
+    "end": 0.6
+   },
+   {
+    "text": "bangun!",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.36
+   },
+   {
+    "text": "Subuh!",
+    "type": "word",
+    "start": 1.4,
+    "end": 2.32
+   }
+  ]
+ },
+ {
+  "scene": "s12b",
+  "who": "ameng",
+  "take": 1,
+  "file": "ep5_s12b_ameng.mp3",
+  "text": "[groggy, confused] Eh... siapa ni?",
+  "dur": 2.08,
+  "words": [
+   {
+    "text": "[groggy,",
+    "type": "word",
+    "start": 0,
+    "end": 0.36
+   },
+   {
+    "text": "confused]",
+    "type": "word",
+    "start": 0.37,
+    "end": 0.547
+   },
+   {
+    "text": "Eh...",
+    "type": "word",
+    "start": 0.578,
+    "end": 1.04
+   },
+   {
+    "text": "siapa",
+    "type": "word",
+    "start": 1.093,
+    "end": 1.6
+   },
+   {
+    "text": "ni?",
+    "type": "word",
+    "start": 1.707,
+    "end": 2.08
+   }
+  ]
+ },
+ {
+  "scene": "s13a",
+  "who": "ameng",
+  "take": 1,
+  "file": "ep5_s13a_ameng.mp3",
+  "text": "[excited] Dua puluh lima hingga dua puluh tujuh Disember. Tempat terhad, seratus tiga puluh orang je!",
+  "dur": 5.28,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.053
+   },
+   {
+    "text": "Dua",
+    "type": "word",
+    "start": 0.06,
+    "end": 0.08
+   },
+   {
+    "text": "puluh",
+    "type": "word",
+    "start": 0.12,
+    "end": 0.36
+   },
+   {
+    "text": "lima",
+    "type": "word",
+    "start": 0.39,
+    "end": 0.56
+   },
+   {
+    "text": "hingga",
+    "type": "word",
+    "start": 0.68,
+    "end": 1.04
+   },
+   {
+    "text": "dua",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.36
+   },
+   {
+    "text": "puluh",
+    "type": "word",
+    "start": 1.4,
+    "end": 1.6
+   },
+   {
+    "text": "tujuh",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.08
+   },
+   {
+    "text": "Disember.",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.84
+   },
+   {
+    "text": "Tempat",
+    "type": "word",
+    "start": 2.896,
+    "end": 3.2
+   },
+   {
+    "text": "terhad,",
+    "type": "word",
+    "start": 3.24,
+    "end": 3.76
+   },
+   {
+    "text": "seratus",
+    "type": "word",
+    "start": 3.8,
+    "end": 4.16
+   },
+   {
+    "text": "tiga",
+    "type": "word",
+    "start": 4.24,
+    "end": 4.4
+   },
+   {
+    "text": "puluh",
+    "type": "word",
+    "start": 4.44,
+    "end": 4.76
+   },
+   {
+    "text": "orang",
+    "type": "word",
+    "start": 4.793,
+    "end": 4.96
+   },
+   {
+    "text": "je!",
+    "type": "word",
+    "start": 5.013,
+    "end": 5.28
+   }
+  ]
+ },
+ {
+  "scene": "s13b",
+  "who": "raja",
+  "take": 1,
+  "file": "ep5_s13b_raja.mp3",
+  "text": "[warm, friendly] WhatsApp kosong satu lapan, dua tujuh enam, tujuh satu satu enam. Jumpa kat Al-Hijrah!",
+  "dur": 5.52,
+  "words": [
+   {
+    "text": "[warm,",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "friendly]",
+    "type": "word",
+    "start": 0.249,
+    "end": 0.4
+   },
+   {
+    "text": "WhatsApp",
+    "type": "word",
+    "start": 0.409,
+    "end": 0.48
+   },
+   {
+    "text": "kosong",
+    "type": "word",
+    "start": 0.54,
+    "end": 0.8
+   },
+   {
+    "text": "satu",
+    "type": "word",
+    "start": 0.832,
+    "end": 0.96
+   },
+   {
+    "text": "lapan,",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.76
+   },
+   {
+    "text": "dua",
+    "type": "word",
+    "start": 1.78,
+    "end": 1.84
+   },
+   {
+    "text": "tujuh",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.28
+   },
+   {
+    "text": "enam,",
+    "type": "word",
+    "start": 2.304,
+    "end": 2.72
+   },
+   {
+    "text": "tujuh",
+    "type": "word",
+    "start": 2.827,
+    "end": 3.12
+   },
+   {
+    "text": "satu",
+    "type": "word",
+    "start": 3.168,
+    "end": 3.36
+   },
+   {
+    "text": "satu",
+    "type": "word",
+    "start": 3.424,
+    "end": 3.68
+   },
+   {
+    "text": "enam.",
+    "type": "word",
+    "start": 3.728,
+    "end": 4.28
+   },
+   {
+    "text": "Jumpa",
+    "type": "word",
+    "start": 4.352,
+    "end": 4.72
+   },
+   {
+    "text": "kat",
+    "type": "word",
+    "start": 4.78,
+    "end": 4.96
+   },
+   {
+    "text": "Al-Hijrah!",
+    "type": "word",
+    "start": 4.987,
+    "end": 5.52
+   }
+  ]
+ }
+]
