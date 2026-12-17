@@ -1,0 +1,1224 @@
+{
+ "fps": 24,
+ "total": 69.305,
+ "scenes": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 7.324,
+   "lines": [
+    {
+     "who": "mak",
+     "file": "s01a_mak.wav",
+     "start": 0.9,
+     "dur": 3.413,
+     "text": "Aisyah! Cikgu pilih Aisyah jadi ketua kelas tahun depan!",
+     "words": [
+      {
+       "text": "Aisyah!",
+       "tag": false,
+       "t0": 0.9,
+       "t1": 1.32
+      },
+      {
+       "text": "Cikgu",
+       "tag": false,
+       "t0": 1.32,
+       "t1": 1.7
+      },
+      {
+       "text": "pilih",
+       "tag": false,
+       "t0": 1.7,
+       "t1": 2.1
+      },
+      {
+       "text": "Aisyah",
+       "tag": false,
+       "t0": 2.1,
+       "t1": 2.45
+      },
+      {
+       "text": "jadi",
+       "tag": false,
+       "t0": 2.45,
+       "t1": 2.79
+      },
+      {
+       "text": "ketua",
+       "tag": false,
+       "t0": 2.79,
+       "t1": 3.15
+      },
+      {
+       "text": "kelas",
+       "tag": false,
+       "t0": 3.15,
+       "t1": 3.49
+      },
+      {
+       "text": "tahun",
+       "tag": false,
+       "t0": 3.49,
+       "t1": 3.84
+      },
+      {
+       "text": "depan!",
+       "tag": false,
+       "t0": 3.84,
+       "t1": 4.3
+      }
+     ]
+    },
+    {
+     "who": "aisyah",
+     "file": "s01b_aisyah.wav",
+     "start": 4.513,
+     "dur": 2.612,
+     "text": "Hah?! Tak nak lah Mak! Malu lah!",
+     "words": [
+      {
+       "text": "Hah?!",
+       "tag": false,
+       "t0": 4.533,
+       "t1": 5.063
+      },
+      {
+       "text": "Tak",
+       "tag": false,
+       "t0": 5.063,
+       "t1": 5.313
+      },
+      {
+       "text": "nak",
+       "tag": false,
+       "t0": 5.313,
+       "t1": 5.563
+      },
+      {
+       "text": "lah",
+       "tag": false,
+       "t0": 5.563,
+       "t1": 5.813
+      },
+      {
+       "text": "Mak!",
+       "tag": false,
+       "t0": 5.813,
+       "t1": 6.203
+      },
+      {
+       "text": "Malu",
+       "tag": false,
+       "t0": 6.203,
+       "t1": 6.703
+      },
+      {
+       "text": "lah!",
+       "tag": false,
+       "t0": 6.703,
+       "t1": 7.053
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 7.324,
+   "end": 12.798,
+   "lines": [
+    {
+     "who": "ameng",
+     "file": "s02a_ameng.wav",
+     "start": 7.674,
+     "dur": 2.732,
+     "text": "Dah besar panjang pun, Mak lagi yang kemas beg?",
+     "words": [
+      {
+       "text": "Dah",
+       "tag": false,
+       "t0": 7.684,
+       "t1": 7.844
+      },
+      {
+       "text": "besar",
+       "tag": false,
+       "t0": 7.844,
+       "t1": 8.184
+      },
+      {
+       "text": "panjang",
+       "tag": false,
+       "t0": 8.244,
+       "t1": 8.584
+      },
+      {
+       "text": "pun,",
+       "tag": false,
+       "t0": 8.584,
+       "t1": 8.824
+      },
+      {
+       "text": "Mak",
+       "tag": false,
+       "t0": 8.824,
+       "t1": 8.994
+      },
+      {
+       "text": "lagi",
+       "tag": false,
+       "t0": 8.994,
+       "t1": 9.584
+      },
+      {
+       "text": "yang",
+       "tag": false,
+       "t0": 9.584,
+       "t1": 9.754
+      },
+      {
+       "text": "kemas",
+       "tag": false,
+       "t0": 9.754,
+       "t1": 10.094
+      },
+      {
+       "text": "beg?",
+       "tag": false,
+       "t0": 10.094,
+       "t1": 10.404
+      }
+     ]
+    },
+    {
+     "who": "aisyah",
+     "file": "s02b_aisyah.wav",
+     "start": 10.606,
+     "dur": 2.092,
+     "text": "Alaa... Mak buat lagi cepat.",
+     "words": [
+      {
+       "text": "Alaa...",
+       "tag": false,
+       "t0": 10.626,
+       "t1": 11.096
+      },
+      {
+       "text": "Mak",
+       "tag": false,
+       "t0": 11.096,
+       "t1": 11.416
+      },
+      {
+       "text": "buat",
+       "tag": false,
+       "t0": 11.416,
+       "t1": 11.616
+      },
+      {
+       "text": "lagi",
+       "tag": false,
+       "t0": 11.616,
+       "t1": 12.056
+      },
+      {
+       "text": "cepat.",
+       "tag": false,
+       "t0": 12.056,
+       "t1": 12.656
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 12.798,
+   "end": 17.614,
+   "lines": [
+    {
+     "who": "mak",
+     "file": "s03a_mak.wav",
+     "start": 13.298,
+     "dur": 2.441,
+     "text": "Aisyah... bacalah doa makan.",
+     "words": [
+      {
+       "text": "Aisyah...",
+       "tag": false,
+       "t0": 13.328,
+       "t1": 13.968
+      },
+      {
+       "text": "bacalah",
+       "tag": false,
+       "t0": 13.968,
+       "t1": 14.828
+      },
+      {
+       "text": "doa",
+       "tag": false,
+       "t0": 14.828,
+       "t1": 15.088
+      },
+      {
+       "text": "makan.",
+       "tag": false,
+       "t0": 15.088,
+       "t1": 15.738
+      }
+     ]
+    },
+    {
+     "who": "aisyah",
+     "file": "s03b_aisyah.wav",
+     "start": 15.939,
+     "dur": 1.175,
+     "text": "Mak je lah...",
+     "words": [
+      {
+       "text": "Mak",
+       "tag": false,
+       "t0": 15.949,
+       "t1": 16.289
+      },
+      {
+       "text": "je",
+       "tag": false,
+       "t0": 16.289,
+       "t1": 16.599
+      },
+      {
+       "text": "lah...",
+       "tag": false,
+       "t0": 16.599,
+       "t1": 17.049
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 17.614,
+   "end": 24.347,
+   "lines": [
+    {
+     "who": "mak",
+     "file": "s04_mak.wav",
+     "start": 17.914,
+     "dur": 6.083,
+     "text": "Pandai kat sekolah... tapi tak berani bercakap. Semua nak Mak buatkan.",
+     "words": [
+      {
+       "text": "Pandai",
+       "tag": false,
+       "t0": 17.944,
+       "t1": 18.404
+      },
+      {
+       "text": "kat",
+       "tag": false,
+       "t0": 18.404,
+       "t1": 18.764
+      },
+      {
+       "text": "sekolah...",
+       "tag": false,
+       "t0": 18.764,
+       "t1": 19.644
+      },
+      {
+       "text": "tapi",
+       "tag": false,
+       "t0": 19.644,
+       "t1": 20.174
+      },
+      {
+       "text": "tak",
+       "tag": false,
+       "t0": 20.174,
+       "t1": 20.554
+      },
+      {
+       "text": "berani",
+       "tag": false,
+       "t0": 20.554,
+       "t1": 21.364
+      },
+      {
+       "text": "bercakap.",
+       "tag": false,
+       "t0": 21.364,
+       "t1": 22.234
+      },
+      {
+       "text": "Semua",
+       "tag": false,
+       "t0": 22.234,
+       "t1": 22.804
+      },
+      {
+       "text": "nak",
+       "tag": false,
+       "t0": 22.804,
+       "t1": 23.034
+      },
+      {
+       "text": "Mak",
+       "tag": false,
+       "t0": 23.034,
+       "t1": 23.264
+      },
+      {
+       "text": "buatkan.",
+       "tag": false,
+       "t0": 23.264,
+       "t1": 23.974
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 24.347,
+   "end": 29.584,
+   "lines": [
+    {
+     "who": "danish",
+     "file": "s05a_danish.wav",
+     "start": 24.597,
+     "dur": 3.688,
+     "text": "Kak, Danish dulu pun teruk. Lepas pergi kem tu, terus lain!",
+     "words": [
+      {
+       "text": "Kak,",
+       "tag": false,
+       "t0": 24.617,
+       "t1": 24.937
+      },
+      {
+       "text": "Danish",
+       "tag": false,
+       "t0": 24.937,
+       "t1": 25.287
+      },
+      {
+       "text": "dulu",
+       "tag": false,
+       "t0": 25.287,
+       "t1": 25.637
+      },
+      {
+       "text": "pun",
+       "tag": false,
+       "t0": 25.637,
+       "t1": 25.817
+      },
+      {
+       "text": "teruk.",
+       "tag": false,
+       "t0": 25.817,
+       "t1": 26.387
+      },
+      {
+       "text": "Lepas",
+       "tag": false,
+       "t0": 26.387,
+       "t1": 26.827
+      },
+      {
+       "text": "pergi",
+       "tag": false,
+       "t0": 26.827,
+       "t1": 27.167
+      },
+      {
+       "text": "kem",
+       "tag": false,
+       "t0": 27.167,
+       "t1": 27.347
+      },
+      {
+       "text": "tu,",
+       "tag": false,
+       "t0": 27.347,
+       "t1": 27.677
+      },
+      {
+       "text": "terus",
+       "tag": false,
+       "t0": 27.677,
+       "t1": 28.027
+      },
+      {
+       "text": "lain!",
+       "tag": false,
+       "t0": 28.027,
+       "t1": 28.277
+      }
+     ]
+    },
+    {
+     "who": "aisyah",
+     "file": "s05b_aisyah.wav",
+     "start": 28.485,
+     "dur": 0.999,
+     "text": "Kem apa?",
+     "words": [
+      {
+       "text": "Kem",
+       "tag": false,
+       "t0": 28.505,
+       "t1": 28.745
+      },
+      {
+       "text": "apa?",
+       "tag": false,
+       "t0": 28.745,
+       "t1": 29.425
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 29.584,
+   "end": 34.724,
+   "lines": [
+    {
+     "who": "raja",
+     "file": "s06_raja.wav",
+     "start": 29.784,
+     "dur": 4.54,
+     "text": "Kem Khalifah Muda! Lelaki perempuan boleh join. Kat situ, dia belajar memimpin.",
+     "words": [
+      {
+       "text": "Kem",
+       "tag": false,
+       "t0": 29.794,
+       "t1": 29.934
+      },
+      {
+       "text": "Khalifah",
+       "tag": false,
+       "t0": 29.934,
+       "t1": 30.374
+      },
+      {
+       "text": "Muda!",
+       "tag": false,
+       "t0": 30.374,
+       "t1": 30.724
+      },
+      {
+       "text": "Lelaki",
+       "tag": false,
+       "t0": 30.724,
+       "t1": 31.394
+      },
+      {
+       "text": "perempuan",
+       "tag": false,
+       "t0": 31.394,
+       "t1": 31.934
+      },
+      {
+       "text": "boleh",
+       "tag": false,
+       "t0": 31.934,
+       "t1": 32.234
+      },
+      {
+       "text": "join.",
+       "tag": false,
+       "t0": 32.234,
+       "t1": 32.434
+      },
+      {
+       "text": "Kat",
+       "tag": false,
+       "t0": 32.434,
+       "t1": 32.744
+      },
+      {
+       "text": "situ,",
+       "tag": false,
+       "t0": 32.744,
+       "t1": 33.174
+      },
+      {
+       "text": "dia",
+       "tag": false,
+       "t0": 33.174,
+       "t1": 33.324
+      },
+      {
+       "text": "belajar",
+       "tag": false,
+       "t0": 33.324,
+       "t1": 33.764
+      },
+      {
+       "text": "memimpin.",
+       "tag": false,
+       "t0": 33.764,
+       "t1": 34.314
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 34.724,
+   "end": 37.018,
+   "lines": [
+    {
+     "who": "raja",
+     "file": "s07_raja.wav",
+     "start": 34.974,
+     "dur": 7.266,
+     "text": "Belajar bercakap depan orang... buat kerja sama-sama team... jadi imam kawan-kawan... dan kenal ciptaan Allah.",
+     "words": []
+    }
+   ],
+   "vo": {
+    "who": "raja",
+    "file": "s07_raja.wav",
+    "start": 34.974,
+    "dur": 7.266,
+    "text": "Belajar bercakap depan orang... buat kerja sama-sama team... jadi imam kawan-kawan... dan kenal ciptaan Allah.",
+    "words": [
+     {
+      "text": "Belajar",
+      "tag": false,
+      "t0": 35.028,
+      "t1": 35.261
+     },
+     {
+      "text": "bercakap",
+      "tag": false,
+      "t0": 35.298,
+      "t1": 35.706
+     },
+     {
+      "text": "depan",
+      "tag": false,
+      "t0": 35.755,
+      "t1": 36.002
+     },
+     {
+      "text": "orang...",
+      "tag": false,
+      "t0": 36.051,
+      "t1": 37.113
+     },
+     {
+      "text": "buat",
+      "tag": false,
+      "t0": 37.138,
+      "t1": 37.261
+     },
+     {
+      "text": "kerja",
+      "tag": false,
+      "t0": 37.317,
+      "t1": 37.632
+     },
+     {
+      "text": "sama-sama",
+      "tag": false,
+      "t0": 37.676,
+      "t1": 38.076
+     },
+     {
+      "text": "team...",
+      "tag": false,
+      "t0": 38.135,
+      "t1": 38.446
+     },
+     {
+      "text": "jadi",
+      "tag": false,
+      "t0": 38.78,
+      "t1": 39.261
+     },
+     {
+      "text": "imam",
+      "tag": false,
+      "t0": 39.335,
+      "t1": 39.632
+     },
+     {
+      "text": "kawan-kawan...",
+      "tag": false,
+      "t0": 39.669,
+      "t1": 40.298
+     },
+     {
+      "text": "dan",
+      "tag": false,
+      "t0": 40.428,
+      "t1": 40.817
+     },
+     {
+      "text": "kenal",
+      "tag": false,
+      "t0": 40.891,
+      "t1": 41.261
+     },
+     {
+      "text": "ciptaan",
+      "tag": false,
+      "t0": 41.335,
+      "t1": 41.78
+     },
+     {
+      "text": "Allah.",
+      "tag": false,
+      "t0": 41.829,
+      "t1": 42.224
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "start": 37.018,
+   "end": 38.66,
+   "lines": [
+    {
+     "who": "raja",
+     "file": "s07_raja.wav",
+     "start": 34.974,
+     "dur": 7.266,
+     "text": "Belajar bercakap depan orang... buat kerja sama-sama team... jadi imam kawan-kawan... dan kenal ciptaan Allah.",
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 38.66,
+   "end": 40.308,
+   "lines": [
+    {
+     "who": "raja",
+     "file": "s07_raja.wav",
+     "start": 34.974,
+     "dur": 7.266,
+     "text": "Belajar bercakap depan orang... buat kerja sama-sama team... jadi imam kawan-kawan... dan kenal ciptaan Allah.",
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 40.308,
+   "end": 42.741,
+   "lines": [
+    {
+     "who": "raja",
+     "file": "s07_raja.wav",
+     "start": 34.974,
+     "dur": 7.266,
+     "text": "Belajar bercakap depan orang... buat kerja sama-sama team... jadi imam kawan-kawan... dan kenal ciptaan Allah.",
+     "words": []
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 42.741,
+   "end": 50.96,
+   "lines": [
+    {
+     "who": "mak",
+     "file": "s11a_mak.wav",
+     "start": 42.941,
+     "dur": 2.209,
+     "text": "Makan, tidur, semua dah sedia ke?",
+     "words": [
+      {
+       "text": "Makan,",
+       "tag": false,
+       "t0": 42.971,
+       "t1": 43.451
+      },
+      {
+       "text": "tidur,",
+       "tag": false,
+       "t0": 43.451,
+       "t1": 43.911
+      },
+      {
+       "text": "semua",
+       "tag": false,
+       "t0": 43.911,
+       "t1": 44.291
+      },
+      {
+       "text": "dah",
+       "tag": false,
+       "t0": 44.291,
+       "t1": 44.481
+      },
+      {
+       "text": "sedia",
+       "tag": false,
+       "t0": 44.481,
+       "t1": 44.871
+      },
+      {
+       "text": "ke?",
+       "tag": false,
+       "t0": 44.871,
+       "t1": 45.141
+      }
+     ]
+    },
+    {
+     "who": "raja",
+     "file": "s11b_raja.wav",
+     "start": 45.349,
+     "dur": 5.511,
+     "text": "Semua dah sedia, Mak Jah. Tiga hari dua malam, umur sepuluh hingga enam belas tahun. Dua ratus lapan puluh ringgit je!",
+     "words": [
+      {
+       "text": "Semua",
+       "tag": false,
+       "t0": 45.379,
+       "t1": 45.619
+      },
+      {
+       "text": "dah",
+       "tag": false,
+       "t0": 45.619,
+       "t1": 45.749
+      },
+      {
+       "text": "sedia,",
+       "tag": false,
+       "t0": 45.749,
+       "t1": 46.039
+      },
+      {
+       "text": "Mak",
+       "tag": false,
+       "t0": 46.039,
+       "t1": 46.169
+      },
+      {
+       "text": "Jah.",
+       "tag": false,
+       "t0": 46.169,
+       "t1": 46.339
+      },
+      {
+       "text": "Tiga",
+       "tag": false,
+       "t0": 46.339,
+       "t1": 46.789
+      },
+      {
+       "text": "hari",
+       "tag": false,
+       "t0": 46.789,
+       "t1": 47.039
+      },
+      {
+       "text": "dua",
+       "tag": false,
+       "t0": 47.039,
+       "t1": 47.159
+      },
+      {
+       "text": "malam,",
+       "tag": false,
+       "t0": 47.159,
+       "t1": 47.459
+      },
+      {
+       "text": "umur",
+       "tag": false,
+       "t0": 47.459,
+       "t1": 47.779
+      },
+      {
+       "text": "sepuluh",
+       "tag": false,
+       "t0": 47.779,
+       "t1": 48.219
+      },
+      {
+       "text": "hingga",
+       "tag": false,
+       "t0": 48.219,
+       "t1": 48.459
+      },
+      {
+       "text": "enam",
+       "tag": false,
+       "t0": 48.459,
+       "t1": 48.709
+      },
+      {
+       "text": "belas",
+       "tag": false,
+       "t0": 48.709,
+       "t1": 48.989
+      },
+      {
+       "text": "tahun.",
+       "tag": false,
+       "t0": 48.989,
+       "t1": 49.519
+      },
+      {
+       "text": "Dua",
+       "tag": false,
+       "t0": 49.519,
+       "t1": 49.639
+      },
+      {
+       "text": "ratus",
+       "tag": false,
+       "t0": 49.639,
+       "t1": 49.919
+      },
+      {
+       "text": "lapan",
+       "tag": false,
+       "t0": 49.919,
+       "t1": 50.189
+      },
+      {
+       "text": "puluh",
+       "tag": false,
+       "t0": 50.189,
+       "t1": 50.429
+      },
+      {
+       "text": "ringgit",
+       "tag": false,
+       "t0": 50.429,
+       "t1": 50.679
+      },
+      {
+       "text": "je!",
+       "tag": false,
+       "t0": 50.679,
+       "t1": 50.859
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": 50.96,
+   "end": 56.028,
+   "lines": [
+    {
+     "who": "aisyah",
+     "file": "s12a_aisyah.wav",
+     "start": 51.56,
+     "dur": 2.132,
+     "text": "Tok Wan, biar Aisyah baca doa.",
+     "words": [
+      {
+       "text": "Tok",
+       "tag": false,
+       "t0": 51.58,
+       "t1": 51.79
+      },
+      {
+       "text": "Wan,",
+       "tag": false,
+       "t0": 51.79,
+       "t1": 52.08
+      },
+      {
+       "text": "biar",
+       "tag": false,
+       "t0": 52.08,
+       "t1": 52.51
+      },
+      {
+       "text": "Aisyah",
+       "tag": false,
+       "t0": 52.51,
+       "t1": 52.94
+      },
+      {
+       "text": "baca",
+       "tag": false,
+       "t0": 52.94,
+       "t1": 53.39
+      },
+      {
+       "text": "doa.",
+       "tag": false,
+       "t0": 53.39,
+       "t1": 53.69
+      }
+     ]
+    },
+    {
+     "who": "ameng",
+     "file": "s12b_ameng.wav",
+     "start": 53.892,
+     "dur": 1.537,
+     "text": "Eh... ni Aisyah ke?",
+     "words": [
+      {
+       "text": "Eh...",
+       "tag": false,
+       "t0": 53.912,
+       "t1": 54.452
+      },
+      {
+       "text": "ni",
+       "tag": false,
+       "t0": 54.452,
+       "t1": 54.672
+      },
+      {
+       "text": "Aisyah",
+       "tag": false,
+       "t0": 54.672,
+       "t1": 55.102
+      },
+      {
+       "text": "ke?",
+       "tag": false,
+       "t0": 55.102,
+       "t1": 55.422
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "start": 56.028,
+   "end": 69.305,
+   "lines": [
+    {
+     "who": "aisyah",
+     "file": "s13a_aisyah.wav",
+     "start": 56.328,
+     "dur": 2.677,
+     "text": "Cuti sekolah ni, jom jadi Khalifah Muda!",
+     "words": [
+      {
+       "text": "Cuti",
+       "tag": false,
+       "t0": 56.348,
+       "t1": 56.718
+      },
+      {
+       "text": "sekolah",
+       "tag": false,
+       "t0": 56.718,
+       "t1": 57.208
+      },
+      {
+       "text": "ni,",
+       "tag": false,
+       "t0": 57.208,
+       "t1": 57.638
+      },
+      {
+       "text": "jom",
+       "tag": false,
+       "t0": 57.638,
+       "t1": 57.788
+      },
+      {
+       "text": "jadi",
+       "tag": false,
+       "t0": 57.788,
+       "t1": 58.128
+      },
+      {
+       "text": "Khalifah",
+       "tag": false,
+       "t0": 58.128,
+       "t1": 58.618
+      },
+      {
+       "text": "Muda!",
+       "tag": false,
+       "t0": 58.618,
+       "t1": 58.978
+      }
+     ]
+    },
+    {
+     "who": "raja",
+     "file": "s13b_raja.wav",
+     "start": 59.205,
+     "dur": 8.5,
+     "text": "Dua puluh lima hingga dua puluh tujuh Disember, terhad seratus tiga puluh orang je. WhatsApp kosong satu lapan, dua tujuh enam, tujuh satu satu enam!",
+     "words": [
+      {
+       "text": "Dua",
+       "tag": false,
+       "t0": 59.225,
+       "t1": 59.355
+      },
+      {
+       "text": "puluh",
+       "tag": false,
+       "t0": 59.355,
+       "t1": 59.685
+      },
+      {
+       "text": "lima",
+       "tag": false,
+       "t0": 59.685,
+       "t1": 59.965
+      },
+      {
+       "text": "hingga",
+       "tag": false,
+       "t0": 59.965,
+       "t1": 60.235
+      },
+      {
+       "text": "dua",
+       "tag": false,
+       "t0": 60.235,
+       "t1": 60.375
+      },
+      {
+       "text": "puluh",
+       "tag": false,
+       "t0": 60.375,
+       "t1": 60.745
+      },
+      {
+       "text": "tujuh",
+       "tag": false,
+       "t0": 60.745,
+       "t1": 61.015
+      },
+      {
+       "text": "Disember,",
+       "tag": false,
+       "t0": 61.015,
+       "t1": 61.575
+      },
+      {
+       "text": "terhad",
+       "tag": false,
+       "t0": 61.575,
+       "t1": 61.855
+      },
+      {
+       "text": "seratus",
+       "tag": false,
+       "t0": 61.875,
+       "t1": 62.405
+      },
+      {
+       "text": "tiga",
+       "tag": false,
+       "t0": 62.405,
+       "t1": 62.715
+      },
+      {
+       "text": "puluh",
+       "tag": false,
+       "t0": 62.715,
+       "t1": 62.995
+      },
+      {
+       "text": "orang",
+       "tag": false,
+       "t0": 62.995,
+       "t1": 63.495
+      },
+      {
+       "text": "je.",
+       "tag": false,
+       "t0": 63.495,
+       "t1": 63.705
+      },
+      {
+       "text": "WhatsApp",
+       "tag": false,
+       "t0": 63.705,
+       "t1": 64.195
+      },
+      {
+       "text": "kosong",
+       "tag": false,
+       "t0": 64.195,
+       "t1": 64.505
+      },
+      {
+       "text": "satu",
+       "tag": false,
+       "t0": 64.505,
+       "t1": 64.875
+      },
+      {
+       "text": "lapan,",
+       "tag": false,
+       "t0": 64.875,
+       "t1": 65.495
+      },
+      {
+       "text": "dua",
+       "tag": false,
+       "t0": 65.495,
+       "t1": 65.665
+      },
+      {
+       "text": "tujuh",
+       "tag": false,
+       "t0": 65.665,
+       "t1": 65.935
+      },
+      {
+       "text": "enam,",
+       "tag": false,
+       "t0": 65.935,
+       "t1": 66.355
+      },
+      {
+       "text": "tujuh",
+       "tag": false,
+       "t0": 66.355,
+       "t1": 66.635
+      },
+      {
+       "text": "satu",
+       "tag": false,
+       "t0": 66.635,
+       "t1": 66.995
+      },
+      {
+       "text": "satu",
+       "tag": false,
+       "t0": 66.995,
+       "t1": 67.355
+      },
+      {
+       "text": "enam!",
+       "tag": false,
+       "t0": 67.355,
+       "t1": 67.685
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
