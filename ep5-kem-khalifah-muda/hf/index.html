@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-SemiBold.otf"); font-weight: 600; }
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-ExtraBold.otf"); font-weight: 800; }
+      @font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Bold.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-ExtraBold.ttf"); font-weight: 800; }
+      :root {
+        --ink: #140c08; --cream: #fffaf3; --green: #1f6a3a; --green2: #0f3f22; --gold: #ffcd3c; --gold2: #c7901a;
+        --rust: #e0761f; --rust2: #93421f; --red: #d9432f; --red2: #8a2418; --plum: #5b3d78;
+        --display: "Inter Display", sans-serif; --mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--display); background: #000; }
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .ov { position: absolute; inset: 0; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,.30) 100%); }
+      svg.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+      /* tag siri */
+      .series { position: absolute; left: 54px; top: 120px; display: flex; align-items: center; gap: 14px; background: rgba(20,12,8,.72);
+        border: 3px solid var(--gold); color: var(--cream); border-radius: 40px; padding: 12px 26px 12px 14px; font-family: var(--mono); font-weight: 800; font-size: 30px; letter-spacing: .08em; }
+      .series .dot { width: 34px; height: 34px; border-radius: 50%; background: var(--rust); display: grid; place-items: center; font-size: 20px; color: #fff; }
+
+      /* teks besar umum */
+      .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; color: var(--cream); line-height: 1.0; letter-spacing: -0.01em;
+        text-shadow: 0 6px 0 var(--ink), 0 -3px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 3px 3px 0 var(--ink), -3px 3px 0 var(--ink), 3px -3px 0 var(--ink), -3px -3px 0 var(--ink), 0 14px 30px rgba(0,0,0,.5); }
+      .big .w { display: inline-block; }
+      .big .g { color: var(--gold); }
+      .uline { position: absolute; height: 16px; background: var(--rust); border-radius: 8px; transform-origin: 0 50%; }
+
+      .pill { position: absolute; display: flex; align-items: center; gap: 16px; padding: 16px 30px 16px 20px; border-radius: 50px; font-weight: 900; font-size: 54px; color: var(--cream);
+        box-shadow: 0 10px 0 rgba(0,0,0,.35); white-space: nowrap; }
+      .pill .ico { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 42px; }
+
+      /* jam s02 */
+      .clock { position: absolute; left: 50%; top: 170px; width: 760px; margin-left: -380px; display: flex; align-items: center; gap: 30px; background: rgba(20,12,8,.78);
+        border-radius: 36px; padding: 24px 34px; border: 4px solid rgba(255,250,243,.18); }
+      .clock svg.face { width: 190px; height: 190px; flex: none; }
+      .clock .dg { position: relative; height: 120px; flex: 1; }
+      .clock .dg div { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 84px; line-height: 120px; color: var(--cream); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .clock .dg .late { color: var(--gold); }
+      .clock .sub { position: absolute; left: 0; top: 112px; font-family: var(--mono); font-weight: 700; font-size: 26px; letter-spacing: .14em; color: #f2b38a; white-space: nowrap; }
+
+      /* masalah s04 */
+      .stamp { position: absolute; left: 50%; top: 165px; transform: translateX(-50%) rotate(-4deg); background: var(--red); color: #fff; font-weight: 900; font-size: 84px; letter-spacing: .06em;
+        padding: 10px 44px; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 12px 0 var(--red2), 0 18px 40px rgba(0,0,0,.4); white-space: nowrap; }
+      .mrow { position: absolute; left: 150px; right: 150px; display: flex; align-items: center; gap: 22px; background: var(--cream); color: #2b1d14; border-radius: 26px;
+        padding: 18px 26px; font-weight: 800; font-size: 50px; box-shadow: 0 9px 0 var(--red2); }
+      .mrow .x { width: 62px; height: 62px; flex: none; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 36px; }
+      .meter { position: absolute; left: 120px; right: 120px; top: 1110px; background: rgba(20,12,8,.8); border-radius: 30px; padding: 22px 28px; color: var(--cream); }
+      .meter .hd { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-weight: 800; font-size: 32px; letter-spacing: .1em; }
+      .meter .hd .up { margin-left: auto; color: var(--red); font-family: var(--display); font-weight: 900; font-size: 44px; }
+      .meter .bar { margin-top: 16px; height: 34px; border-radius: 17px; background: rgba(255,250,243,.16); overflow: hidden; }
+      .meter .fill { height: 100%; width: 100%; border-radius: 17px; background: linear-gradient(90deg, #ffcd3c, #e0761f 55%, #d9432f); transform-origin: 0 50%; }
+
+      /* logo KKM s06 */
+      .rays { position: absolute; left: 50%; top: 380px; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; border-radius: 50%;
+        background: repeating-conic-gradient(rgba(255,205,60,.30) 0 7deg, rgba(255,205,60,0) 7deg 18deg);
+        -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 62%); mask-image: radial-gradient(circle, #000 18%, transparent 62%); }
+      .badge { position: absolute; left: 50%; top: 170px; width: 940px; margin-left: -470px; text-align: center; background: linear-gradient(180deg, #23784a, #145230);
+        border: 8px solid var(--gold); border-radius: 46px; padding: 30px 30px 34px; box-shadow: 0 14px 0 var(--green2), 0 24px 50px rgba(0,0,0,.45); overflow: hidden; }
+      .badge .eb { font-family: var(--mono); font-weight: 800; font-size: 34px; letter-spacing: .3em; color: #cfe9d6; }
+      .badge .t1 { font-weight: 900; font-size: 118px; line-height: .95; color: var(--gold); margin-top: 8px; text-shadow: 0 6px 0 var(--green2); }
+      .badge .tg { font-weight: 800; font-size: 34px; color: var(--cream); margin-top: 18px; font-style: italic; }
+      .badge .shine { position: absolute; top: -20%; left: 0; width: 160px; height: 140%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0)); transform: rotate(18deg); }
+      .stars { position: absolute; left: 50%; top: 150px; width: 1000px; margin-left: -500px; height: 460px; }
+      .stars i { position: absolute; width: 26px; height: 26px; background: var(--gold); clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%); }
+
+      /* aktiviti s07-s10 */
+      .akt { position: absolute; left: 70px; right: 70px; top: 165px; display: flex; align-items: center; gap: 28px; background: var(--cream); border-radius: 36px;
+        padding: 26px 34px 26px 26px; box-shadow: 0 12px 0 var(--green2), 0 20px 44px rgba(0,0,0,.4); border-left: 18px solid var(--green); }
+      .akt .ico { width: 150px; height: 150px; flex: none; border-radius: 34px; background: var(--green); color: var(--gold); display: grid; place-items: center; font-size: 92px; }
+      .akt .n { font-family: var(--mono); font-weight: 800; font-size: 30px; letter-spacing: .14em; color: var(--rust); }
+      .akt .t { font-weight: 900; font-size: 64px; line-height: 1.0; color: #1f1410; margin-top: 6px; }
+      .akt .s { font-weight: 800; font-size: 38px; color: #4d6b55; margin-top: 8px; }
+      .dots { position: absolute; left: 0; right: 0; top: 420px; display: flex; justify-content: center; gap: 18px; }
+      .dots b { width: 22px; height: 22px; border-radius: 11px; background: rgba(255,250,243,.55); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+      .dots b.on { width: 64px; background: var(--gold); }
+
+      /* info s11 */
+      .irow { position: absolute; left: 90px; right: 90px; display: flex; align-items: center; gap: 22px; background: rgba(15,63,34,.92); border-radius: 28px;
+        padding: 14px 26px 14px 14px; color: var(--cream); font-weight: 900; font-size: 50px; box-shadow: 0 8px 0 rgba(0,0,0,.35); white-space: nowrap; }
+      .irow .ico { width: 84px; height: 84px; flex: none; border-radius: 22px; background: var(--gold); color: var(--green2); display: grid; place-items: center; font-size: 52px; }
+      .irow.gold { background: var(--gold); color: var(--green2); }
+      .irow.gold .ico { background: var(--green2); color: var(--gold); }
+      .roll { display: inline-block; height: 1.1em; overflow: hidden; vertical-align: bottom; }
+      .roll span { display: block; line-height: 1.1em; }
+
+      /* lepas kem s12 */
+      .sun { position: absolute; left: 50%; top: 300px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%;
+        background: radial-gradient(circle, #ffe7a0 0 38%, rgba(255,205,60,.55) 39% 52%, rgba(255,205,60,0) 70%); }
+
+      /* CTA s13 */
+      .ccard { position: absolute; left: 70px; right: 70px; top: 150px; background: var(--cream); border-radius: 40px; padding: 30px 36px; box-shadow: 0 14px 0 var(--green2), 0 22px 50px rgba(0,0,0,.4); }
+      .ccard .row1 { display: flex; align-items: center; gap: 26px; }
+      .cal { width: 190px; flex: none; border-radius: 24px; overflow: hidden; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.2); }
+      .cal .m { background: var(--red); color: #fff; font-family: var(--mono); font-weight: 800; font-size: 28px; letter-spacing: .12em; padding: 6px 0; }
+      .cal .d { background: #fff; color: #1f1410; font-weight: 900; font-size: 50px; white-space: nowrap; padding: 6px 0 10px; border: 3px solid #eee; border-top: 0; border-radius: 0 0 24px 24px; }
+      .ccard .k { font-family: var(--mono); font-weight: 800; font-size: 28px; letter-spacing: .14em; color: var(--rust); }
+      .ccard .h { font-weight: 900; font-size: 56px; line-height: 1.0; color: #1f1410; margin-top: 6px; }
+      .ccard .sub { font-weight: 800; font-size: 30px; color: #4d6b55; margin-top: 8px; }
+      .limit { position: absolute; right: 60px; top: 120px; width: 210px; height: 210px; border-radius: 50%; background: var(--red); color: #fff; text-align: center;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; border: 7px solid #fff; box-shadow: 0 10px 0 var(--red2); transform: rotate(10deg); }
+      .limit .a { font-family: var(--mono); font-weight: 800; font-size: 24px; letter-spacing: .1em; }
+      .limit .b { font-weight: 900; font-size: 74px; line-height: .95; }
+      .limit .c { font-weight: 800; font-size: 24px; }
+      .wa { position: absolute; left: 70px; right: 70px; top: 470px; background: #25b25a; border-radius: 40px; padding: 24px 30px; color: #fff; display: flex; align-items: center; gap: 26px;
+        box-shadow: 0 12px 0 #136b33, 0 22px 50px rgba(0,0,0,.4); }
+      .wa .ico { width: 130px; height: 130px; flex: none; border-radius: 50%; background: #fff; color: #25b25a; display: grid; place-items: center; font-size: 80px; }
+      .wa .k { font-family: var(--mono); font-weight: 800; font-size: 30px; letter-spacing: .14em; color: #dfffe9; }
+      .wa .n { font-weight: 900; font-size: 98px; line-height: 1.0; letter-spacing: -0.01em; }
+      .loc { position: absolute; left: 0; right: 0; top: 700px; display: flex; justify-content: center; }
+      .loc div { display: flex; align-items: center; gap: 14px; background: rgba(20,12,8,.78); color: var(--cream); border-radius: 30px; padding: 12px 26px; font-weight: 800; font-size: 34px; }
+      .loc svg { color: var(--gold); font-size: 40px; }
+
+      /* kapsyen karaoke */
+      .cap { position: absolute; left: 0; right: 0; top: 1290px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 0 70px; }
+      .cap .who { font-family: var(--mono); font-weight: 800; font-size: 28px; letter-spacing: .16em; color: #fff; padding: 5px 18px; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+      .cap .txt { font-weight: 900; font-size: 78px; line-height: 1.06; text-transform: uppercase; color: #fff; letter-spacing: -0.005em;
+        text-shadow: 0 0 2px var(--ink), 0 6px 0 var(--ink), 0 -3px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 3px 3px 0 var(--ink), -3px 3px 0 var(--ink), 3px -3px 0 var(--ink), -3px -3px 0 var(--ink), 0 12px 26px rgba(0,0,0,.45); }
+      .cap .txt span { display: inline-block; margin: 0 .12em; }
+      .cap .txt .k { color: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.381" data-width="1080" data-height="1920" data-fps="24">
+      <video id="bg" class="clip" src="ep5_bg.mp4" data-start="0" data-duration="61.381" data-track-index="0" muted playsinline></video>
+      <audio id="mix" class="clip" src="mix.m4a" data-start="0" data-duration="61.381" data-volume="1" data-track-index="4"></audio>
+    </div>
+    <script>
+      const D = {"total": 61.381, "sc": {"s01": [0.0, 4.525], "s02": [4.525, 10.438], "s03": [10.438, 15.094], "s04": [15.094, 20.318], "s05": [20.318, 26.544], "s06": [26.544, 29.311], "s07": [29.311, 30.858], "s08": [30.858, 32.21], "s09": [32.21, 33.451], "s10": [33.451, 35.383], "s11": [35.383, 45.007], "s12": [45.007, 49.487], "s13": [49.487, 61.381]}, "caps": [{"t0": 1.78, "t1": 3.524, "who": "AMENG", "w": [{"x": "Danish!", "t": 1.78, "k": 1}, {"x": "Dah", "t": 2.181, "k": 0}, {"x": "pukul", "t": 2.45, "k": 0}, {"x": "2 pagi,", "t": 2.746, "k": 1}]}, {"t0": 3.524, "t1": 4.613, "who": "AMENG", "w": [{"x": "tak", "t": 3.524, "k": 0}, {"x": "tidur", "t": 3.783, "k": 1}, {"x": "lagi?", "t": 4.043, "k": 0}]}, {"t0": 4.9, "t1": 6.594, "who": "AMENG", "w": [{"x": "Danish,", "t": 4.9, "k": 1}, {"x": "bangun!", "t": 5.808, "k": 0}]}, {"t0": 6.594, "t1": 8.275, "who": "AMENG", "w": [{"x": "Subuh", "t": 6.594, "k": 1}, {"x": "dah", "t": 7.131, "k": 0}, {"x": "nak", "t": 7.223, "k": 0}, {"x": "habis!", "t": 7.39, "k": 0}]}, {"t0": 9.025, "t1": 10.549, "who": "DANISH", "w": [{"x": "Kejap", "t": 9.025, "k": 0}, {"x": "laaa...", "t": 9.494, "k": 0}]}, {"t0": 10.942, "t1": 11.832, "who": "MAK JAH", "w": [{"x": "Danish,", "t": 10.942, "k": 1}, {"x": "tolong", "t": 11.141, "k": 0}, {"x": "Mak", "t": 11.425, "k": 0}, {"x": "angkat", "t": 11.573, "k": 0}]}, {"t0": 11.832, "t1": 12.921, "who": "MAK JAH", "w": [{"x": "kain", "t": 11.832, "k": 0}, {"x": "kejap.", "t": 12.178, "k": 0}]}, {"t0": 13.163, "t1": 13.834, "who": "DANISH", "w": [{"x": "Nanti", "t": 13.163, "k": 0}, {"x": "la", "t": 13.276, "k": 0}, {"x": "Mak,", "t": 13.468, "k": 0}]}, {"t0": 13.834, "t1": 15.205, "who": "DANISH", "w": [{"x": "tengah", "t": 13.834, "k": 0}, {"x": "game", "t": 14.086, "k": 1}, {"x": "ni!", "t": 14.412, "k": 0}]}, {"t0": 15.672, "t1": 17.472, "who": "AMENG", "w": [{"x": "Haih...", "t": 15.672, "k": 0}, {"x": "cuti", "t": 16.246, "k": 0}, {"x": "6 minggu,", "t": 16.657, "k": 1}]}, {"t0": 17.472, "t1": 19.635, "who": "AMENG", "w": [{"x": "yang", "t": 17.472, "k": 0}, {"x": "naik", "t": 18.128, "k": 0}, {"x": "cuma", "t": 18.653, "k": 0}, {"x": "screen", "t": 19.18, "k": 1}]}, {"t0": 19.635, "t1": 20.205, "who": "AMENG", "w": [{"x": "time.", "t": 19.635, "k": 1}]}, {"t0": 20.558, "t1": 21.502, "who": "RAJA", "w": [{"x": "Bukan", "t": 20.558, "k": 0}, {"x": "salah", "t": 20.663, "k": 0}, {"x": "phone", "t": 20.959, "k": 0}, {"x": "je,", "t": 21.255, "k": 0}]}, {"t0": 21.502, "t1": 22.821, "who": "RAJA", "w": [{"x": "Meng.", "t": 21.502, "k": 0}, {"x": "Budak", "t": 22.058, "k": 0}, {"x": "ni", "t": 22.292, "k": 0}, {"x": "perlukan", "t": 22.421, "k": 0}]}, {"t0": 22.821, "t1": 24.002, "who": "RAJA", "w": [{"x": "tempat", "t": 22.821, "k": 0}, {"x": "untuk", "t": 23.169, "k": 0}, {"x": "belajar", "t": 23.391, "k": 0}, {"x": "pimpin", "t": 23.695, "k": 1}]}, {"t0": 24.002, "t1": 24.739, "who": "RAJA", "w": [{"x": "diri.", "t": 24.002, "k": 1}]}, {"t0": 24.934, "t1": 25.375, "who": "AMENG", "w": [{"x": "Habis", "t": 24.934, "k": 0}, {"x": "tu,", "t": 25.072, "k": 0}]}, {"t0": 25.375, "t1": 26.764, "who": "AMENG", "w": [{"x": "nak", "t": 25.375, "k": 0}, {"x": "buat", "t": 25.789, "k": 0}, {"x": "apa?", "t": 26.005, "k": 0}]}, {"t0": 26.764, "t1": 27.764, "who": "RAJA", "w": [{"x": "Hantar", "t": 26.764, "k": 0}, {"x": "dia", "t": 27.179, "k": 0}, {"x": "ke", "t": 27.339, "k": 0}, {"x": "Kem", "t": 27.512, "k": 1}]}, {"t0": 27.764, "t1": 29.018, "who": "RAJA", "w": [{"x": "Khalifah", "t": 27.764, "k": 1}, {"x": "Muda!", "t": 28.179, "k": 1}]}, {"t0": 35.614, "t1": 36.843, "who": "RAJA", "w": [{"x": "Tidur,", "t": 35.614, "k": 1}, {"x": "makan,", "t": 35.985, "k": 1}]}, {"t0": 36.843, "t1": 37.929, "who": "RAJA", "w": [{"x": "semua", "t": 36.843, "k": 0}, {"x": "dah", "t": 37.096, "k": 0}, {"x": "sedia.", "t": 37.244, "k": 0}]}, {"t0": 37.929, "t1": 39.493, "who": "RAJA", "w": [{"x": "3 hari 2 malam!", "t": 37.929, "k": 1}]}, {"t0": 39.493, "t1": 41.502, "who": "RAJA", "w": [{"x": "Umur", "t": 39.493, "k": 0}, {"x": "10 hingga 16 tahun,", "t": 39.656, "k": 1}]}, {"t0": 41.502, "t1": 42.878, "who": "RAJA", "w": [{"x": "lelaki", "t": 41.502, "k": 0}, {"x": "dan", "t": 41.952, "k": 0}, {"x": "perempuan.", "t": 42.156, "k": 0}]}, {"t0": 42.878, "t1": 45.106, "who": "RAJA", "w": [{"x": "Yuran", "t": 42.878, "k": 1}, {"x": "RM280", "t": 43.286, "k": 1}, {"x": "je.", "t": 44.533, "k": 0}]}, {"t0": 45.52, "t1": 46.685, "who": "DANISH", "w": [{"x": "Abang,", "t": 45.52, "k": 0}, {"x": "bangun!", "t": 45.981, "k": 0}]}, {"t0": 46.685, "t1": 47.542, "who": "DANISH", "w": [{"x": "Subuh!", "t": 46.685, "k": 1}]}, {"t0": 47.988, "t1": 49.662, "who": "AMENG", "w": [{"x": "Eh...", "t": 47.988, "k": 0}, {"x": "siapa", "t": 48.465, "k": 0}, {"x": "ni?", "t": 49.033, "k": 0}]}, {"t0": 49.662, "t1": 53.125, "who": "AMENG", "w": [{"x": "25 hingga 27 Disember.", "t": 49.662, "k": 1}, {"x": "Tempat", "t": 52.288, "k": 0}, {"x": "terhad,", "t": 52.607, "k": 1}]}, {"t0": 53.125, "t1": 54.696, "who": "AMENG", "w": [{"x": "130", "t": 53.125, "k": 1}, {"x": "orang", "t": 54.045, "k": 0}, {"x": "je!", "t": 54.248, "k": 0}]}, {"t0": 55.042, "t1": 58.693, "who": "RAJA", "w": [{"x": "WhatsApp", "t": 55.042, "k": 1}, {"x": "018-276 7116.", "t": 55.164, "k": 1}]}, {"t0": 58.693, "t1": 60.075, "who": "RAJA", "w": [{"x": "Jumpa", "t": 58.693, "k": 0}, {"x": "kat", "t": 59.09, "k": 0}, {"x": "Al-Hijrah!", "t": 59.281, "k": 1}]}], "ev": {"jamMid": 7.777, "kem": 27.512, "info": [35.614, 37.929, 39.493, 42.878], "lastLine": 54.719, "terhad": 52.288, "screen": 19.18}};
+      const T = D.total, E = D.ev;
+      const S = (id) => D.sc[id][0], N = (id) => D.sc[id][1];
+      const I = {
+        moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>',
+        x: '<path d="M6 6l12 12M18 6L6 18"/>',
+        phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+        star: '<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/>',
+        users: '<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><circle cx="17.2" cy="9" r="2.6"/><path d="M16.5 14.3c2.6.2 4.4 2 4.9 4.9"/>',
+        mosque: '<path d="M4 21h16M6 21v-7h12v7M12 4c-3.2 2-5 3.8-5 6.2h10C17 7.8 15.2 6 12 4zM12 2v2M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21"/>',
+        leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19l8-8"/>',
+        bed: '<path d="M3 18v-9M3 14h18v4M21 14v-2.5a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11.3" r="1.8"/>',
+        food: '<path d="M7 3v8M5 3v4.5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.2 1.2-3.3 3.6-3.3 7h3.3"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+        coin: '<circle cx="12" cy="12" r="9"/><path d="M14.8 8.8c-.5-1-1.6-1.5-2.8-1.5-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.6 5.8 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 5.5v1.8M12 16.7v1.8"/>',
+        chat: '<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.3 2.8 2.6 5.2 5.6 5.8l1-1.4-1.9-1-1 .8c-.8-.4-1.5-1.1-1.9-1.9l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/>',
+        pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+        flag: '<path d="M5 21V3.5M5 4h11l-2 3.5 2 3.5H5"/>',
+      };
+      const ic = (k) => `<svg class="ic" viewBox="0 0 24 24">${I[k]}</svg>`;
+      const words = (s) => s.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+
+      const OV = [
+        ["oTag", 0, S("s02"), `<div class="series" id="tag"><div class="dot">${ic('star')}</div>BORAK HADIS · EP5</div>`],
+        ["o01", S("s01") + 0.2, N("s01"), `
+          <div class="big" id="h1" style="top:250px;font-size:104px">${words('CUTI SEKOLAH...')}</div>
+          <div class="big" id="h2" style="top:375px;font-size:76px"><span class="g">${words('ATAU CUTI SEMUA BENDA?')}</span></div>
+          <div class="uline" id="h2u" style="left:150px;width:780px;top:470px"></div>
+          <div class="pill" id="pm" style="left:50%;top:560px;transform:translateX(-50%);background:#24305a;font-size:50px"><div class="ico" style="background:#ffcd3c;color:#24305a">${ic('moon')}</div>2:00 PAGI</div>`],
+        ["o02", S("s02") + 0.1, N("s02"), `
+          <div class="clock" id="clk"><svg class="face" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="92" fill="#fffaf3" stroke="#e0761f" stroke-width="10"/>
+              ${Array.from({length: 12}, (_, i) => `<rect x="97" y="16" width="6" height="${i % 3 ? 12 : 22}" rx="3" fill="#2b1d14" transform="rotate(${i * 30} 100 100)"/>`).join('')}
+              <g id="hh"><rect x="94" y="52" width="12" height="54" rx="6" fill="#2b1d14"/></g>
+              <g id="mh"><rect x="96.5" y="26" width="7" height="80" rx="3.5" fill="#d9432f"/></g>
+              <circle cx="100" cy="100" r="9" fill="#2b1d14"/></svg>
+            <div class="dg"><div id="d1">6:10 PAGI</div><div id="d2" class="late">11:00 PAGI</div><span class="sub" id="dsub">SUBUH DAH LAMA LEPAS...</span></div></div>`],
+        ["o04", S("s04") + 0.1, N("s04"), `
+          <div class="stamp" id="stp">MASALAH!</div>
+          ${['Liat solat', 'Tak dengar kata', 'Tak pandai urus diri'].map((t, j) => `<div class="mrow" id="m${j}" style="top:${330 + j * 128}px"><div class="x">${ic('x')}</div>${t}</div>`).join('')}
+          <div class="meter" id="mt"><div class="hd"><span style="font-size:40px">${ic('phone')}</span>SCREEN TIME<span class="up" id="mtu">▲ 9 JAM</span></div><div class="bar"><div class="fill" id="mtf"></div></div></div>`],
+        ["o06", E.kem - 0.12, N("s06"), `
+          <div class="rays" id="rays"></div>
+          <div class="stars" id="stars">${[[40,60],[930,90],[70,380],[900,400],[500,10],[220,440],[780,450]].map(([x,y]) => `<i style="left:${x}px;top:${y}px"></i>`).join('')}</div>
+          <div class="badge" id="badge"><div class="eb">PROGRAM CUTI SEKOLAH</div><div class="t1">KEM<br>KHALIFAH MUDA</div>
+            <div class="tg">“Taat kepada Allah, memimpin dengan amanah”</div><div class="shine" id="shine"></div></div>`],
+        ...[["s07", "star", "ASAS KEPIMPINAN", "Belajar jadi ketua"], ["s08", "users", "LATIHAN DALAM KUMPULAN", "Kerja dalam team"],
+            ["s09", "mosque", "ASAS SOLAT", "Betulkan solat"], ["s10", "leaf", "TADABBUR ALAM", "Kenal ciptaan Allah"]].map(([k, icn, t, s], j) =>
+          [`o${k}`, S(k), N(k), `<div class="akt" id="a${k}"><div class="ico">${ic(icn)}</div><div><div class="n">AKTIVITI ${j + 1}/4</div>
+             <div class="t" style="${t.length > 18 ? 'font-size:52px' : ''}">${t}</div><div class="s">${s}</div></div></div>
+             <div class="dots" id="d${k}">${[0, 1, 2, 3].map(i => `<b class="${i === j ? 'on' : ''}"></b>`).join('')}</div>`]),
+        ["o11", E.info[0] - 0.12, N("s11"), [["bed", "TIDUR &amp; MAKAN DISEDIAKAN", ""], ["sun", "3 HARI 2 MALAM", ""],
+            ["users", "10–16 TAHUN · LELAKI &amp; PEREMPUAN", "font-size:40px"], ["coin", `YURAN RM<span class="roll"><span id="r1">2</span></span><span class="roll"><span id="r2">8</span></span><span class="roll"><span id="r3">0</span></span>`, "font-size:60px"]]
+          .map(([icn, t, st], j) => `<div class="irow ${j === 3 ? 'gold' : ''}" id="i${j}" style="top:${160 + j * 124}px;${st}"><div class="ico">${ic(icn)}</div><div>${t}</div></div>`).join('')],
+        ["o12", S("s12"), S("s12") + 1.9, `<div class="sun" id="sun"></div><div class="big" id="lp" style="top:250px;font-size:96px">${words('SELEPAS')} <span class="g">${words('KEM...')}</span></div>`],
+        ["o13", S("s13") + 0.2, T, `
+          <div class="ccard" id="cc"><div class="row1"><div class="cal"><div class="m">DIS 2026</div><div class="d">25–27</div></div>
+            <div><div class="k">JUMAAT – AHAD</div><div class="h">3 HARI 2 MALAM</div><div class="sub">Umur 10–16 · RM280</div></div></div></div>
+          <div class="limit" id="lim"><div class="a">TERHAD</div><div class="b">130</div><div class="c">peserta</div></div>`],
+        ["o13b", E.lastLine - 0.2, T, `
+          <div class="wa" id="wa"><div class="ico">${ic('chat')}</div><div><div class="k">DAFTAR DI WHATSAPP</div><div class="n">018-276 7116</div></div></div>
+          <div class="loc" id="loc"><div>${ic('pin')}Perkampungan Al-Hijrah, Lenggeng, Seremban</div></div>`],
+      ];
+      const root = document.getElementById("root");
+      let html = `<div class="clip vig" data-start="0" data-duration="${T}" data-track-index="1"></div>`;
+      OV.forEach(([id, a, b, h]) => { html += `<div class="clip ov" id="${id}" data-start="${a.toFixed(3)}" data-duration="${(b - a).toFixed(3)}" data-track-index="2">${h}</div>`; });
+      const WC = { 'AMENG': '#2f7f7a', 'RAJA': '#b5532b', 'DANISH': '#c98a12', 'MAK JAH': '#5b3d78' };
+      D.caps.forEach((c, i) => {
+        html += `<div class="clip cap" id="cap${i}" data-start="${c.t0.toFixed(3)}" data-duration="${(c.t1 - c.t0).toFixed(3)}" data-track-index="3">
+          <div class="who" style="background:${WC[c.who] || '#333'}">${c.who}</div><div class="txt">${c.w.map((w, j) => `<span id="cw${i}_${j}" class="${w.k ? 'k' : ''}">${w.x}</span>`).join(' ')}</div></div>`;
+      });
+      root.insertAdjacentHTML("beforeend", html);
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, extra = {}) => tl.from(sel, Object.assign({ scale: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(2.4)" }, extra), t);
+      const slide = (sel, t, x = -120) => tl.from(sel, { x, opacity: 0, duration: 0.42, ease: "back.out(1.7)" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, y: -20, duration: 0.2, ease: "power1.in" }, t - 0.2);
+
+      // kapsyen: perkataan menyala ikut suara (karaoke)
+      D.caps.forEach((c, i) => {
+        tl.from(`#cap${i} .who`, { y: 14, opacity: 0, duration: 0.15 }, c.t0);
+        c.w.forEach((w, j) => tl.from(`#cw${i}_${j}`, { opacity: 0.3, scale: 0.86, y: 8, duration: 0.14, ease: "back.out(3)" }, Math.max(c.t0, w.t - 0.03)));
+      });
+      // tag siri
+      slide("#tag", 0.15, -200); out("#tag", S("s02"));
+      // s01 hook
+      tl.from("#h1 .w", { y: -60, opacity: 0, rotation: -6, duration: 0.35, stagger: 0.1, ease: "back.out(2.2)" }, S("s01") + 0.25);
+      tl.from("#h2 .w", { y: 40, opacity: 0, duration: 0.3, stagger: 0.08, ease: "back.out(2)" }, S("s01") + 0.8);
+      tl.from("#h2u", { scaleX: 0, duration: 0.4, ease: "power3.out" }, S("s01") + 1.3);
+      pop("#pm", S("s01") + 1.6);
+      tl.to("#pm .ico", { rotation: 18, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, S("s01") + 2.0);
+      // s02 jam berpusing 6:10 -> 11:00
+      slide("#clk", S("s02") + 0.1, 0); tl.from("#clk", { y: -80, duration: 0.45, ease: "back.out(1.8)" }, S("s02") + 0.1);
+      tl.fromTo("#mh", { rotation: 60, svgOrigin: "100 100" }, { rotation: 60 + 1740, svgOrigin: "100 100", duration: E.jamMid - S("s02") - 0.4, ease: "power2.inOut" }, S("s02") + 0.3);
+      tl.fromTo("#hh", { rotation: 185, svgOrigin: "100 100" }, { rotation: 330, svgOrigin: "100 100", duration: E.jamMid - S("s02") - 0.4, ease: "power2.inOut" }, S("s02") + 0.3);
+      tl.from("#d2", { opacity: 0, y: 40, duration: 0.25 }, E.jamMid); tl.to("#d1", { opacity: 0, y: -40, duration: 0.25 }, E.jamMid);
+      tl.to("#clk", { x: 12, duration: 0.05, yoyo: true, repeat: 7 }, E.jamMid);
+      tl.from("#dsub", { opacity: 0, duration: 0.3 }, E.jamMid + 0.3);
+      // s04 masalah
+      tl.from("#stp", { scale: 2.6, opacity: 0, duration: 0.3, ease: "power4.in" }, S("s04") + 0.1);
+      tl.to("#stp", { y: 6, duration: 0.06, yoyo: true, repeat: 3 }, S("s04") + 0.4);
+      [0, 1, 2].forEach(j => { slide(`#m${j}`, S("s04") + 0.5 + j * 0.55, j % 2 ? 160 : -160); pop(`#m${j} .x`, S("s04") + 0.65 + j * 0.55); });
+      tl.from("#mt", { y: 80, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, E.screen - 0.5);
+      tl.fromTo("#mtf", { scaleX: 0.15 }, { scaleX: 1, duration: 1.0, ease: "power2.out" }, E.screen - 0.2);
+      tl.from("#mtu", { scale: 0, duration: 0.35, ease: "back.out(3)" }, E.screen + 0.5);
+      // s06 logo KKM
+      tl.from("#rays", { opacity: 0, scale: 0.4, duration: 0.5, ease: "power2.out" }, E.kem - 0.1);
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 40, duration: N("s06") - E.kem + 0.2, ease: "none" }, E.kem - 0.1);
+      tl.from("#badge", { scale: 0.2, rotation: -8, opacity: 0, duration: 0.55, ease: "back.out(2)" }, E.kem - 0.05);
+      tl.from("#badge .t1", { scale: 1.35, opacity: 0, duration: 0.5, ease: "power3.out" }, E.kem + 0.2);
+      tl.from("#badge .tg", { opacity: 0, y: 20, duration: 0.35 }, E.kem + 0.6);
+      tl.fromTo("#shine", { x: -260 }, { x: 1100, duration: 0.8, ease: "power2.inOut" }, E.kem + 0.5);
+      tl.from("#stars i", { scale: 0, rotation: -90, duration: 0.4, stagger: 0.06, ease: "back.out(3)" }, E.kem + 0.3);
+      // s07-s10 aktiviti
+      ["s07", "s08", "s09", "s10"].forEach((k, j) => {
+        tl.from(`#a${k}`, { x: j % 2 ? 1100 : -1100, duration: 0.38, ease: "power3.out" }, S(k));
+        pop(`#a${k} .ico`, S(k) + 0.2, { rotation: -25 });
+        tl.from(`#a${k} .s`, { opacity: 0, x: 30, duration: 0.25 }, S(k) + 0.35);
+        tl.from(`#d${k} .on`, { width: 22, duration: 0.3, ease: "power2.out" }, S(k) + 0.15);
+      });
+      // s11 info kem
+      E.info.forEach((t, j) => { slide(`#i${j}`, t - 0.1, j % 2 ? 140 : -140); pop(`#i${j} .ico`, t + 0.05, { rotation: 20 }); });
+      ["#r1", "#r2", "#r3"].forEach((s, j) => tl.from(s, { yPercent: -900, duration: 0.6 + j * 0.15, ease: "power3.out" }, E.info[3] + 0.1));
+      tl.to("#i3", { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1 }, E.info[3] + 0.9);
+      // s12
+      tl.from("#sun", { y: 220, opacity: 0, duration: 0.9, ease: "power2.out" }, S("s12"));
+      tl.from("#lp .w", { y: 50, opacity: 0, duration: 0.3, stagger: 0.12, ease: "back.out(2)" }, S("s12") + 0.1);
+      out("#o12 > *", S("s12") + 1.9);
+      // s13 CTA
+      tl.from("#cc", { y: -260, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, S("s13") + 0.2);
+      tl.from("#cc .cal", { rotation: -20, scale: 0.4, duration: 0.45, ease: "back.out(2.5)" }, S("s13") + 0.45);
+      pop("#lim", E.terhad - 0.1, { rotation: -30 });
+      tl.to("#lim", { scale: 1.1, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, E.terhad + 0.5);
+      tl.from("#wa", { y: 300, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, E.lastLine - 0.2);
+      pop("#wa .ico", E.lastLine + 0.1, { rotation: -40 });
+      tl.to("#wa", { scale: 1.04, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, E.lastLine + 1.0);
+      tl.from("#loc", { opacity: 0, y: 30, duration: 0.4 }, E.lastLine + 0.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

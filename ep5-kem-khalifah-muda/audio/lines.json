@@ -605,71 +605,77 @@
  },
  {
   "scene": "s11a",
-  "who": "ameng",
+  "who": "raja",
   "take": 1,
-  "file": "ep5_s11a_ameng.mp3",
-  "text": "[amazed] Tidur, makan, semua dah sedia. Tiga hari dua malam!",
-  "dur": 5.84,
+  "file": "ep5_s11a_raja.mp3",
+  "text": "[warm, proud] Tidur, makan, semua dah sedia. Tiga hari dua malam!",
+  "dur": 4.48,
   "words": [
    {
-    "text": "[amazed]",
+    "text": "[warm,",
     "type": "word",
     "start": 0,
-    "end": 0.16
+    "end": 0.133
+   },
+   {
+    "text": "proud]",
+    "type": "word",
+    "start": 0.138,
+    "end": 0.187
    },
    {
     "text": "Tidur,",
     "type": "word",
-    "start": 0.18,
-    "end": 0.8
+    "start": 0.2,
+    "end": 0.48
    },
    {
     "text": "makan,",
     "type": "word",
-    "start": 0.92,
-    "end": 2
+    "start": 0.6,
+    "end": 1.48
    },
    {
     "text": "semua",
     "type": "word",
-    "start": 2.053,
-    "end": 2.32
+    "start": 1.527,
+    "end": 1.76
    },
    {
     "text": "dah",
     "type": "word",
-    "start": 2.36,
-    "end": 2.48
+    "start": 1.8,
+    "end": 1.92
    },
    {
     "text": "sedia.",
     "type": "word",
-    "start": 2.52,
-    "end": 2.96
+    "start": 1.96,
+    "end": 2.64
    },
    {
     "text": "Tiga",
     "type": "word",
-    "start": 3.32,
-    "end": 4.08
+    "start": 2.7,
+    "end": 2.88
    },
    {
     "text": "hari",
     "type": "word",
-    "start": 4.192,
-    "end": 4.64
+    "start": 2.944,
+    "end": 3.2
    },
    {
     "text": "dua",
     "type": "word",
-    "start": 4.76,
-    "end": 5.12
+    "start": 3.24,
+    "end": 3.36
    },
    {
     "text": "malam!",
     "type": "word",
-    "start": 5.22,
-    "end": 5.84
+    "start": 3.42,
+    "end": 4.48
    }
   ]
  },

@@ -65,7 +65,7 @@ box('#8a5a36', (BEDX, BEDY, 0.2), (2.3, 1.3, 0.4)); box('#f2f0ea', (BEDX, BEDY, 
 box('#8a5a36', (BEDX + 1.15, BEDY, 0.6), (0.1, 1.3, 1.2))
 box('#ffffff', (BEDX + 0.8, BEDY, 0.56), (0.45, 0.8, 0.14))
 BLANKET = box('#e0a0a8', (BEDX - 0.3, BEDY, 0.62), (1.6, 1.25, 0.18))
-LUMP = ico('#e0a0a8', (BEDX - 0.2, BEDY, 0.7), 0.5, scl=(1.5, 0.95, 0.45))
+LUMP = ico('#e0a0a8', (BEDX - 0.35, BEDY, 0.8), 0.5, scl=(1.3, 0.95, 0.5))
 box('#6e4730', (RX + 2.3, 2.3, 0.35), (0.8, 0.6, 0.7)); box('#f0c23a', (RX + 2.3, 2.3, 0.75), (0.3, 0.2, 0.1))
 bpy.ops.object.light_add(type='AREA', location=(RX + 1.6, 2.3, 1.9)); WINL = bpy.context.object; WINL.data.energy = 250; WINL.data.size = 1.5
 R(WINL, (-90, 0, 0)); WINL.data.color = (1, 0.92, 0.8)
@@ -94,7 +94,22 @@ FBIRD = bird('fbird', (FX - 1.6, FY + 2.6, 3.4), 200, 0.6, 'fold')
 LOG = cyl('#8a5a36', (CX + 60, CY, 1.0), 0.13, 3.2, rot=(0, 90, 0), v=8)
 
 # ---- watak tambahan ----
-MAK = V('makjah', 'kurung', (LX + 60, 0, 0), 0, '#c46a8a', skirt='#8a3a5a', hat='tudung', hatc='#f0d8c0', skin='#d6a07a')
+MAK = V('makjah', 'kurung', (LX + 60, 0, 0), 0, '#d0607e', 0.96, skirt='#7a2f4a', hat='tudung', hatc='#5b3d78', skin='#d9a57e',
+        shoe='#4a2a1e', hair='#3a2418')
+def build_makjah(P, tud='#5b3d78', tud2='#4a3066'):
+    h, hp = P['head'], P['hip']
+    # bingkai muka tudung (supaya muka jelas, bukan bola kosong)
+    bpy.ops.mesh.primitive_torus_add(major_segments=12, minor_segments=5, major_radius=0.112, minor_radius=0.022)
+    _fin(bpy.context.object, tud, (0, -0.085, 0.175), (90, 0, 0), (0.95, 1.0, 1.18), h, None)
+    ico(tud, (0, 0.045, 0.215), 0.15, sub=2, scl=(1.02, 0.95, 1.08), parent=h)            # belakang kepala
+    # tudung labuh: tutup bahu & dada, hujung depan meruncing
+    cyl(tud, (0, 0.0, 0.47), 0.13, 0.12, parent=hp, r2=0.17, v=10, scl=(1, 0.85, 1))
+    cyl(tud, (0, 0.01, 0.33), 0.17, 0.22, parent=hp, r2=0.3, v=10, scl=(1, 0.78, 1))
+    bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.16, radius2=0.0, depth=0.22)
+    _fin(bpy.context.object, tud2, (0, -0.17, 0.2), (-90 + 8, 0, 0), (1.0, 1.0, 0.25), hp, None)
+    ico('#e8c45a', (0, -0.15, 0.52), 0.016, sub=1, parent=hp)                                 # kerongsang
+    for s_ in (-1, 1): ico('#e48a7a', (0.062 * s_, -0.1, 0.15), 0.018, sub=1, scl=(1, 0.3, 0.7), parent=h)  # pipi
+build_makjah(MAK)
 DANISH2 = V('danish2', 'melayu', (LX + 60, 0, 0), 0, '#f3efe6', 0.82, pants='#f3efe6', hat='kopiah', hatc='#ffffff', skin='#d39c74', sampin='#2f5a8a')
 DPHONE = box('#1a110d', (0, -0.06, -0.31), (0.085, 0.015, 0.16), parent=DANISH['foreR'])
 box('#7fd0ff', (0, -0.6, 0), (0.8, 0.5, 0.85), parent=DPHONE, emit=2.0)
@@ -163,42 +178,42 @@ def day_room():
 # ---- syot asas (pose & kamera permulaan) ----
 def b01():  # 2 pagi: Danish baring main phone, Ameng intai di pintu
     base_common(); night_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.62)); DPHONE.scale = (0.085, 0.015, 0.16); PGLOW.data.energy = 6
+    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16); PGLOW.data.energy = 6
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70, head=(0, 0, 0))
     R(DANISH['root'], (0, 90, 0))
-    pose(AMENG, (LX + 4.3, 0.95, 0), 95, armL=(-80, 0, 20), foreL=-30); face(AMENG, 'surprised')
+    pose(AMENG, (LX + 4.3, 0.95, 0), -80, armL=(-80, 0, 20), foreL=-30); face(AMENG, 'surprised')
     shoot((LX + 1.2, -4.6, 1.4), (LX - 0.4, 1.8, 0.8), 26, focus=(LX - 0.8, 1.85, 0.8), f=2.8)
 def b02():  # bilik: Danish bawah selimut, Ameng goyang
     base_common(); env(*MORN)
-    lie(DANISH, (BEDX - 0.45, BEDY, 0.55)); hide_o(DPHONE)
-    pose(AMENG, (BEDX - 0.7, BEDY - 0.95, 0), 30, armR=(-70, 0, -10), foreR=-20); face(AMENG, 'guilty')
-    shoot((BEDX + 0.7, BEDY - 3.9, 2.2), (BEDX + 0.2, BEDY - 0.2, 0.7), 24, focus=(BEDX + 0.2, BEDY - 0.4, 0.8), f=4.0)
+    lie(DANISH, (BEDX - 0.45, BEDY, 0.76)); hide_o(DPHONE)
+    pose(AMENG, (BEDX - 0.5, BEDY - 0.95, 0), 35, armR=(-70, 0, -10), foreR=-20); face(AMENG, 'guilty')
+    shoot((BEDX + 0.05, BEDY - 3.6, 1.7), (BEDX + 0.05, BEDY - 0.3, 0.95), 26, focus=(BEDX + 0.3, BEDY - 0.3, 0.9), f=4.5)
 def b03():  # Mak Jah minta tolong
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.62)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
-    pose(MAK, (LX + 1.7, 0.6, 0), 120, armL=(-60, 0, 20), foreL=-50, armR=(-60, 0, -20), foreR=-50); face(MAK, 'sincere')
-    BAKUL.location = (LX + 1.45, 0.25, 0.55); BAKUL.scale = (1, 1, 1)
-    shoot((LX - 1.0, -3.9, 1.4), (LX + 0.6, 1.2, 1.0), 24, focus=H(MAK), f=3.5)
+    pose(MAK, (LX + 1.0, 0.75, 0), -50, armL=(-55, 0, 25), foreL=-55, armR=(-55, 0, -25), foreR=-55); face(MAK, 'sincere')
+    BAKUL.location = (LX + 0.72, 0.5, 0.5); BAKUL.scale = (1, 1, 1)
+    shoot((LX - 0.6, -3.7, 1.45), (LX + 0.1, 1.2, 1.05), 24, focus=H(MAK), f=3.5)
 def b04():  # problem statement: Ameng ke kamera
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.62)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
     pose(AMENG, (LX + 0.9, 1.0, 0), -8, armL=(-35, 0, 40), foreL=-110, armR=(-35, 0, -40), foreR=-110); face(AMENG, 'guilty')
     shoot((LX + 0.7, -3.0, 1.45), (LX + 0.3, 1.2, 1.15), 30, focus=H(AMENG), f=2.4)
 def b05():  # Raja masuk ikut pintu
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.62)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
-    pose(AMENG, (LX + 0.6, 0.6, 0), -60, armL=(-20, 0, 10)); face(AMENG, 'surprised')
-    pose(RAJA, (LX + 3.4, 0.9, 0), 105, armR=(-60, 0, 0), foreR=-40); face(RAJA, 'smile')
+    pose(AMENG, (LX + 0.6, 0.6, 0), -10, armL=(-20, 0, 10)); face(AMENG, 'surprised')
+    pose(RAJA, (LX + 3.4, 0.9, 0), -90, armR=(-60, 0, 0), foreR=-40); face(RAJA, 'smile')
     R(DOOR, (0, 0, -80))
     shoot((LX - 1.2, -4.0, 1.5), (LX + 1.6, 0.9, 1.1), 24, focus=H(RAJA), f=3.5)
 def b06():  # Raja tunjuk telefon (poster KKM)
     base_common(); day_room()
     pose(RAJA, (LX + 1.6, 0.4, 0), -15, armR=(-95, 0, -5), foreR=-40); face(RAJA, 'excited'); RPHONE.scale = (0.085, 0.015, 0.16)
     R(RPHONE, (90, 0, 0))
-    pose(AMENG, (LX + 0.4, 0.9, 0), -40); face(AMENG, 'curious')
+    pose(AMENG, (LX + 0.4, 0.9, 0), 40); face(AMENG, 'curious')
     shoot((LX + 1.3, -1.9, 1.45), (LX + 1.55, 0.3, 1.35), 32, focus=H(RAJA), f=2.4)
 def b07():  # Asas Kepimpinan: Danish ketua pimpin kumpulan
     base_common(); env(*PAGI)
@@ -231,16 +246,16 @@ def b10():  # Tadabbur alam
     shoot((FX + 0.8, FY - 5.0, 0.9), (FX - 0.3, FY + 0.5, 1.9), 28, focus=H(DANISH), f=3.5)
 def b11():  # info kem: Raja & Ameng di ruang tamu
     base_common(); day_room()
-    lie(DANISH, (LX - 1.55, 1.85, 0.62)); DPHONE.scale = (0.085, 0.015, 0.16)
+    lie(DANISH, (LX - 1.55, 1.85, 0.80)); DPHONE.scale = (0.085, 0.015, 0.16)
     pose(DANISH, None, None, armR=(-100, 0, -10), foreR=-60, armL=(-90, 0, 15), foreL=-70); R(DANISH['root'], (0, 90, 0))
-    pose(AMENG, (LX + 0.3, 0.2, 0), 15, armL=(-140, 0, -20), foreL=-20); face(AMENG, 'excited')
+    pose(AMENG, (LX + 0.3, 0.2, 0), 22, armL=(-15, 0, 6), foreL=-20, armR=(-15, 0, -6), foreR=-20); face(AMENG, 'happy')
     pose(RAJA, (LX + 1.5, 0.3, 0), -20, armR=(-70, 0, -15), foreR=-40); face(RAJA, 'happy')
     shoot((LX + 0.9, -4.4, 1.5), (LX + 0.8, 0.6, 1.2), 30, focus=H(RAJA), f=3.5)
 def b12():  # twist: Danish (baju melayu) kejut Ameng
     base_common(); env(*MORN)
-    lie(AMENG, (BEDX - 0.45, BEDY, 0.55))
-    pose(DANISH2, (BEDX - 0.7, BEDY - 0.95, 0), 30, armR=(-75, 0, -10), foreR=-20); face(DANISH2, 'happy')
-    shoot((BEDX + 0.7, BEDY - 3.9, 2.2), (BEDX + 0.2, BEDY - 0.2, 0.7), 24, focus=(BEDX + 0.2, BEDY - 0.4, 0.8), f=4.0)
+    lie(AMENG, (BEDX - 0.85, BEDY, 0.82)); LUMP.scale = (1.35, 1.0, 0.62); LUMP.location = (BEDX - 0.4, BEDY, 0.85)
+    pose(DANISH2, (BEDX - 0.5, BEDY - 0.95, 0), 35, armR=(-75, 0, -10), foreR=-20); face(DANISH2, 'happy')
+    shoot((BEDX + 0.05, BEDY - 3.6, 1.7), (BEDX + 0.05, BEDY - 0.3, 0.95), 26, focus=(BEDX + 0.3, BEDY - 0.3, 0.9), f=4.5)
 def b13():  # CTA: depan banner KKM, petang keemasan
     base_common(); env(*EMAS)
     pose(RAJA, (CX - 1.3, CY - 3.0, 0), 0, armR=(-160, 0, 20), foreR=-5); face(RAJA, 'happy')
@@ -344,9 +359,8 @@ def a02(t, D, sc):
     idle(AMENG, 'ameng', t, sc); face(AMENG, 'guilty')
     shake = math.sin(t * 14) * ss((t - 0.2) / 0.3) * (1 - ss((t - 2.6) / 0.4))
     R(AMENG['armR'], (-70 + 8 * shake, 0, -10)); R(AMENG['foreR'], (-20 + 12 * shake, 0, 0))
-    LUMP.location.y = BEDY + 0.03 * shake; LUMP.rotation_euler.z = 0.04 * shake
+    if speaking(sc, 'danish', sc['start'] + t): face(DANISH, 'guilty')
     eyes_closed(DANISH); mouth(DANISH, talk(sc, 'danish', sc['start'] + t))
-    if speaking(sc, 'danish', sc['start'] + t): add_rot(LUMP, (0, 0, 0.0)); LUMP.scale = (1.5, 0.95, 0.45 + 0.04 * math.sin(t * 6))
 def a03(t, D, sc):
     p, tg, l, r = cam_move('truck', ss(t / D), by=(0.5, 0.4, 0), tgk=0.3); finish_cam(p, tg, l, r, focus=H(MAK) if t < D * 0.5 else Vector((LX - 0.6, 1.85, 0.8)), f=2.8)
     idle(MAK, 'mak', t, sc); thumbs(DANISH, t); idle(DANISH, 'danish', t, sc)
@@ -366,7 +380,8 @@ def a05(t, D, sc):
     R(DOOR, (0, 0, -80 * ss(t / 0.5)))
     p, tg, l, r = cam_move('truck', ss(t / D), by=(0.8, 0.3, 0), tgk=0.4); finish_cam(p, tg, l, r, focus=H(RAJA), f=3.0)
     idle(RAJA, 'raja', t, sc); idle(AMENG, 'ameng', t, sc); thumbs(DANISH, t); idle(DANISH, None, t, sc)
-    turn = ss((t - 0.4) / 0.6); R(AMENG['root'], (0, 0, lerp(-10, -60, turn)))
+    turn = ss((t - 0.4) / 0.6); R(AMENG['root'], (0, 0, lerp(-10, 50, turn)))
+    R(RAJA['root'], (0, 0, lerp(-90, -62, ss((t - 1.0) / 0.5))))      # habis jalan: pusing hadap Ameng & kamera
     tr = line_start(sc, 'raja', sc['start'] + 1.3) - sc['start']
     if t > tr: R(RAJA['armR'], (lerp(-60, -100, ss((t - tr) / 0.4)), 0, -10)); R(RAJA['foreR'], (-30, 0, 0))   # tunjuk Danish
     if speaking(sc, 'ameng', sc['start'] + t): face(AMENG, 'curious'); R(AMENG['armL'], (-35, 0, 25)); R(AMENG['foreL'], (-60, 0, 0))
@@ -402,13 +417,13 @@ def a10(t, D, sc):
     FBIRD.location = Vector((FX - 1.6, FY + 2.6, 3.4 + 0.05 * math.sin(t * 3)))
     crowd_idle(t, [PESERTA[0], PESERTA[2]])
 def a11(t, D, sc):
-    p, tg, l, r = cam_move('push', ss(t / D), 0.15); finish_cam(p, tg, l, r, focus=H(AMENG) if speaking(sc, 'ameng', sc['start'] + t) else H(RAJA), f=3.5)
-    idle(AMENG, 'ameng', t, sc); idle(RAJA, 'raja', t, sc); thumbs(DANISH, t); idle(DANISH, None, t, sc)
-    if speaking(sc, 'ameng', sc['start'] + t):
-        R(AMENG['armL'], (-140 + 15 * math.sin(t * 5), 0, -20))
-    else:
-        R(AMENG['armL'], (-20, 0, 5)); R(AMENG['foreL'], (-20, 0, 0)); add_rot(AMENG['head'], (0, 0, -15))
-        R(RAJA['armR'], (-80 + 10 * math.sin(t * 3), 0, -15)); R(RAJA['foreR'], (-50, 0, 0))
+    p, tg, l, r = cam_move('push', ss(t / D), 0.15); finish_cam(p, tg, l, r, focus=H(RAJA), f=3.5)
+    idle(AMENG, None, t, sc); idle(RAJA, 'raja', t, sc); thumbs(DANISH, t); idle(DANISH, None, t, sc)
+    add_rot(AMENG['head'], (0, 0, 14))                                           # pandang Raja
+    if speaking(sc, 'raja', sc['start'] + t):                                    # Ameng angguk-angguk, senyum
+        add_rot(AMENG['head'], (11 * max(0.0, math.sin(t * 5.0)), 0, 0)); face(AMENG, 'happy')
+    R(RAJA['armR'], (-80 + 10 * math.sin(t * 3), 0, -15)); R(RAJA['foreR'], (-50 + 8 * math.sin(t * 2.3), 0, 0))
+    R(RAJA['armL'], (-35 + 8 * math.sin(t * 2.1 + 1), 0, 12)); R(RAJA['foreL'], (-45, 0, 0))
 def a12(t, D, sc):
     p, tg, l, r = cam_move('push', ss(t / D), 0.12); finish_cam(p, tg, l, r)
     idle(DANISH2, 'danish', t, sc)
