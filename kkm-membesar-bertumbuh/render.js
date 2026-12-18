@@ -7,7 +7,9 @@ const url = 'file://' + path.resolve(__dirname, 'index.html');
 async function page(browser) {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   p.on('pageerror', e => console.error('PAGEERR', e.message));
-  await p.goto(url); await p.evaluate(() => window.ready); return p;
+  await p.goto(url); await p.evaluate(() => window.ready);
+  if (process.env.TIMING) await p.evaluate(o => window.setTiming(o), JSON.parse(fs.readFileSync(process.env.TIMING, 'utf8')));
+  return p;
 }
 async function grab(p, f) { await p.evaluate(f => window.renderFrame(f), f); return p.screenshot({ type: 'png', clip: { x: 0, y: 0, width: 1080, height: 1920 } }); }
 

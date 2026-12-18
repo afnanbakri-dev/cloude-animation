@@ -1,7 +1,12 @@
 // "Membesar vs Bertumbuh" — promo Kem Khalifah Muda
 // 1080x1920, 30fps, 58s. Deterministic: renderFrame(i) draws frame i.
 'use strict';
-const W = 1080, H = 1920, FPS = 30, DUR = 66;
+const W = 1080, H = 1920, FPS = 30; let DUR = 66;
+// optional retiming (set by render.js from timing.json): segs [[newStart,newEnd,oldStart,oldEnd],...]
+let TL = null;
+const CT = { date: 2.1, umur: 4.4, daftar: 6.6, price: 9.0, terhad: 11.6, wa: 12.5 };
+function warp(tn) { if (!TL) return tn; for (const [a, b, oa, ob] of TL.segs) if (tn < b) return oa + (ob - oa) * clamp((tn - a) / (b - a)); const l = TL.segs[TL.segs.length - 1]; return l[3] + (tn - l[1]); }
+window.setTiming = o => { TL = o; DUR = o.dur; Object.assign(CT, o.cta || {}); if (o.subs) { SUBS.length = 0; o.subs.forEach(x => SUBS.push(x)); } window.TOTAL = Math.round(DUR * FPS); };
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
@@ -601,15 +606,15 @@ function sceneCTA(c, t) {
     c.fillStyle = style === 'g' ? '#FFFFFF' : P.brown; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 540, yy + 3);
     c.restore();
   };
-  pill('25-27 Disember 2026 (Jumaat-Ahad)', 835, 2.1);
-  pill('Umur 10-16 tahun • Lelaki & Perempuan', 930, 4.4);
-  pill('3 Hari 2 Malam • RM280', 1025, 9.0);
-  pill('Makan disediakan • Terhad 130 peserta', 1120, 11.6);
-  pill('Daftar sebelum 24 Disember', 1225, 6.6, 'g');
+  pill('25-27 Disember 2026 (Jumaat-Ahad)', 835, CT.date);
+  pill('Umur 10-16 tahun • Lelaki & Perempuan', 930, CT.umur);
+  pill('3 Hari 2 Malam • RM280', 1025, CT.price);
+  pill('Makan disediakan • Terhad 130 peserta', 1120, CT.terhad);
+  pill('Daftar sebelum 24 Disember', 1225, CT.daftar, 'g');
   // WhatsApp button
-  const kw = popScale(u, 12.5, .5);
+  const kw = popScale(u, CT.wa, .5);
   if (kw > 0) withScale(c, 540, 1360, kw, () => {
-    const pk = (Math.sin((u - 12.5) * 4) + 1) / 2;
+    const pk = (Math.sin((u - CT.wa) * 4) + 1) / 2;
     c.font = '800 60px Baloo'; const s = 'WhatsApp 018-2767116'; const w = c.measureText(s).width + 150;
     c.save(); c.globalAlpha = .3 * pk; c.fillStyle = P.gold; rr(c, 540 - w / 2 - 10 * pk, 1360 - 56 - 10 * pk, w + 20 * pk, 112 + 20 * pk, 66); c.fill(); c.restore();
     c.fillStyle = '#2FA35A'; rr(c, 540 - w / 2, 1360 - 56, w, 112, 56); c.fill();
@@ -710,7 +715,7 @@ function vhs(c, f, t, inten, label) {
 
 // ---------- frame ----------
 function renderFrame(f) {
-  const t = f / FPS;
+  const tn = f / FPS, t = warp(tn);
   lanterns = []; alphaMul = 1;
   wctx.setTransform(1, 0, 0, 1, 0, 0); wctx.clearRect(0, 0, W, H);
   let info, tagAge = null, tagShow = 0, vhsI = 0, vhsLabel = null;
@@ -757,7 +762,7 @@ function renderFrame(f) {
   if (vhsI > 0) vhs(ctx, f, t, vhsI, vhsLabel);
   hook(ctx, t);
   if (tagAge !== null) ageTag(ctx, t, tagAge, tagShow);
-  subtitle(ctx, t);
+  subtitle(ctx, tn);
   // gentle vignette
   const vg = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250); vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.12)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);

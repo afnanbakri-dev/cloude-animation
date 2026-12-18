@@ -1,0 +1,123 @@
+{
+ "dur": 52.58,
+ "segs": [
+  [
+   0,
+   5.768,
+   0,
+   5
+  ],
+  [
+   5.768,
+   9.968,
+   5,
+   12
+  ],
+  [
+   9.968,
+   14.968,
+   12,
+   20
+  ],
+  [
+   14.968,
+   19.197,
+   20,
+   25
+  ],
+  [
+   19.197,
+   20.197,
+   25,
+   26
+  ],
+  [
+   20.197,
+   27.197,
+   26,
+   38
+  ],
+  [
+   27.197,
+   34.797,
+   38,
+   48
+  ],
+  [
+   34.797,
+   52.58,
+   48,
+   65.783
+  ]
+ ],
+ "subs": [
+  [
+   4.21,
+   5.72,
+   "Setiap kita lahir kecil."
+  ],
+  [
+   5.84,
+   9.92,
+   "Badan membesar sendiri. Tak perlu diajar."
+  ],
+  [
+   10.04,
+   14.92,
+   "Tapi hati tak membesar dengan sendirinya."
+  ],
+  [
+   15.04,
+   19.15,
+   "Kalau yang membesar hanya luaran, apa yang tinggal bila luaran pudar?"
+  ],
+  [
+   20.5,
+   27.15,
+   "Ilmu, adab dan akhlak perlu dipupuk. Dari kecil."
+  ],
+  [
+   27.27,
+   34.75,
+   "Yang membezakan kita bukan setinggi mana kita membesar, tapi apa yang kita bawa dalam diri."
+  ],
+  [
+   35.0,
+   35.99,
+   "Kem Khalifah Muda!"
+  ],
+  [
+   36.04,
+   38.09,
+   "25-27 Disember."
+  ],
+  [
+   38.14,
+   41.14,
+   "Umur 10-16 tahun, lelaki dan perempuan."
+  ],
+  [
+   41.19,
+   44.83,
+   "3 hari 2 malam, RM280 je! Tempat terhad!"
+  ],
+  [
+   44.88,
+   46.73,
+   "Daftar sebelum 24 Disember."
+  ],
+  [
+   46.78,
+   52.48,
+   "WhatsApp 018-2767116"
+  ]
+ ],
+ "cta": {
+  "date": 1.24,
+  "umur": 3.34,
+  "price": 6.39,
+  "terhad": 9.18,
+  "daftar": 10.08,
+  "wa": 11.98
+ }
+}
