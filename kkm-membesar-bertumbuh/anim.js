@@ -1,7 +1,7 @@
 // "Membesar vs Bertumbuh" — promo Kem Khalifah Muda
 // 1080x1920, 30fps, 58s. Deterministic: renderFrame(i) draws frame i.
 'use strict';
-const W = 1080, H = 1920, FPS = 30, DUR = 58;
+const W = 1080, H = 1920, FPS = 30, DUR = 66;
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
@@ -570,55 +570,72 @@ function monC(c, v, { t }) {
 function sceneCTA(c, t) {
   const u = t - 48;
   c.fillStyle = P.cream; c.fillRect(0, 0, W, H);
-  const g = c.createRadialGradient(540, 520, 50, 540, 520, 900); g.addColorStop(0, rgba(P.goldL, .45)); g.addColorStop(1, rgba(P.goldL, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  // floating particles
+  const g = c.createRadialGradient(540, 330, 50, 540, 330, 900); g.addColorStop(0, rgba(P.goldL, .45)); g.addColorStop(1, rgba(P.goldL, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const r = rng(11);
   for (let i = 0; i < 26; i++) { const ph = (u * .05 + r()) % 1; const x = r() * W + Math.sin(u + i) * 20; const y = H - ph * H * 1.1; c.fillStyle = rgba(P.gold, .35 * Math.sin(ph * Math.PI)); ell(c, x, y, 5 + r() * 6, 5 + r() * 6); c.fill(); }
-  // logo lantern ring
+  const LX = 540, LY = 300;
   const kl = popScale(u, .1, .6);
-  withScale(c, 540, 470, kl, () => {
-    c.strokeStyle = rgba(P.gold, .9); c.lineWidth = 8; c.beginPath(); c.arc(540, 470, 150, 0, 7); c.stroke();
-    c.strokeStyle = rgba(P.green2, .8); c.lineWidth = 4; c.beginPath(); c.arc(540, 470, 172, 0, 7); c.stroke();
-    // leaf sprigs
+  withScale(c, LX, LY, kl, () => {
+    c.strokeStyle = rgba(P.gold, .9); c.lineWidth = 7; c.beginPath(); c.arc(LX, LY, 112, 0, 7); c.stroke();
+    c.strokeStyle = rgba(P.green2, .8); c.lineWidth = 4; c.beginPath(); c.arc(LX, LY, 130, 0, 7); c.stroke();
     for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
-      const a = Math.PI / 2 + sd * (.55 + i * .32); const lx = 540 + Math.cos(a) * 205, ly = 470 + Math.sin(a) * 205;
-      c.save(); c.translate(lx, ly); c.rotate(a + sd * .9); c.fillStyle = P.green; ell(c, 0, 0, 24, 11); c.fill(); c.restore();
+      const a = Math.PI / 2 + sd * (.55 + i * .32); const lx = LX + Math.cos(a) * 156, ly = LY + Math.sin(a) * 156;
+      c.save(); c.translate(lx, ly); c.rotate(a + sd * .9); c.fillStyle = P.green; ell(c, 0, 0, 19, 9); c.fill(); c.restore();
     }
-    pushLantern(c, 540, 470, 82, 1);
+    pushLantern(c, LX, LY, 62, 1);
   });
-  const txt = (s, y, size, col, font = 'Baloo', a = 1, k = 1, ls = 0) => {
-    if (a <= 0 || k <= 0) return; c.save(); c.globalAlpha = a; c.translate(540, y); c.scale(k, k);
-    c.font = `800 ${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.letterSpacing = ls + 'px'; c.fillStyle = col; c.fillText(s, 0, 0); c.restore();
+  const txt = (s, y, size, col, font = 'Baloo', a = 1, k = 1, ls = 0, wt = 800) => {
+    if (a <= 0 || k <= 0) return; c.save(); c.globalAlpha = clamp(a); c.translate(540, y); c.scale(k, k);
+    c.font = `${wt} ${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.letterSpacing = ls + 'px'; c.fillStyle = col; c.fillText(s, 0, 0); c.restore();
   };
-  const k1 = popScale(u, .55, .5), k2 = popScale(u, .8, .5);
-  txt('KEM KHALIFAH', 760, 128, P.greenD, 'Baloo', clamp(k1 * 2), k1, 2);
-  txt('MUDA', 895, 168, P.goldD, 'Baloo', clamp(k2 * 2), k2, 8);
-  const lines = [['25-27 Disember 2026', 1.4], ['Umur 10-16 tahun', 1.75], ['Daftar sebelum 24 Disember', 2.1]];
-  lines.forEach(([s, t0], i) => {
-    const k = prog(u, t0, t0 + .45, eout); if (k <= 0) return;
-    const y = 1060 + i * 118 + (1 - k) * 40;
-    c.save(); c.globalAlpha = k;
-    c.font = '800 54px Nun'; const w = c.measureText(s).width + 110;
-    c.fillStyle = i === 2 ? P.green2 : P.paper; rr(c, 540 - w / 2, y - 46, w, 92, 46); c.fill();
-    if (i !== 2) { c.strokeStyle = rgba(P.gold, .7); c.lineWidth = 3; rr(c, 540 - w / 2, y - 46, w, 92, 46); c.stroke(); }
-    c.fillStyle = i === 2 ? '#FFFFFF' : P.brown; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 540, y + 3);
+  const k1 = popScale(u, .4, .5), k2 = popScale(u, .7, .5);
+  txt('KEM KHALIFAH', 525, 118, P.greenD, 'Baloo', k1 * 2, k1, 2);
+  txt('MUDA', 645, 150, P.goldD, 'Baloo', k2 * 2, k2, 8);
+  txt('"Taat kepada Allah, memimpin dengan amanah"', 738, 36, rgba(P.brown, .8), 'Nun', prog(u, 1.2, 1.8), 1, 0, 700);
+  const pill = (s, y, t0, style) => {
+    const k = prog(u, t0, t0 + .4, eout); if (k <= 0) return;
+    const yy = y + (1 - k) * 36;
+    c.save(); c.globalAlpha = k; c.font = '800 46px Nun'; const w = c.measureText(s).width + 90;
+    c.fillStyle = style === 'g' ? P.green2 : P.paper; rr(c, 540 - w / 2, yy - 40, w, 80, 40); c.fill();
+    if (style !== 'g') { c.strokeStyle = rgba(P.gold, .7); c.lineWidth = 3; rr(c, 540 - w / 2, yy - 40, w, 80, 40); c.stroke(); }
+    c.fillStyle = style === 'g' ? '#FFFFFF' : P.brown; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 540, yy + 3);
     c.restore();
+  };
+  pill('25-27 Disember 2026 (Jumaat-Ahad)', 835, 2.1);
+  pill('Umur 10-16 tahun • Lelaki & Perempuan', 930, 4.4);
+  pill('3 Hari 2 Malam • RM280', 1025, 9.0);
+  pill('Makan disediakan • Terhad 130 peserta', 1120, 11.6);
+  pill('Daftar sebelum 24 Disember', 1225, 6.6, 'g');
+  // WhatsApp button
+  const kw = popScale(u, 12.5, .5);
+  if (kw > 0) withScale(c, 540, 1360, kw, () => {
+    const pk = (Math.sin((u - 12.5) * 4) + 1) / 2;
+    c.font = '800 60px Baloo'; const s = 'WhatsApp 018-2767116'; const w = c.measureText(s).width + 150;
+    c.save(); c.globalAlpha = .3 * pk; c.fillStyle = P.gold; rr(c, 540 - w / 2 - 10 * pk, 1360 - 56 - 10 * pk, w + 20 * pk, 112 + 20 * pk, 66); c.fill(); c.restore();
+    c.fillStyle = '#2FA35A'; rr(c, 540 - w / 2, 1360 - 56, w, 112, 56); c.fill();
+    // phone icon
+    const ix = 540 - w / 2 + 62; c.fillStyle = '#FFFFFF'; ell(c, ix, 1360, 32, 32); c.fill();
+    c.fillStyle = '#2FA35A'; c.save(); c.translate(ix, 1360); c.rotate(-.6); rr(c, -7, -17, 14, 34, 5); c.fill(); rr(c, -11, -20, 22, 10, 4); c.fill(); rr(c, -11, 10, 22, 10, 4); c.fill(); c.restore();
+    c.fillStyle = '#FFFFFF'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(s, ix + 50, 1364);
   });
-  // pulse on daftar pill
-  if (u > 3) { const pk = (Math.sin((u - 3) * 4) + 1) / 2; c.save(); c.globalAlpha = .25 * pk; c.strokeStyle = P.gold; c.lineWidth = 6; c.font = '800 54px Nun'; const w = c.measureText('Daftar sebelum 24 Disember').width + 110 + pk * 20; rr(c, 540 - w / 2, 1296 - 46 - pk * 10, w, 92 + pk * 20, 56); c.stroke(); c.restore(); }
-  txt('Perkampungan Al-Hijrah', 1790, 44, rgba(P.brown, .85), 'Nun', prog(u, 2.6, 3.2), 1, 1);
+  txt('Perkampungan Al-Hijrah', 1800, 42, rgba(P.brown, .85), 'Nun', prog(u, 1.8, 2.4), 1, 1);
   return { sat: 1 };
 }
 
 // ---------- overlays ----------
 const SUBS = [
-  [0.3, 4.75, 'Setiap kita lahir kecil.'],
-  [5.15, 11.9, 'Badan membesar sendiri. Tak perlu diajar.'],
-  [12.15, 19.9, 'Tapi hati tak membesar dengan sendirinya.'],
-  [20.15, 24.95, 'Kalau yang membesar hanya luaran, apa yang tinggal bila luaran pudar?'],
-  [26.35, 37.85, 'Ilmu, adab dan akhlak perlu dipupuk. Dari kecil.'],
-  [38.25, 47.6, 'Yang membezakan kita bukan setinggi mana kita membesar, tapi apa yang kita bawa dalam diri.'],
-  [49.4, 57.9, 'Daftar sekarang.']
+  [3.1, 4.95, 'Setiap kita lahir kecil.'],
+  [5.45, 11.9, 'Badan membesar sendiri. Tak perlu diajar.'],
+  [12.6, 19.9, 'Tapi hati tak membesar dengan sendirinya.'],
+  [20.25, 24.95, 'Kalau yang membesar hanya luaran, apa yang tinggal bila luaran pudar?'],
+  [26.8, 37.85, 'Ilmu, adab dan akhlak perlu dipupuk. Dari kecil.'],
+  [38.8, 47.4, 'Yang membezakan kita bukan setinggi mana kita membesar, tapi apa yang kita bawa dalam diri.'],
+  [48.35, 50.0, 'Kem Khalifah Muda!'],
+  [50.05, 52.3, '25-27 Disember.'],
+  [52.35, 54.5, 'Umur 10-16 tahun.'],
+  [54.55, 56.9, 'Daftar sekarang.'],
+  [56.95, 60.4, '3 hari 2 malam, RM280 je. Tempat terhad!'],
+  [60.45, 65.9, 'WhatsApp 018-2767116']
 ];
 function wrap(c, text, maxW) {
   const words = text.split(' '); const out = []; let cur = '';
