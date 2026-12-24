@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2-latin-600-normal.woff2"); font-weight: 600; }
+      @font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2-latin-800-normal.woff2"); font-weight: 800; }
+      @font-face { font-family: "Amiri"; src: url("fonts/amiri-arabic-700-normal.woff2"); font-weight: 700; }
+      :root { --ink: #2a1610; --cream: #fff6e2; --gold: #ffc93f; --brick: #b5452f; --green: #1c6a48; --green2: #0f4630; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Baloo 2", sans-serif; font-weight: 800; background: #000; }
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .ov { position: absolute; inset: 0; }
+      .grad { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(180deg, rgba(42,22,16,0), rgba(42,22,16,.42)); }
+      .st { text-shadow: 0 0 3px var(--ink), 0 7px 0 var(--ink), 0 -4px 0 var(--ink), 5px 0 0 var(--ink), -5px 0 0 var(--ink), 4px 4px 0 var(--ink), -4px 4px 0 var(--ink), 4px -4px 0 var(--ink), -4px -4px 0 var(--ink), 0 16px 34px rgba(42,22,16,.5); }
+      .hook { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: var(--cream); }
+      .hook .a { font-size: 74px; line-height: 1; } .hook .b { font-size: 132px; line-height: 1; white-space: nowrap; color: var(--gold); letter-spacing: -.01em; margin-top: 4px; } .hook span { display: inline-block; }
+      .tag { position: absolute; left: 60px; top: 150px; display: flex; align-items: center; background: var(--cream); color: var(--ink); border-radius: 24px; overflow: hidden; font-size: 42px; line-height: 1; box-shadow: 0 9px 0 rgba(42,22,16,.35); }
+      .tag b { background: var(--brick); color: var(--cream); padding: 20px 24px 14px; } .tag i { font-style: normal; padding: 20px 28px 14px; }
+      .src { position: absolute; left: 0; right: 0; top: 150px; text-align: center; } .src > div { display: inline-block; background: rgba(42,22,16,.82); color: var(--cream); border-radius: 28px; padding: 22px 40px 16px; border: 4px solid rgba(255,201,63,.85); }
+      .src .x { font-size: 34px; font-weight: 600; color: #f3dca8; line-height: 1.1; } .src .y { font-size: 50px; line-height: 1.12; }
+      .q { position: absolute; left: 70px; right: 70px; top: 120px; text-align: center; color: var(--cream); font-size: 62px; line-height: 1; } .btns { display: flex; gap: 28px; margin-top: 22px; }
+      .btns div { flex: 1; border-radius: 34px; font-size: 80px; padding: 34px 0 22px; line-height: 1; } #b0 { background: var(--green); color: var(--cream); box-shadow: 0 12px 0 var(--green2); } #b1 { background: var(--gold); color: var(--ink); box-shadow: 0 12px 0 #c08410; }
+      .cta { position: absolute; left: 80px; right: 80px; top: 1240px; background: var(--cream); border-radius: 44px; box-shadow: 0 14px 0 var(--brick), 0 30px 60px rgba(42,22,16,.4); padding: 40px 40px 32px; text-align: center; color: var(--ink); }
+      .cta .f { display: inline-block; background: var(--brick); color: var(--cream); border-radius: 60px; font-size: 80px; line-height: 1; padding: 28px 56px 16px; } .cta .p { font-size: 46px; margin-top: 26px; line-height: 1.1; } .cta .o { font-weight: 600; font-size: 40px; color: #7a4a35; line-height: 1.2; margin-top: 4px; }
+      .cap { position: absolute; left: 0; right: 0; top: 1300px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 70px; }
+      .cap .who { font-size: 34px; line-height: 1; color: #fff; padding: 12px 24px 6px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 5px 0 rgba(42,22,16,.4); }
+      .cap .txt { font-size: 92px; line-height: 1.02; color: #fff; } .cap .txt > span { display: inline-block; margin: 0 .1em; } .cap .txt .k { color: var(--gold); }
+      .saw { font-family: "Amiri"; font-weight: 700; font-size: 1.25em; line-height: .5; display: inline-block; vertical-align: -.08em; text-shadow: 0 0 5px var(--ink), 0 0 5px var(--ink), 0 0 9px var(--ink), 0 5px 12px rgba(42,22,16,.8); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920" data-fps="30">
+      <video id="bg" class="clip" src="ep7_bg.mp4" data-start="0" data-duration="__TOTAL__" data-track-index="0" muted playsinline></video>
+      <audio id="mix" class="clip" src="mix.m4a" data-start="0" data-duration="__TOTAL__" data-volume="1" data-track-index="4"></audio>
+      <div class="grad"></div>
+    </div>
+    <script>
+      const D = __DATA__, S = id => D.sc[id][0], N = id => D.sc[id][1], root = document.getElementById("root");
+      const WC = { RAJA: "#b5452f", AMENG: "#2f6fae", PEMBELI: "#6d8538", PENJUAL: "#27607a", HAKIM: "#6a3f60", "MAK NAB": "#b83f72" };
+      const ov = (id, a, b, h, tr = 1) => `<div class="clip ov" id="${id}" data-start="${a.toFixed(3)}" data-duration="${(b - a).toFixed(3)}" data-track-index="${tr}">${h}</div>`;
+      let html = ov("o1", S("s01"), N("s01"), `<div class="hook"><div class="a st"><span>Kenapa</span> <span>dua-dua</span></div><div class="b st"><span>TAK</span> <span>NAK</span> <span>EMAS?!</span></div></div>`)
+        + ov("o2", S("s02"), S("s02") + 1.55, `<div class="tag"><b>EP 7</b><i>BORAK HADIS</i></div>`)
+        + ov("o4", S("s04") + .4, S("s04") + 3.2, `<div class="src"><div><div class="x">Kisah dalam hadis sahih</div><div class="y">Al-Bukhari &amp; Muslim</div></div></div>`)
+        + ov("o10", S("s10") + .3, N("s10"), `<div class="src"><div><div class="x">Diriwayatkan oleh</div><div class="y">Al-Bukhari (3472) &amp; Muslim (1721)</div></div></div>`)
+        + ov("o13", S("s13") + .3, S("s13") + 3.12, `<div class="q"><div class="st">Kau macam mana?</div><div class="btns"><div id="b0">PULANG</div><div id="b1">SIMPAN</div></div></div>`)
+        + ov("oc", S("s13") + 4.75, D.total, `<div class="cta"><div class="f">Follow Borak Hadis</div><div class="p">Kafe Kampong Kito<br>Perkampungan Al&#8209;Hijrah</div><div class="o">Buka 9 pagi hingga 6 petang</div></div>`);
+      D.caps.forEach((c, i) => { html += `<div class="clip cap" id="cap${i}" data-start="${c.t0.toFixed(3)}" data-duration="${(c.t1 - c.t0).toFixed(3)}" data-track-index="3"><div class="who" style="background:${WC[c.who]}">${c.who}</div><div class="txt st">${c.w.map((w, j) => `<span id="cw${i}_${j}" class="${w.k ? "k" : ""}">${w.x}</span>`).join(" ")}</div></div>`; });
+      root.insertAdjacentHTML("beforeend", html);
+      const tl = gsap.timeline({ paused: true }), out = (s, t) => tl.to(s, { opacity: 0, y: -30, duration: .2, ease: "power1.in" }, t - .22);
+      D.caps.forEach((c, i) => { if (!i || D.caps[i - 1].who !== c.who || c.t0 - D.caps[i - 1].t1 > .3) tl.from(`#cap${i} .who`, { scale: .5, opacity: 0, duration: .18, ease: "back.out(2)" }, c.t0); c.w.forEach((w, j) => tl.from(`#cw${i}_${j}`, { opacity: 0, scale: .7, y: 14, duration: .16, ease: "back.out(2.6)" }, Math.max(c.t0, w.t - .04))); });
+      tl.from("#o1 .a span", { y: -50, opacity: 0, duration: .3, stagger: .07, ease: "back.out(2)" }, .05); tl.from("#o1 .b span", { scale: 2, opacity: 0, duration: .26, stagger: .1, ease: "power4.in" }, .22); tl.to("#o1 .b", { rotation: 1.4, duration: .06, yoyo: true, repeat: 7 }, 2.12); 
+      tl.from("#o2 .tag", { x: -520, duration: .4, ease: "power3.out" }, S("s02") + .08);
+      for (const [k, a] of [["o4", S("s04") + .4], ["o10", S("s10") + .3]]) tl.from(`#${k} .src > div`, { y: -140, opacity: 0, duration: .45, ease: "back.out(1.6)" }, a); out("#o4 .src > div", S("s04") + 3.2);
+      tl.from("#o13 .q > .st", { y: -40, opacity: 0, duration: .3, ease: "power3.out" }, S("s13") + .3); ["#b0", "#b1"].forEach((b, i) => { tl.from(b, { scale: 0, duration: .4, ease: "back.out(2.2)" }, S("s13") + .5 + i * .25); tl.to(b, { scale: 1.06, duration: .16, yoyo: true, repeat: 1 }, S("s13") + 1.7 + i * .35); }); out("#o13 .q", S("s13") + 3.12);
+      tl.from("#oc .cta", { y: 520, duration: .5, ease: "back.out(1.3)" }, S("s13") + 4.75); tl.from("#oc .f", { scale: .6, duration: .4, ease: "back.out(2.4)" }, S("s13") + 5.0); tl.to("#oc .f", { scale: 1.05, duration: .28, yoyo: true, repeat: 3, ease: "sine.inOut" }, S("s13") + 5.6);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>

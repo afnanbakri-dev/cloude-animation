@@ -1,0 +1,1481 @@
+[
+{
+"file": "s01a_beli",
+"prompt": "[frustrated] Ambil lah emas kau ni!",
+"dur": 2.08,
+"words": [
+{
+"text": "[frustrated]",
+"type": "word",
+"start": 0,
+"end": 0.069
+},
+{
+"text": "Ambil",
+"type": "word",
+"start": 0.08,
+"end": 0.56
+},
+{
+"text": "lah",
+"type": "word",
+"start": 0.64,
+"end": 0.72
+},
+{
+"text": "emas",
+"type": "word",
+"start": 0.88,
+"end": 1.04
+},
+{
+"text": "kau",
+"type": "word",
+"start": 1.08,
+"end": 1.28
+},
+{
+"text": "ni!",
+"type": "word",
+"start": 1.48,
+"end": 2.08
+}
+]
+},
+{
+"file": "s01b_jual",
+"prompt": "[annoyed] Tak nak! Kau punya!",
+"dur": 1.76,
+"words": [
+{
+"text": "[annoyed]",
+"type": "word",
+"start": 0,
+"end": 0.06
+},
+{
+"text": "Tak",
+"type": "word",
+"start": 0.07,
+"end": 0.24
+},
+{
+"text": "nak!",
+"type": "word",
+"start": 0.4,
+"end": 0.72
+},
+{
+"text": "Kau",
+"type": "word",
+"start": 0.88,
+"end": 1.04
+},
+{
+"text": "punya!",
+"type": "word",
+"start": 1.12,
+"end": 1.76
+}
+]
+},
+{
+"file": "s02_ameng",
+"prompt": "[excited] Raja! Jaket yang aku beli dari kau ni... ada lima puluh ringgit! [laughs] Rezeki aku!",
+"dur": 6.32,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Raja!",
+"type": "word",
+"start": 0.08,
+"end": 0.76
+},
+{
+"text": "Jaket",
+"type": "word",
+"start": 0.96,
+"end": 1.28
+},
+{
+"text": "yang",
+"type": "word",
+"start": 1.32,
+"end": 1.36
+},
+{
+"text": "aku",
+"type": "word",
+"start": 1.44,
+"end": 1.52
+},
+{
+"text": "beli",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "dari",
+"type": "word",
+"start": 1.813,
+"end": 1.92
+},
+{
+"text": "kau",
+"type": "word",
+"start": 2,
+"end": 2.24
+},
+{
+"text": "ni...",
+"type": "word",
+"start": 2.36,
+"end": 2.6
+},
+{
+"text": "ada",
+"type": "word",
+"start": 2.72,
+"end": 2.88
+},
+{
+"text": "lima",
+"type": "word",
+"start": 2.96,
+"end": 3.08
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "ringgit!",
+"type": "word",
+"start": 3.4,
+"end": 3.96
+},
+{
+"text": "[laughs]",
+"type": "word",
+"start": 4.08,
+"end": 4.68
+},
+{
+"text": "Rezeki",
+"type": "word",
+"start": 4.8,
+"end": 5.28
+},
+{
+"text": "aku!",
+"type": "word",
+"start": 5.36,
+"end": 6.32
+}
+]
+},
+{
+"file": "s03a_raja",
+"prompt": "[teasing] Rezeki kau... ke duit aku tertinggal?",
+"dur": 3.28,
+"words": [
+{
+"text": "[teasing]",
+"type": "word",
+"start": 0,
+"end": 0.14
+},
+{
+"text": "Rezeki",
+"type": "word",
+"start": 0.16,
+"end": 0.72
+},
+{
+"text": "kau...",
+"type": "word",
+"start": 0.88,
+"end": 1.68
+},
+{
+"text": "ke",
+"type": "word",
+"start": 1.72,
+"end": 1.76
+},
+{
+"text": "duit",
+"type": "word",
+"start": 1.88,
+"end": 2
+},
+{
+"text": "aku",
+"type": "word",
+"start": 2.08,
+"end": 2.32
+},
+{
+"text": "tertinggal?",
+"type": "word",
+"start": 2.4,
+"end": 3.36
+}
+]
+},
+{
+"file": "s03b_ameng",
+"prompt": "[defensive] Alaa, jaket ni aku dah beli, kan?",
+"dur": 3.2,
+"words": [
+{
+"text": "[defensive]",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "Alaa,",
+"type": "word",
+"start": 0.16,
+"end": 0.88
+},
+{
+"text": "jaket",
+"type": "word",
+"start": 1.2,
+"end": 1.52
+},
+{
+"text": "ni",
+"type": "word",
+"start": 1.56,
+"end": 1.6
+},
+{
+"text": "aku",
+"type": "word",
+"start": 1.68,
+"end": 1.76
+},
+{
+"text": "dah",
+"type": "word",
+"start": 1.8,
+"end": 1.92
+},
+{
+"text": "beli,",
+"type": "word",
+"start": 2.04,
+"end": 2.64
+},
+{
+"text": "kan?",
+"type": "word",
+"start": 2.8,
+"end": 3.28
+}
+]
+},
+{
+"file": "s03c_raja",
+"prompt": "[mysterious] Dulu, ada orang beli tanah... jumpa emas.",
+"dur": 4.08,
+"words": [
+{
+"text": "[mysterious]",
+"type": "word",
+"start": 0,
+"end": 0.128
+},
+{
+"text": "Dulu,",
+"type": "word",
+"start": 0.16,
+"end": 0.88
+},
+{
+"text": "ada",
+"type": "word",
+"start": 1.12,
+"end": 1.36
+},
+{
+"text": "orang",
+"type": "word",
+"start": 1.48,
+"end": 1.6
+},
+{
+"text": "beli",
+"type": "word",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "tanah...",
+"type": "word",
+"start": 1.92,
+"end": 2.68
+},
+{
+"text": "jumpa",
+"type": "word",
+"start": 2.96,
+"end": 3.28
+},
+{
+"text": "emas.",
+"type": "word",
+"start": 3.36,
+"end": 4.16
+}
+]
+},
+{
+"file": "s04_raja",
+"prompt": "[storytelling] Nabi cerita, seorang lelaki beli tanah. Sekali, dalam tanah tu... [amazed] satu tempayan emas!",
+"dur": 7.12,
+"words": [
+{
+"text": "[storytelling]",
+"type": "word",
+"start": 0,
+"end": 0.069
+},
+{
+"text": "Nabi",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "cerita,",
+"type": "word",
+"start": 0.4,
+"end": 1.08
+},
+{
+"text": "seorang",
+"type": "word",
+"start": 1.28,
+"end": 1.6
+},
+{
+"text": "lelaki",
+"type": "word",
+"start": 1.64,
+"end": 2.16
+},
+{
+"text": "beli",
+"type": "word",
+"start": 2.24,
+"end": 2.4
+},
+{
+"text": "tanah.",
+"type": "word",
+"start": 2.52,
+"end": 3.08
+},
+{
+"text": "Sekali,",
+"type": "word",
+"start": 3.28,
+"end": 3.92
+},
+{
+"text": "dalam",
+"type": "word",
+"start": 4.08,
+"end": 4.32
+},
+{
+"text": "tanah",
+"type": "word",
+"start": 4.4,
+"end": 4.64
+},
+{
+"text": "tu...",
+"type": "word",
+"start": 4.72,
+"end": 5.2
+},
+{
+"text": "[amazed]",
+"type": "word",
+"start": 5.44,
+"end": 5.493
+},
+{
+"text": "satu",
+"type": "word",
+"start": 5.507,
+"end": 5.76
+},
+{
+"text": "tempayan",
+"type": "word",
+"start": 5.84,
+"end": 6.32
+},
+{
+"text": "emas!",
+"type": "word",
+"start": 6.64,
+"end": 7.2
+}
+]
+},
+{
+"file": "s05a_ameng",
+"prompt": "[excited] Fuh, kaya lah dia!",
+"dur": 2.32,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "Fuh,",
+"type": "word",
+"start": 0.16,
+"end": 0.68
+},
+{
+"text": "kaya",
+"type": "word",
+"start": 0.8,
+"end": 1.28
+},
+{
+"text": "lah",
+"type": "word",
+"start": 1.36,
+"end": 1.52
+},
+{
+"text": "dia!",
+"type": "word",
+"start": 1.76,
+"end": 2.32
+}
+]
+},
+{
+"file": "s05b_raja",
+"prompt": "[calm] Tapi... dia tak simpan pun.",
+"dur": 2.56,
+"words": [
+{
+"text": "[calm]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Tapi...",
+"type": "word",
+"start": 0.08,
+"end": 1.12
+},
+{
+"text": "dia",
+"type": "word",
+"start": 1.2,
+"end": 1.28
+},
+{
+"text": "tak",
+"type": "word",
+"start": 1.36,
+"end": 1.44
+},
+{
+"text": "simpan",
+"type": "word",
+"start": 1.52,
+"end": 2
+},
+{
+"text": "pun.",
+"type": "word",
+"start": 2.16,
+"end": 2.64
+}
+]
+},
+{
+"file": "s06_beli",
+"prompt": "[out of breath] Nah, ambil emas kau. Aku beli tanah je, bukan emas!",
+"dur": 5.28,
+"words": [
+{
+"text": "[out",
+"type": "word",
+"start": 0,
+"end": 0.16
+},
+{
+"text": "of",
+"type": "word",
+"start": 0.18,
+"end": 0.2
+},
+{
+"text": "breath]",
+"type": "word",
+"start": 0.22,
+"end": 0.48
+},
+{
+"text": "Nah,",
+"type": "word",
+"start": 0.96,
+"end": 1.44
+},
+{
+"text": "ambil",
+"type": "word",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "emas",
+"type": "word",
+"start": 2,
+"end": 2.24
+},
+{
+"text": "kau.",
+"type": "word",
+"start": 2.28,
+"end": 2.76
+},
+{
+"text": "Aku",
+"type": "word",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "beli",
+"type": "word",
+"start": 3.2,
+"end": 3.36
+},
+{
+"text": "tanah",
+"type": "word",
+"start": 3.44,
+"end": 3.76
+},
+{
+"text": "je,",
+"type": "word",
+"start": 3.84,
+"end": 4.16
+},
+{
+"text": "bukan",
+"type": "word",
+"start": 4.32,
+"end": 4.56
+},
+{
+"text": "emas!",
+"type": "word",
+"start": 4.84,
+"end": 5.28
+}
+]
+},
+{
+"file": "s07a_jual",
+"prompt": "[firm] Eh! Aku jual tanah tu, dengan isi dia sekali!",
+"dur": 3.44,
+"words": [
+{
+"text": "[firm]",
+"type": "word",
+"start": 0,
+"end": 0.107
+},
+{
+"text": "Eh!",
+"type": "word",
+"start": 0.133,
+"end": 0.4
+},
+{
+"text": "Aku",
+"type": "word",
+"start": 0.56,
+"end": 0.8
+},
+{
+"text": "jual",
+"type": "word",
+"start": 0.96,
+"end": 1.28
+},
+{
+"text": "tanah",
+"type": "word",
+"start": 1.36,
+"end": 1.6
+},
+{
+"text": "tu,",
+"type": "word",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "dengan",
+"type": "word",
+"start": 2.08,
+"end": 2.32
+},
+{
+"text": "isi",
+"type": "word",
+"start": 2.4,
+"end": 2.72
+},
+{
+"text": "dia",
+"type": "word",
+"start": 2.8,
+"end": 2.88
+},
+{
+"text": "sekali!",
+"type": "word",
+"start": 2.96,
+"end": 3.52
+}
+]
+},
+{
+"file": "s07b_beli",
+"prompt": "[pleading] Kau lah ambil!",
+"dur": 1.68,
+"words": [
+{
+"text": "[pleading]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Kau",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "lah",
+"type": "word",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "ambil!",
+"type": "word",
+"start": 0.92,
+"end": 1.68
+}
+]
+},
+{
+"file": "s07c_jual",
+"prompt": "[annoyed, shouting] Kau lah!",
+"dur": 1.12,
+"words": [
+{
+"text": "[annoyed,",
+"type": "word",
+"start": 0,
+"end": 0.044
+},
+{
+"text": "shouting]",
+"type": "word",
+"start": 0.051,
+"end": 0.073
+},
+{
+"text": "Kau",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "lah!",
+"type": "word",
+"start": 0.48,
+"end": 1.12
+}
+]
+},
+{
+"file": "s08a_ameng",
+"prompt": "[shocked] Kejap. Dua-dua tak nak EMAS?!",
+"dur": 2.4,
+"words": [
+{
+"text": "[shocked]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Kejap.",
+"type": "word",
+"start": 0.08,
+"end": 0.68
+},
+{
+"text": "Dua-dua",
+"type": "word",
+"start": 0.88,
+"end": 1.36
+},
+{
+"text": "tak",
+"type": "word",
+"start": 1.44,
+"end": 1.52
+},
+{
+"text": "nak",
+"type": "word",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "EMAS?!",
+"type": "word",
+"start": 1.8,
+"end": 2.48
+}
+]
+},
+{
+"file": "s08b_raja",
+"prompt": "[softly, sincere] Dua-dua takut ambil hak orang.",
+"dur": 2.56,
+"words": [
+{
+"text": "[softly,",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "sincere]",
+"type": "word",
+"start": 0.16,
+"end": 0.251
+},
+{
+"text": "Dua-dua",
+"type": "word",
+"start": 0.274,
+"end": 0.72
+},
+{
+"text": "takut",
+"type": "word",
+"start": 1.04,
+"end": 1.44
+},
+{
+"text": "ambil",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "hak",
+"type": "word",
+"start": 1.8,
+"end": 1.92
+},
+{
+"text": "orang.",
+"type": "word",
+"start": 2,
+"end": 2.64
+}
+]
+},
+{
+"file": "s09a_hakim",
+"prompt": "[wise, calm] Kamu berdua... ada anak?",
+"dur": 2.4,
+"words": [
+{
+"text": "[wise,",
+"type": "word",
+"start": 0,
+"end": 0.036
+},
+{
+"text": "calm]",
+"type": "word",
+"start": 0.044,
+"end": 0.071
+},
+{
+"text": "Kamu",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "berdua...",
+"type": "word",
+"start": 0.44,
+"end": 1.28
+},
+{
+"text": "ada",
+"type": "word",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "anak?",
+"type": "word",
+"start": 1.88,
+"end": 2.48
+}
+]
+},
+{
+"file": "s09b_beli",
+"prompt": "[confused] Ada. Anak lelaki.",
+"dur": 2.16,
+"words": [
+{
+"text": "[confused]",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "Ada.",
+"type": "word",
+"start": 0.16,
+"end": 0.64
+},
+{
+"text": "Anak",
+"type": "word",
+"start": 1.12,
+"end": 1.36
+},
+{
+"text": "lelaki.",
+"type": "word",
+"start": 1.4,
+"end": 2.24
+}
+]
+},
+{
+"file": "s09c_jual",
+"prompt": "[confused] Saya... anak perempuan.",
+"dur": 2.56,
+"words": [
+{
+"text": "[confused]",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "Saya...",
+"type": "word",
+"start": 0.16,
+"end": 1.28
+},
+{
+"text": "anak",
+"type": "word",
+"start": 1.36,
+"end": 1.6
+},
+{
+"text": "perempuan.",
+"type": "word",
+"start": 1.68,
+"end": 2.64
+}
+]
+},
+{
+"file": "s10_raja",
+"prompt": "[warmly] Hakim kata, kahwinkan anak kamu berdua. Belanja emas tu untuk mereka... dan sedekah.",
+"dur": 6.16,
+"words": [
+{
+"text": "[warmly]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Hakim",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "kata,",
+"type": "word",
+"start": 0.48,
+"end": 1.08
+},
+{
+"text": "kahwinkan",
+"type": "word",
+"start": 1.28,
+"end": 1.84
+},
+{
+"text": "anak",
+"type": "word",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "kamu",
+"type": "word",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "berdua.",
+"type": "word",
+"start": 2.4,
+"end": 3.04
+},
+{
+"text": "Belanja",
+"type": "word",
+"start": 3.28,
+"end": 3.6
+},
+{
+"text": "emas",
+"type": "word",
+"start": 3.76,
+"end": 3.92
+},
+{
+"text": "tu",
+"type": "word",
+"start": 4,
+"end": 4.08
+},
+{
+"text": "untuk",
+"type": "word",
+"start": 4.16,
+"end": 4.28
+},
+{
+"text": "mereka...",
+"type": "word",
+"start": 4.32,
+"end": 5
+},
+{
+"text": "dan",
+"type": "word",
+"start": 5.2,
+"end": 5.36
+},
+{
+"text": "sedekah.",
+"type": "word",
+"start": 5.44,
+"end": 6.24
+}
+]
+},
+{
+"file": "s11a_ameng",
+"prompt": "[sincere] Nah. Aku beli jaket je, bukan duit.",
+"dur": 3.68,
+"words": [
+{
+"text": "[sincere]",
+"type": "word",
+"start": 0,
+"end": 0.14
+},
+{
+"text": "Nah.",
+"type": "word",
+"start": 0.16,
+"end": 0.88
+},
+{
+"text": "Aku",
+"type": "word",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "beli",
+"type": "word",
+"start": 1.28,
+"end": 1.44
+},
+{
+"text": "jaket",
+"type": "word",
+"start": 1.52,
+"end": 2
+},
+{
+"text": "je,",
+"type": "word",
+"start": 2.08,
+"end": 2.56
+},
+{
+"text": "bukan",
+"type": "word",
+"start": 2.72,
+"end": 2.96
+},
+{
+"text": "duit.",
+"type": "word",
+"start": 3.24,
+"end": 3.76
+}
+]
+},
+{
+"file": "s11b_raja",
+"prompt": "[teasing, chuckles] Eh, aku jual dengan isi poket sekali!",
+"dur": 4,
+"words": [
+{
+"text": "[teasing,",
+"type": "word",
+"start": 0,
+"end": 0.4
+},
+{
+"text": "chuckles]",
+"type": "word",
+"start": 0.453,
+"end": 0.96
+},
+{
+"text": "Eh,",
+"type": "word",
+"start": 1.04,
+"end": 1.36
+},
+{
+"text": "aku",
+"type": "word",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "jual",
+"type": "word",
+"start": 2,
+"end": 2.32
+},
+{
+"text": "dengan",
+"type": "word",
+"start": 2.36,
+"end": 2.56
+},
+{
+"text": "isi",
+"type": "word",
+"start": 2.68,
+"end": 2.8
+},
+{
+"text": "poket",
+"type": "word",
+"start": 2.88,
+"end": 3.36
+},
+{
+"text": "sekali!",
+"type": "word",
+"start": 3.44,
+"end": 4.08
+}
+]
+},
+{
+"file": "s12a_ameng",
+"prompt": "[annoyed] Kau lah ambil!",
+"dur": 1.44,
+"words": [
+{
+"text": "[annoyed]",
+"type": "word",
+"start": 0,
+"end": 0.069
+},
+{
+"text": "Kau",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "lah",
+"type": "word",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "ambil!",
+"type": "word",
+"start": 0.76,
+"end": 1.44
+}
+]
+},
+{
+"file": "s12b_raja",
+"prompt": "[playful, loud] Kau lah!",
+"dur": 1.44,
+"words": [
+{
+"text": "[playful,",
+"type": "word",
+"start": 0,
+"end": 0.044
+},
+{
+"text": "loud]",
+"type": "word",
+"start": 0.053,
+"end": 0.071
+},
+{
+"text": "Kau",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "lah!",
+"type": "word",
+"start": 0.48,
+"end": 1.44
+}
+]
+},
+{
+"file": "s12c_mak",
+"prompt": "[scolding] Dah! Bayar teh tarik ni. Baki, masuk tabung masjid!",
+"dur": 4,
+"words": [
+{
+"text": "[scolding]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Dah!",
+"type": "word",
+"start": 0.08,
+"end": 0.56
+},
+{
+"text": "Bayar",
+"type": "word",
+"start": 0.72,
+"end": 1.12
+},
+{
+"text": "teh",
+"type": "word",
+"start": 1.16,
+"end": 1.28
+},
+{
+"text": "tarik",
+"type": "word",
+"start": 1.36,
+"end": 1.52
+},
+{
+"text": "ni.",
+"type": "word",
+"start": 1.64,
+"end": 1.92
+},
+{
+"text": "Baki,",
+"type": "word",
+"start": 2.08,
+"end": 2.6
+},
+{
+"text": "masuk",
+"type": "word",
+"start": 2.72,
+"end": 3.04
+},
+{
+"text": "tabung",
+"type": "word",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "masjid!",
+"type": "word",
+"start": 3.4,
+"end": 4
+}
+]
+},
+{
+"file": "s12d_ameng",
+"prompt": "[relieved sigh] Fuh... nasib baik tak suruh kahwin.",
+"dur": 3.76,
+"words": [
+{
+"text": "[relieved",
+"type": "word",
+"start": 0,
+"end": 0.48
+},
+{
+"text": "sigh]",
+"type": "word",
+"start": 0.64,
+"end": 0.76
+},
+{
+"text": "Fuh...",
+"type": "word",
+"start": 0.8,
+"end": 1.68
+},
+{
+"text": "nasib",
+"type": "word",
+"start": 1.8,
+"end": 2.08
+},
+{
+"text": "baik",
+"type": "word",
+"start": 2.2,
+"end": 2.48
+},
+{
+"text": "tak",
+"type": "word",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "suruh",
+"type": "word",
+"start": 2.72,
+"end": 2.88
+},
+{
+"text": "kahwin.",
+"type": "word",
+"start": 3,
+"end": 3.76
+}
+]
+},
+{
+"file": "s13a_ameng",
+"prompt": "[cheerful] Kalau kau jumpa duit dalam jaket, kau pulang tak? Komen!",
+"dur": 3.92,
+"words": [
+{
+"text": "[cheerful]",
+"type": "word",
+"start": 0,
+"end": 0.069
+},
+{
+"text": "Kalau",
+"type": "word",
+"start": 0.08,
+"end": 0.28
+},
+{
+"text": "kau",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "jumpa",
+"type": "word",
+"start": 0.6,
+"end": 0.76
+},
+{
+"text": "duit",
+"type": "word",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "dalam",
+"type": "word",
+"start": 1,
+"end": 1.2
+},
+{
+"text": "jaket,",
+"type": "word",
+"start": 1.28,
+"end": 2
+},
+{
+"text": "kau",
+"type": "word",
+"start": 2.04,
+"end": 2.16
+},
+{
+"text": "pulang",
+"type": "word",
+"start": 2.24,
+"end": 2.48
+},
+{
+"text": "tak?",
+"type": "word",
+"start": 2.56,
+"end": 3.12
+},
+{
+"text": "Komen!",
+"type": "word",
+"start": 3.16,
+"end": 3.92
+}
+]
+},
+{
+"file": "s13b_raja",
+"prompt": "[warm, cheerful] Follow Borak Hadis!",
+"dur": 1.92,
+"words": [
+{
+"text": "[warm,",
+"type": "word",
+"start": 0,
+"end": 0.249
+},
+{
+"text": "cheerful]",
+"type": "word",
+"start": 0.293,
+"end": 0.471
+},
+{
+"text": "Follow",
+"type": "word",
+"start": 0.516,
+"end": 0.56
+},
+{
+"text": "Borak",
+"type": "word",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "Hadis!",
+"type": "word",
+"start": 1.12,
+"end": 2
+}
+]
+},
+{
+"file": "m_kafe",
+"prompt": "Instrumental only, no vocals, no choir, no humming. Playful warm Malaysian kampung cafe groove, 104 bpm: plucked acoustic guitar and ukulele, light kompang and hand percussion, soft upright bass, pizzicato strings, whistle-free, cheeky comedic feel, cinematic animated-film score. 40 seconds.",
+"dur": 40,
+"words": []
+},
+{
+"file": "m_kisah",
+"prompt": "Instrumental only, no vocals, no choir. Storybook desert adventure score for an animated film, 104 bpm: oud and qanun melody, frame drum, pizzicato strings, warm cello, a sense of wonder and gentle comedy, building to a tender heartfelt golden-hour ending. 45 seconds.",
+"dur": 45,
+"words": []
+},
+{
+"file": "x_coin",
+"prompt": "Handful of gold coins jingling and spilling in a clay jar, bright, close, short",
+"dur": 3,
+"words": []
+},
+{
+"file": "x_dig",
+"prompt": "Metal hoe digging into dry soil once, then hitting a hollow clay pot with a loud clonk",
+"dur": 3,
+"words": []
+},
+{
+"file": "x_slide",
+"prompt": "Heavy clay jar dragged quickly across sand, short scrape, half a second",
+"dur": 0.48,
+"words": []
+},
+{
+"file": "x_spit",
+"prompt": "Cartoon spit take, person spraying a drink from the mouth in surprise, short comedic",
+"dur": 2,
+"words": []
+},
+{
+"file": "x_cafe",
+"prompt": "Open-air village cafe ambience, soft chatter far away with no clear words, cups and plates, birds, calm afternoon",
+"dur": 25,
+"words": []
+},
+{
+"file": "x_wind",
+"prompt": "Gentle warm desert wind ambience, light sand, no music",
+"dur": 25,
+"words": []
+}
+]

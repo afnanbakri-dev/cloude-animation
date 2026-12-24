@@ -1,0 +1,3 @@
+// pelayan fail kecil untuk Chromium (modul ES perlukan http)
+const http=require('http'),fs=require('fs'),path=require('path');const T={'.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.glb':'model/gltf-binary','.woff2':'font/woff2'};
+module.exports=(root,port=0)=>new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{if(e){a.writeHead(404);a.end();return}a.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});a.end(b)})});s.listen(port,'127.0.0.1',()=>r(s))});
