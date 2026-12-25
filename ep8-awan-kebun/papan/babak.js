@@ -72,4 +72,10 @@ export const SHOTS = {
     const q = hand(a, 0, [0, .12, .03]); for (let i = 0; i < 3; i++) { const t = (i - 1) * .3; put(s, note(), [q[0] + Math.sin(t) * .08, q[1], q[2] + i * .005], [0, 0, Math.PI / 2 - t]).bend(.1); }
     return { st: s, p: [0, 1.45, 6.0], l: [.03, 1.2, 1.5], f: 41, foc: [0, 1.35, 1.75], apt: .55 };
   },
+  s14({ st, act }) {   // atas bingkai dibiar kosong untuk kad infaq
+    const s = st('now'); const up = { smile: 1, brow: .8, wide: .2 };
+    act(s, 'ameng', { x: .43, z: 1.75, ry: -.16, look: [0, 1.6, 6], open: .5, headR: .06, ...up, hL: [.22, .74, .1], hR: [-.3, 1.42, .22], hRr: [.15, 1, .1, 0, 0, 1], hRc: [.02, .9, .95, .95] });
+    act(s, 'raja', { x: -.43, z: 1.75, ry: .16, look: [0, 1.6, 6], open: .2, headR: -.06, ...up, hL: [.3, 1.42, .22], hLr: [-.15, 1, .1, 0, 0, 1], hLc: [.02, .9, .95, .95], hR: [-.22, .74, .1] });
+    return { st: s, p: [0, 1.5, 6.1], l: [0, 2.08, 1.6], f: 43, foc: [0, 1.4, 1.9], apt: .5 };
+  },
 };
