@@ -1,0 +1,1768 @@
+[
+{
+"file": "s01_raja",
+"prompt": "[shocked, dramatic] Dia campak seribu dinar ke laut... sebab nak bayar hutang!",
+"dur": 4,
+"words": [
+{
+"text": "[shocked,",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "dramatic]",
+"type": "word",
+"start": 0.08,
+"end": 0.187
+},
+{
+"text": "Dia",
+"type": "word",
+"start": 0.213,
+"end": 0.24
+},
+{
+"text": "campak",
+"type": "word",
+"start": 0.32,
+"end": 0.72
+},
+{
+"text": "seribu",
+"type": "word",
+"start": 0.8,
+"end": 1.04
+},
+{
+"text": "dinar",
+"type": "word",
+"start": 1.12,
+"end": 1.44
+},
+{
+"text": "ke",
+"type": "word",
+"start": 1.52,
+"end": 1.6
+},
+{
+"text": "laut...",
+"type": "word",
+"start": 1.64,
+"end": 2.28
+},
+{
+"text": "sebab",
+"type": "word",
+"start": 2.48,
+"end": 2.72
+},
+{
+"text": "nak",
+"type": "word",
+"start": 2.8,
+"end": 2.88
+},
+{
+"text": "bayar",
+"type": "word",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "hutang!",
+"type": "word",
+"start": 3.16,
+"end": 4
+}
+]
+},
+{
+"file": "s02a_raja",
+"prompt": "[annoyed] Meng, dua puluh ringgit aku mana? Dah tiga minggu!",
+"dur": 3.6,
+"words": [
+{
+"text": "[annoyed]",
+"type": "word",
+"start": 0,
+"end": 0.263
+},
+{
+"text": "Meng,",
+"type": "word",
+"start": 0.309,
+"end": 0.64
+},
+{
+"text": "dua",
+"type": "word",
+"start": 0.72,
+"end": 0.827
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 0.853,
+"end": 0.96
+},
+{
+"text": "ringgit",
+"type": "word",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "aku",
+"type": "word",
+"start": 1.36,
+"end": 1.44
+},
+{
+"text": "mana?",
+"type": "word",
+"start": 1.68,
+"end": 2.08
+},
+{
+"text": "Dah",
+"type": "word",
+"start": 2.24,
+"end": 2.4
+},
+{
+"text": "tiga",
+"type": "word",
+"start": 2.44,
+"end": 2.56
+},
+{
+"text": "minggu!",
+"type": "word",
+"start": 2.72,
+"end": 3.6
+}
+]
+},
+{
+"file": "s02b_ameng",
+"prompt": "[nonchalant] Esok, esok.",
+"dur": 1.84,
+"words": [
+{
+"text": "[nonchalant]",
+"type": "word",
+"start": 0,
+"end": 0.069
+},
+{
+"text": "Esok,",
+"type": "word",
+"start": 0.08,
+"end": 0.88
+},
+{
+"text": "esok.",
+"type": "word",
+"start": 0.96,
+"end": 1.84
+}
+]
+},
+{
+"file": "s03a_ameng",
+"prompt": "[defensive, making excuses] Line slow lah. Lepas tu tak jumpa kau pulak.",
+"dur": 3.52,
+"words": [
+{
+"text": "[defensive,",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "making",
+"type": "word",
+"start": 0.08,
+"end": 0.093
+},
+{
+"text": "excuses]",
+"type": "word",
+"start": 0.107,
+"end": 0.147
+},
+{
+"text": "Line",
+"type": "word",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "slow",
+"type": "word",
+"start": 0.48,
+"end": 0.88
+},
+{
+"text": "lah.",
+"type": "word",
+"start": 1.12,
+"end": 1.52
+},
+{
+"text": "Lepas",
+"type": "word",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "tu",
+"type": "word",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "tak",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "jumpa",
+"type": "word",
+"start": 2.52,
+"end": 2.72
+},
+{
+"text": "kau",
+"type": "word",
+"start": 2.8,
+"end": 2.96
+},
+{
+"text": "pulak.",
+"type": "word",
+"start": 3,
+"end": 3.6
+}
+]
+},
+{
+"file": "s03b_raja",
+"prompt": "[mysterious] Dulu ada orang, kapal pun takde. Dia tetap cari jalan nak bayar.",
+"dur": 5.28,
+"words": [
+{
+"text": "[mysterious]",
+"type": "word",
+"start": 0,
+"end": 0.128
+},
+{
+"text": "Dulu",
+"type": "word",
+"start": 0.16,
+"end": 0.48
+},
+{
+"text": "ada",
+"type": "word",
+"start": 0.56,
+"end": 0.8
+},
+{
+"text": "orang,",
+"type": "word",
+"start": 1.04,
+"end": 1.52
+},
+{
+"text": "kapal",
+"type": "word",
+"start": 1.76,
+"end": 2.24
+},
+{
+"text": "pun",
+"type": "word",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "takde.",
+"type": "word",
+"start": 2.533,
+"end": 3.36
+},
+{
+"text": "Dia",
+"type": "word",
+"start": 3.44,
+"end": 3.52
+},
+{
+"text": "tetap",
+"type": "word",
+"start": 3.6,
+"end": 4
+},
+{
+"text": "cari",
+"type": "word",
+"start": 4.04,
+"end": 4.24
+},
+{
+"text": "jalan",
+"type": "word",
+"start": 4.32,
+"end": 4.56
+},
+{
+"text": "nak",
+"type": "word",
+"start": 4.64,
+"end": 4.72
+},
+{
+"text": "bayar.",
+"type": "word",
+"start": 4.8,
+"end": 5.28
+}
+]
+},
+{
+"file": "s04a_pinjam",
+"prompt": "[hopeful] Boleh pinjamkan aku seribu dinar?",
+"dur": 2.72,
+"words": [
+{
+"text": "[hopeful]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Boleh",
+"type": "word",
+"start": 0.08,
+"end": 0.48
+},
+{
+"text": "pinjamkan",
+"type": "word",
+"start": 0.64,
+"end": 1.12
+},
+{
+"text": "aku",
+"type": "word",
+"start": 1.28,
+"end": 1.44
+},
+{
+"text": "seribu",
+"type": "word",
+"start": 1.6,
+"end": 1.92
+},
+{
+"text": "dinar?",
+"type": "word",
+"start": 1.96,
+"end": 2.72
+}
+]
+},
+{
+"file": "s04b_hutang",
+"prompt": "[cautious] Boleh. Siapa saksi kau?",
+"dur": 2.32,
+"words": [
+{
+"text": "[cautious]",
+"type": "word",
+"start": 0,
+"end": 0.206
+},
+{
+"text": "Boleh.",
+"type": "word",
+"start": 0.24,
+"end": 0.92
+},
+{
+"text": "Siapa",
+"type": "word",
+"start": 1.2,
+"end": 1.52
+},
+{
+"text": "saksi",
+"type": "word",
+"start": 1.6,
+"end": 1.84
+},
+{
+"text": "kau?",
+"type": "word",
+"start": 1.92,
+"end": 2.4
+}
+]
+},
+{
+"file": "s05a_pinjam",
+"prompt": "[confident, sincere] Cukuplah Allah sebagai saksi.",
+"dur": 2.4,
+"words": [
+{
+"text": "[confident,",
+"type": "word",
+"start": 0,
+"end": 0.036
+},
+{
+"text": "sincere]",
+"type": "word",
+"start": 0.044,
+"end": 0.073
+},
+{
+"text": "Cukuplah",
+"type": "word",
+"start": 0.08,
+"end": 0.64
+},
+{
+"text": "Allah",
+"type": "word",
+"start": 0.72,
+"end": 1.12
+},
+{
+"text": "sebagai",
+"type": "word",
+"start": 1.2,
+"end": 1.52
+},
+{
+"text": "saksi.",
+"type": "word",
+"start": 1.6,
+"end": 2.4
+}
+]
+},
+{
+"file": "s05b_hutang",
+"prompt": "[curious, testing] Penjamin?",
+"dur": 1.12,
+"words": [
+{
+"text": "[curious,",
+"type": "word",
+"start": 0,
+"end": 0.04
+},
+{
+"text": "testing]",
+"type": "word",
+"start": 0.05,
+"end": 0.07
+},
+{
+"text": "Penjamin?",
+"type": "word",
+"start": 0.08,
+"end": 1.12
+}
+]
+},
+{
+"file": "s05c_pinjam",
+"prompt": "[calm, sincere] Cukuplah Allah sebagai penjamin.",
+"dur": 2.64,
+"words": [
+{
+"text": "[calm,",
+"type": "word",
+"start": 0,
+"end": 0.036
+},
+{
+"text": "sincere]",
+"type": "word",
+"start": 0.044,
+"end": 0.073
+},
+{
+"text": "Cukuplah",
+"type": "word",
+"start": 0.08,
+"end": 0.56
+},
+{
+"text": "Allah",
+"type": "word",
+"start": 0.64,
+"end": 1.04
+},
+{
+"text": "sebagai",
+"type": "word",
+"start": 1.28,
+"end": 1.68
+},
+{
+"text": "penjamin.",
+"type": "word",
+"start": 1.76,
+"end": 2.64
+}
+]
+},
+{
+"file": "s05d_hutang",
+"prompt": "[warmly, convinced] Betul kata kau. Ambillah.",
+"dur": 2.48,
+"words": [
+{
+"text": "[warmly,",
+"type": "word",
+"start": 0,
+"end": 0.176
+},
+{
+"text": "convinced]",
+"type": "word",
+"start": 0.208,
+"end": 0.336
+},
+{
+"text": "Betul",
+"type": "word",
+"start": 0.368,
+"end": 0.56
+},
+{
+"text": "kata",
+"type": "word",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "kau.",
+"type": "word",
+"start": 0.92,
+"end": 1.36
+},
+{
+"text": "Ambillah.",
+"type": "word",
+"start": 1.52,
+"end": 2.48
+}
+]
+},
+{
+"file": "s06_raja",
+"prompt": "[storytelling, lively] Dia pun belayar, berniaga, sampai urusan dia selesai.",
+"dur": 4.24,
+"words": [
+{
+"text": "[storytelling,",
+"type": "word",
+"start": 0,
+"end": 0.044
+},
+{
+"text": "lively]",
+"type": "word",
+"start": 0.051,
+"end": 0.073
+},
+{
+"text": "Dia",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "pun",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "belayar,",
+"type": "word",
+"start": 0.52,
+"end": 1.28
+},
+{
+"text": "berniaga,",
+"type": "word",
+"start": 1.36,
+"end": 2.32
+},
+{
+"text": "sampai",
+"type": "word",
+"start": 2.4,
+"end": 2.96
+},
+{
+"text": "urusan",
+"type": "word",
+"start": 3.04,
+"end": 3.36
+},
+{
+"text": "dia",
+"type": "word",
+"start": 3.44,
+"end": 3.52
+},
+{
+"text": "selesai.",
+"type": "word",
+"start": 3.56,
+"end": 4.32
+}
+]
+},
+{
+"file": "s07_pinjam",
+"prompt": "[worried] Tarikh bayar dah sampai. Tapi satu kapal pun takde!",
+"dur": 4,
+"words": [
+{
+"text": "[worried]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Tarikh",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "bayar",
+"type": "word",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "dah",
+"type": "word",
+"start": 0.853,
+"end": 0.96
+},
+{
+"text": "sampai.",
+"type": "word",
+"start": 1.16,
+"end": 1.88
+},
+{
+"text": "Tapi",
+"type": "word",
+"start": 2.16,
+"end": 2.4
+},
+{
+"text": "satu",
+"type": "word",
+"start": 2.48,
+"end": 2.64
+},
+{
+"text": "kapal",
+"type": "word",
+"start": 2.8,
+"end": 3.12
+},
+{
+"text": "pun",
+"type": "word",
+"start": 3.2,
+"end": 3.28
+},
+{
+"text": "takde!",
+"type": "word",
+"start": 3.333,
+"end": 4
+}
+]
+},
+{
+"file": "s08_raja",
+"prompt": "[amazed, storytelling] Dia ambil kayu, tebuk, masukkan seribu dinar dengan sepucuk surat. Lepas tu dia tutup rapat.",
+"dur": 6.8,
+"words": [
+{
+"text": "[amazed,",
+"type": "word",
+"start": 0,
+"end": 0.107
+},
+{
+"text": "storytelling]",
+"type": "word",
+"start": 0.116,
+"end": 0.151
+},
+{
+"text": "Dia",
+"type": "word",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "ambil",
+"type": "word",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "kayu,",
+"type": "word",
+"start": 0.68,
+"end": 1.24
+},
+{
+"text": "tebuk,",
+"type": "word",
+"start": 1.44,
+"end": 2.12
+},
+{
+"text": "masukkan",
+"type": "word",
+"start": 2.16,
+"end": 2.72
+},
+{
+"text": "seribu",
+"type": "word",
+"start": 2.8,
+"end": 3.04
+},
+{
+"text": "dinar",
+"type": "word",
+"start": 3.12,
+"end": 3.44
+},
+{
+"text": "dengan",
+"type": "word",
+"start": 3.52,
+"end": 3.76
+},
+{
+"text": "sepucuk",
+"type": "word",
+"start": 3.88,
+"end": 4.24
+},
+{
+"text": "surat.",
+"type": "word",
+"start": 4.32,
+"end": 4.92
+},
+{
+"text": "Lepas",
+"type": "word",
+"start": 4.96,
+"end": 5.2
+},
+{
+"text": "tu",
+"type": "word",
+"start": 5.28,
+"end": 5.6
+},
+{
+"text": "dia",
+"type": "word",
+"start": 5.72,
+"end": 5.84
+},
+{
+"text": "tutup",
+"type": "word",
+"start": 5.88,
+"end": 6.16
+},
+{
+"text": "rapat.",
+"type": "word",
+"start": 6.28,
+"end": 6.8
+}
+]
+},
+{
+"file": "s09_pinjam",
+"prompt": "[emotional, softly praying] Ya Allah, Engkau saksi dan penjamin aku. Aku dah cari kapal, tapi tak jumpa. Aku serahkan harta ini pada-Mu.",
+"dur": 8.64,
+"words": [
+{
+"text": "[emotional,",
+"type": "word",
+"start": 0,
+"end": 0.102
+},
+{
+"text": "softly",
+"type": "word",
+"start": 0.109,
+"end": 0.124
+},
+{
+"text": "praying]",
+"type": "word",
+"start": 0.131,
+"end": 0.153
+},
+{
+"text": "Ya",
+"type": "word",
+"start": 0.16,
+"end": 0.24
+},
+{
+"text": "Allah,",
+"type": "word",
+"start": 0.32,
+"end": 1
+},
+{
+"text": "Engkau",
+"type": "word",
+"start": 1.2,
+"end": 1.44
+},
+{
+"text": "saksi",
+"type": "word",
+"start": 1.52,
+"end": 2
+},
+{
+"text": "dan",
+"type": "word",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "penjamin",
+"type": "word",
+"start": 2.24,
+"end": 2.64
+},
+{
+"text": "aku.",
+"type": "word",
+"start": 2.72,
+"end": 3.36
+},
+{
+"text": "Aku",
+"type": "word",
+"start": 3.68,
+"end": 3.84
+},
+{
+"text": "dah",
+"type": "word",
+"start": 3.893,
+"end": 4
+},
+{
+"text": "cari",
+"type": "word",
+"start": 4.04,
+"end": 4.24
+},
+{
+"text": "kapal,",
+"type": "word",
+"start": 4.4,
+"end": 4.92
+},
+{
+"text": "tapi",
+"type": "word",
+"start": 5.12,
+"end": 5.28
+},
+{
+"text": "tak",
+"type": "word",
+"start": 5.32,
+"end": 5.44
+},
+{
+"text": "jumpa.",
+"type": "word",
+"start": 5.52,
+"end": 6.56
+},
+{
+"text": "Aku",
+"type": "word",
+"start": 6.64,
+"end": 6.8
+},
+{
+"text": "serahkan",
+"type": "word",
+"start": 6.88,
+"end": 7.36
+},
+{
+"text": "harta",
+"type": "word",
+"start": 7.467,
+"end": 7.68
+},
+{
+"text": "ini",
+"type": "word",
+"start": 7.8,
+"end": 7.92
+},
+{
+"text": "pada-Mu.",
+"type": "word",
+"start": 8,
+"end": 8.72
+}
+]
+},
+{
+"file": "s10_raja",
+"prompt": "[softly] Kayu tu hanyut. Dia pulak, tak berhenti cari kapal.",
+"dur": 4.24,
+"words": [
+{
+"text": "[softly]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Kayu",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "tu",
+"type": "word",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "hanyut.",
+"type": "word",
+"start": 0.68,
+"end": 1.48
+},
+{
+"text": "Dia",
+"type": "word",
+"start": 1.76,
+"end": 2
+},
+{
+"text": "pulak,",
+"type": "word",
+"start": 2.08,
+"end": 2.56
+},
+{
+"text": "tak",
+"type": "word",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "berhenti",
+"type": "word",
+"start": 2.88,
+"end": 3.36
+},
+{
+"text": "cari",
+"type": "word",
+"start": 3.44,
+"end": 3.6
+},
+{
+"text": "kapal.",
+"type": "word",
+"start": 3.72,
+"end": 4.32
+}
+]
+},
+{
+"file": "s11_hutang",
+"prompt": "[disappointed sigh] Kapal takde jugak... [curious] Eh, ada kayu! Boleh buat kayu api.",
+"dur": 5.36,
+"words": [
+{
+"text": "[disappointed",
+"type": "word",
+"start": 0,
+"end": 0.064
+},
+{
+"text": "sigh]",
+"type": "word",
+"start": 0.08,
+"end": 0.72
+},
+{
+"text": "Kapal",
+"type": "word",
+"start": 0.8,
+"end": 1.28
+},
+{
+"text": "takde",
+"type": "word",
+"start": 1.32,
+"end": 1.68
+},
+{
+"text": "jugak...",
+"type": "word",
+"start": 1.76,
+"end": 2.72
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 2.88,
+"end": 2.94
+},
+{
+"text": "Eh,",
+"type": "word",
+"start": 2.96,
+"end": 3.24
+},
+{
+"text": "ada",
+"type": "word",
+"start": 3.36,
+"end": 3.52
+},
+{
+"text": "kayu!",
+"type": "word",
+"start": 3.56,
+"end": 4.08
+},
+{
+"text": "Boleh",
+"type": "word",
+"start": 4.24,
+"end": 4.4
+},
+{
+"text": "buat",
+"type": "word",
+"start": 4.48,
+"end": 4.56
+},
+{
+"text": "kayu",
+"type": "word",
+"start": 4.64,
+"end": 4.8
+},
+{
+"text": "api.",
+"type": "word",
+"start": 5,
+"end": 5.44
+}
+]
+},
+{
+"file": "s12_hutang",
+"prompt": "[gasps, shocked] Emas? Eh, ada surat! Ni duit aku!",
+"dur": 3.84,
+"words": [
+{
+"text": "[gasps,",
+"type": "word",
+"start": 0,
+"end": 0.48
+},
+{
+"text": "shocked]",
+"type": "word",
+"start": 0.56,
+"end": 0.704
+},
+{
+"text": "Emas?",
+"type": "word",
+"start": 0.752,
+"end": 1.32
+},
+{
+"text": "Eh,",
+"type": "word",
+"start": 1.52,
+"end": 1.813
+},
+{
+"text": "ada",
+"type": "word",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "surat!",
+"type": "word",
+"start": 2.16,
+"end": 2.72
+},
+{
+"text": "Ni",
+"type": "word",
+"start": 2.88,
+"end": 2.96
+},
+{
+"text": "duit",
+"type": "word",
+"start": 3.08,
+"end": 3.2
+},
+{
+"text": "aku!",
+"type": "word",
+"start": 3.44,
+"end": 3.92
+}
+]
+},
+{
+"file": "s13a_pinjam",
+"prompt": "[apologetic, out of breath] Maaf, baru sekarang dapat kapal. Ini seribu dinar kau.",
+"dur": 4.56,
+"words": [
+{
+"text": "[apologetic,",
+"type": "word",
+"start": 0,
+"end": 0.032
+},
+{
+"text": "out",
+"type": "word",
+"start": 0.037,
+"end": 0.043
+},
+{
+"text": "of",
+"type": "word",
+"start": 0.048,
+"end": 0.053
+},
+{
+"text": "breath]",
+"type": "word",
+"start": 0.059,
+"end": 0.075
+},
+{
+"text": "Maaf,",
+"type": "word",
+"start": 0.08,
+"end": 0.76
+},
+{
+"text": "baru",
+"type": "word",
+"start": 0.96,
+"end": 1.12
+},
+{
+"text": "sekarang",
+"type": "word",
+"start": 1.2,
+"end": 1.52
+},
+{
+"text": "dapat",
+"type": "word",
+"start": 1.56,
+"end": 1.76
+},
+{
+"text": "kapal.",
+"type": "word",
+"start": 1.88,
+"end": 2.56
+},
+{
+"text": "Ini",
+"type": "word",
+"start": 2.88,
+"end": 3.12
+},
+{
+"text": "seribu",
+"type": "word",
+"start": 3.44,
+"end": 3.68
+},
+{
+"text": "dinar",
+"type": "word",
+"start": 3.72,
+"end": 4
+},
+{
+"text": "kau.",
+"type": "word",
+"start": 4.04,
+"end": 4.56
+}
+]
+},
+{
+"file": "s13b_hutang",
+"prompt": "[touched, joyful] Allah dah sampaikan duit yang kau hantar dalam kayu tu! Bawalah balik emas kau.",
+"dur": 5.12,
+"words": [
+{
+"text": "[touched,",
+"type": "word",
+"start": 0,
+"end": 0.036
+},
+{
+"text": "joyful]",
+"type": "word",
+"start": 0.044,
+"end": 0.071
+},
+{
+"text": "Allah",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "dah",
+"type": "word",
+"start": 0.44,
+"end": 0.56
+},
+{
+"text": "sampaikan",
+"type": "word",
+"start": 0.6,
+"end": 1.2
+},
+{
+"text": "duit",
+"type": "word",
+"start": 1.36,
+"end": 1.52
+},
+{
+"text": "yang",
+"type": "word",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "kau",
+"type": "word",
+"start": 1.733,
+"end": 1.84
+},
+{
+"text": "hantar",
+"type": "word",
+"start": 1.88,
+"end": 2.24
+},
+{
+"text": "dalam",
+"type": "word",
+"start": 2.28,
+"end": 2.48
+},
+{
+"text": "kayu",
+"type": "word",
+"start": 2.56,
+"end": 2.8
+},
+{
+"text": "tu!",
+"type": "word",
+"start": 2.88,
+"end": 3.44
+},
+{
+"text": "Bawalah",
+"type": "word",
+"start": 3.68,
+"end": 4.08
+},
+{
+"text": "balik",
+"type": "word",
+"start": 4.16,
+"end": 4.32
+},
+{
+"text": "emas",
+"type": "word",
+"start": 4.44,
+"end": 4.56
+},
+{
+"text": "kau.",
+"type": "word",
+"start": 4.64,
+"end": 5.2
+}
+]
+},
+{
+"file": "s14a_ameng",
+"prompt": "[proud, excited] Raja! Nah, hutang aku. Siap dengan kayu!",
+"dur": 3.92,
+"words": [
+{
+"text": "[proud,",
+"type": "word",
+"start": 0,
+"end": 0.103
+},
+{
+"text": "excited]",
+"type": "word",
+"start": 0.114,
+"end": 0.149
+},
+{
+"text": "Raja!",
+"type": "word",
+"start": 0.16,
+"end": 0.92
+},
+{
+"text": "Nah,",
+"type": "word",
+"start": 1.12,
+"end": 1.52
+},
+{
+"text": "hutang",
+"type": "word",
+"start": 1.6,
+"end": 1.92
+},
+{
+"text": "aku.",
+"type": "word",
+"start": 2,
+"end": 2.52
+},
+{
+"text": "Siap",
+"type": "word",
+"start": 2.72,
+"end": 3.04
+},
+{
+"text": "dengan",
+"type": "word",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "kayu!",
+"type": "word",
+"start": 3.36,
+"end": 4
+}
+]
+},
+{
+"file": "s14b_raja",
+"prompt": "[laughing out loud] Duit Now kan ada, Meng!",
+"dur": 3.44,
+"words": [
+{
+"text": "[laughing",
+"type": "word",
+"start": 0,
+"end": 0.28
+},
+{
+"text": "out",
+"type": "word",
+"start": 0.32,
+"end": 0.64
+},
+{
+"text": "loud]",
+"type": "word",
+"start": 0.72,
+"end": 0.96
+},
+{
+"text": "Duit",
+"type": "word",
+"start": 1.44,
+"end": 1.68
+},
+{
+"text": "Now",
+"type": "word",
+"start": 1.76,
+"end": 2
+},
+{
+"text": "kan",
+"type": "word",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "ada,",
+"type": "word",
+"start": 2.32,
+"end": 2.747
+},
+{
+"text": "Meng!",
+"type": "word",
+"start": 2.773,
+"end": 3.28
+}
+]
+},
+{
+"file": "s15a_raja",
+"prompt": "[warm, friendly] Ada hutang yang kau asyik cakap esok? Bayar hari ni.",
+"dur": 3.36,
+"words": [
+{
+"text": "[warm,",
+"type": "word",
+"start": 0,
+"end": 0.04
+},
+{
+"text": "friendly]",
+"type": "word",
+"start": 0.05,
+"end": 0.07
+},
+{
+"text": "Ada",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "hutang",
+"type": "word",
+"start": 0.4,
+"end": 0.64
+},
+{
+"text": "yang",
+"type": "word",
+"start": 0.72,
+"end": 0.8
+},
+{
+"text": "kau",
+"type": "word",
+"start": 0.84,
+"end": 0.96
+},
+{
+"text": "asyik",
+"type": "word",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "cakap",
+"type": "word",
+"start": 1.24,
+"end": 1.44
+},
+{
+"text": "esok?",
+"type": "word",
+"start": 1.56,
+"end": 2.04
+},
+{
+"text": "Bayar",
+"type": "word",
+"start": 2.24,
+"end": 2.56
+},
+{
+"text": "hari",
+"type": "word",
+"start": 2.64,
+"end": 2.8
+},
+{
+"text": "ni.",
+"type": "word",
+"start": 3,
+"end": 3.36
+}
+]
+},
+{
+"file": "s15b_ameng",
+"prompt": "[playful, teasing] Tag kawan yang suka cakap esok. Follow Borak Hadis!",
+"dur": 3.68,
+"words": [
+{
+"text": "[playful,",
+"type": "word",
+"start": 0,
+"end": 0.04
+},
+{
+"text": "teasing]",
+"type": "word",
+"start": 0.048,
+"end": 0.072
+},
+{
+"text": "Tag",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "kawan",
+"type": "word",
+"start": 0.36,
+"end": 0.72
+},
+{
+"text": "yang",
+"type": "word",
+"start": 0.76,
+"end": 0.8
+},
+{
+"text": "suka",
+"type": "word",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "cakap",
+"type": "word",
+"start": 1.173,
+"end": 1.36
+},
+{
+"text": "esok.",
+"type": "word",
+"start": 1.44,
+"end": 2.2
+},
+{
+"text": "Follow",
+"type": "word",
+"start": 2.4,
+"end": 2.72
+},
+{
+"text": "Borak",
+"type": "word",
+"start": 2.76,
+"end": 2.96
+},
+{
+"text": "Hadis!",
+"type": "word",
+"start": 3.08,
+"end": 3.76
+}
+]
+},
+{
+"file": "s16a_ameng",
+"prompt": "[cheerful, excited] Hutang dah settle, jom infaq ke Perkampungan Al-Hijrah!",
+"dur": 3.84,
+"words": [
+{
+"text": "[cheerful,",
+"type": "word",
+"start": 0,
+"end": 0.044
+},
+{
+"text": "excited]",
+"type": "word",
+"start": 0.051,
+"end": 0.073
+},
+{
+"text": "Hutang",
+"type": "word",
+"start": 0.08,
+"end": 0.48
+},
+{
+"text": "dah",
+"type": "word",
+"start": 0.52,
+"end": 0.64
+},
+{
+"text": "settle,",
+"type": "word",
+"start": 0.72,
+"end": 1.56
+},
+{
+"text": "jom",
+"type": "word",
+"start": 1.76,
+"end": 1.92
+},
+{
+"text": "infaq",
+"type": "word",
+"start": 2,
+"end": 2.24
+},
+{
+"text": "ke",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "Perkampungan",
+"type": "word",
+"start": 2.48,
+"end": 2.88
+},
+{
+"text": "Al-Hijrah!",
+"type": "word",
+"start": 2.92,
+"end": 3.84
+}
+]
+},
+{
+"file": "s16b_raja",
+"prompt": "[warm, inviting] Imbas QR ni, atau screenshot dulu. Sikit pun tak apa!",
+"dur": 4.16,
+"words": [
+{
+"text": "[warm,",
+"type": "word",
+"start": 0,
+"end": 0.103
+},
+{
+"text": "inviting]",
+"type": "word",
+"start": 0.114,
+"end": 0.149
+},
+{
+"text": "Imbas",
+"type": "word",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "QR",
+"type": "word",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "ni,",
+"type": "word",
+"start": 0.92,
+"end": 1.2
+},
+{
+"text": "atau",
+"type": "word",
+"start": 1.36,
+"end": 1.68
+},
+{
+"text": "screenshot",
+"type": "word",
+"start": 1.76,
+"end": 2.24
+},
+{
+"text": "dulu.",
+"type": "word",
+"start": 2.347,
+"end": 2.72
+},
+{
+"text": "Sikit",
+"type": "word",
+"start": 2.88,
+"end": 3.36
+},
+{
+"text": "pun",
+"type": "word",
+"start": 3.44,
+"end": 3.52
+},
+{
+"text": "tak",
+"type": "word",
+"start": 3.56,
+"end": 3.68
+},
+{
+"text": "apa!",
+"type": "word",
+"start": 3.84,
+"end": 4.24
+}
+]
+}
+]
