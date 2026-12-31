@@ -30,10 +30,16 @@ hit('x_whoosh', 's14', -.1, .4); hit('x_pop', 's14', .1, 1.3); at('x_whoosh', wt
 hit('x_whoosh', 's15', -.1, .35); hit('x_pop', 's15', .3, 1.5); hit('x_pop', 's15', .75, 1.6); at('x_pop', wt('s15b_ameng', 'tag'), 1.0)
 hit('x_whoosh', 's16', .3, .35); hit('x_reveal', 's16', .85, .35); at('x_coin', wt('s16a_ameng', 'infaq'), 1.4); at('x_pop', wt('s16b_raja', 'imbas'), 1.4); at('x_tick', wt('s16b_raja', 'screenshot'), .22)
 gate = '+'.join(f'(clip((t-{a-.25:.2f})/.5,0,1)*clip(({b+.25:.2f}-t)/.5,0,1))' for a, b in KISAH)
+# lagu kisah ada senyap di 17-18s dan 42-45s: susun semula supaya bahagian penuh jatuh tepat pada mula babak
+import numpy as np
+x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{RAW}/m_kisah.mp3', '-ac', '2', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2); tl = np.zeros((int(TOT * 48000) + 48000, 2), np.float32)
+for a, b, pos in [(0, S['s02'] + .3, 0), (S['s04'] - .35, S['s08'] + .1, 18), (S['s08'] - .05, S['s09'] + .4, 0), (S['s10'] - .1, S['s14'] + .2, 18)]:
+    n = int((b - a) * 48000); y = x[int(pos * 48000):][:n].copy(); f = 5000; y[:f] *= np.linspace(0, 1, f)[:, None]; y[-f:] *= np.linspace(1, 0, f)[:, None]; tl[int(a * 48000):][:len(y)] += y
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', f'{H}/kisah_tl.wav'], input=tl.tobytes(), check=True)
 sn = f'(1-clip((t-{SENYAP[0]:.2f})/.6,0,1)*clip(({SENYAP[1]+.6:.2f}-t)/.6,0,1))'
-cmd = ['ffmpeg', '-v', 'error', '-y', '-i', f'{H}/vo.wav', '-i', f'{RAW}/m_kafe.mp3', '-i', f'{RAW}/m_kisah.mp3']
+cmd = ['ffmpeg', '-v', 'error', '-y', '-i', f'{H}/vo.wav', '-i', f'{RAW}/m_kafe.mp3', '-i', f'{H}/kisah_tl.wav']
 for f, *_ in ev: cmd += ['-i', f'{RAW}/{f}.mp3']
-fl = [f"[1]aloop=-1:2e9,atrim=0:{TOT},volume='0.26*(1-min(1,{gate}))*{sn}':eval=frame[a]", f"[2]aloop=-1:2e9,atrim=0:{TOT},volume='0.32*min(1,{gate})*{sn}':eval=frame[b]",
+fl = [f"[1]aloop=-1:2e9,atrim=0:{TOT},volume='0.26*(1-min(1,{gate}))*{sn}':eval=frame[a]", f"[2]atrim=0:{TOT},volume='0.32*min(1,{gate})*{sn}':eval=frame[b]",
       f"[a][b]amix=2:normalize=0,afade=t=out:st={TOT-1.6}:d=1.6[m]", '[0]aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,asplit=2[vo][k]', '[m]aresample=48000[m2];[m2][k]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=350[md]']
 nm = []
 for i, (f, t, v, d) in enumerate(ev):
@@ -41,5 +47,5 @@ for i, (f, t, v, d) in enumerate(ev):
     if d: c += f'aloop=-1:2e9,atrim=0:{d:.3f},afade=t=in:d=0.3,afade=t=out:st={d-.4:.3f}:d=0.4,'
     ms = int(max(0, t) * 1000); fl.append(c + f'volume={v},adelay={ms}|{ms}[e{i}]'); nm.append(f'[e{i}]')
 fl.append('[vo][md]' + ''.join(nm) + f'amix={len(nm)+2}:normalize=0:duration=longest,atrim=0:{TOT},alimiter=limit=0.89[o]')
-out = os.path.join(H, '..', 'hf', 'mix.m4a'); os.makedirs(os.path.dirname(out), exist_ok=True)
+out = os.path.join(H, '..', 'hf', os.environ.get('KELUAR', 'mix.m4a')); os.makedirs(os.path.dirname(out), exist_ok=True)
 subprocess.run(cmd + ['-filter_complex', ';'.join(fl), '-map', '[o]', '-ar', '48000', '-c:a', 'aac', '-b:a', '224k', out], check=True); print('mix ok', len(ev), TOT)

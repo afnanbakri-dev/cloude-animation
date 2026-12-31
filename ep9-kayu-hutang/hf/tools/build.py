@@ -26,9 +26,9 @@ caps.sort(key=lambda c: c['t0'])
 for a, b in zip(caps, caps[1:]): a['t1'] = b['t0'] if b['t0'] - a['t1'] < .4 else a['t1'] + .25
 caps[-1]['t1'] += .3
 S0 = {x['id']: x['t0'] for x in T['scenes']}
-YS = dict(s08=1500, s12=1520, s16=1500, s09=1500, s11=1500, s10=1560, s14=1480)   # elak tutup muka, emas dan kayu
+YS = dict(s08=1500, s12=1150, s01=1480, s16=1500, s09=1500, s11=1500, s10=1560, s14=1480)   # elak tutup muka, emas dan kayu
 for c in caps:
-    sc = [k for k, v in S0.items() if v <= c['t0'] + 1e-6][-1]; c['y'] = YS.get(sc, 1300); c['t0'] = round(c['t0'], 3); c['t1'] = round(c['t1'], 3)
+    sc = [k for k, v in S0.items() if v <= c['t0'] + 1e-6][-1]; c['y'] = 1190 if sc == 's11' and c['w'][0]['x'] != 'Boleh' else YS.get(sc, 1300); c['t0'] = round(c['t0'], 3); c['t1'] = round(c['t1'], 3)
 D = dict(total=T['total'], sc={s['id']: [s['t0'], s['t1']] for s in T['scenes']}, caps=caps)
 o = open(os.path.join(H, 'tools', 'index.src.html'), encoding='utf-8').read().replace('__DATA__', json.dumps(D, ensure_ascii=False)).replace('__TOTAL__', f"{T['total']:.3f}")
 open(os.path.join(H, 'index.html'), 'w', encoding='utf-8').write(o); print(len(caps), 'kapsyen')
