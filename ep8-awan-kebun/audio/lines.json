@@ -1,0 +1,1334 @@
+[
+{
+"file": "s01a_awan",
+"words": [
+{
+"text": "Siram",
+"type": "word",
+"start": 0.24,
+"end": 0.56
+},
+{
+"text": "kebun",
+"type": "word",
+"start": 0.72,
+"end": 1.12
+},
+{
+"text": "si",
+"type": "word",
+"start": 1.2,
+"end": 1.36
+},
+{
+"text": "fulan!",
+"type": "word",
+"start": 1.48,
+"end": 2.08
+}
+]
+},
+{
+"file": "s01b_musafir",
+"words": [
+{
+"text": "Hah?",
+"type": "word",
+"start": 0.08,
+"end": 0.52
+},
+{
+"text": "Siapa",
+"type": "word",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "tu?",
+"type": "word",
+"start": 1.2,
+"end": 1.6
+}
+]
+},
+{
+"file": "s02_ameng",
+"words": [
+{
+"text": "Raja!",
+"type": "word",
+"start": 0.08,
+"end": 0.76
+},
+{
+"text": "Untung",
+"type": "word",
+"start": 0.96,
+"end": 1.44
+},
+{
+"text": "hari",
+"type": "word",
+"start": 1.52,
+"end": 1.68
+},
+{
+"text": "ni",
+"type": "word",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "sembilan",
+"type": "word",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 2.12,
+"end": 2.24
+},
+{
+"text": "ringgit!",
+"type": "word",
+"start": 2.36,
+"end": 2.88
+},
+{
+"text": "Semua",
+"type": "word",
+"start": 3.76,
+"end": 4.16
+},
+{
+"text": "aku",
+"type": "word",
+"start": 4.28,
+"end": 4.4
+},
+{
+"text": "punya!",
+"type": "word",
+"start": 4.48,
+"end": 5.12
+}
+]
+},
+{
+"file": "s03a_raja",
+"words": [
+{
+"text": "Semua?",
+"type": "word",
+"start": 0.16,
+"end": 1.0
+},
+{
+"text": "Takde",
+"type": "word",
+"start": 1.2,
+"end": 1.52
+},
+{
+"text": "bahagian",
+"type": "word",
+"start": 1.6,
+"end": 1.92
+},
+{
+"text": "orang",
+"type": "word",
+"start": 2.04,
+"end": 2.16
+},
+{
+"text": "lain",
+"type": "word",
+"start": 2.24,
+"end": 2.32
+},
+{
+"text": "langsung?",
+"type": "word",
+"start": 2.4,
+"end": 3.2
+}
+]
+},
+{
+"file": "s03b_ameng",
+"words": [
+{
+"text": "Eh,",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "aku",
+"type": "word",
+"start": 0.56,
+"end": 0.88
+},
+{
+"text": "yang",
+"type": "word",
+"start": 0.96,
+"end": 1.04
+},
+{
+"text": "penat",
+"type": "word",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "goreng!",
+"type": "word",
+"start": 1.36,
+"end": 2.08
+}
+]
+},
+{
+"file": "s03c_raja",
+"words": [
+{
+"text": "Dulu",
+"type": "word",
+"start": 0.16,
+"end": 0.64
+},
+{
+"text": "ada",
+"type": "word",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "seorang",
+"type": "word",
+"start": 1.2,
+"end": 1.52
+},
+{
+"text": "pekebun,",
+"type": "word",
+"start": 1.6,
+"end": 2.72
+},
+{
+"text": "nama",
+"type": "word",
+"start": 2.88,
+"end": 3.04
+},
+{
+"text": "dia",
+"type": "word",
+"start": 3.2,
+"end": 3.36
+},
+{
+"text": "disebut",
+"type": "word",
+"start": 3.6,
+"end": 4.16
+},
+{
+"text": "dari",
+"type": "word",
+"start": 4.24,
+"end": 4.4
+},
+{
+"text": "awan.",
+"type": "word",
+"start": 4.48,
+"end": 5.12
+}
+]
+},
+{
+"file": "s04_raja",
+"words": [
+{
+"text": "Seorang",
+"type": "word",
+"start": 0.08,
+"end": 0.48
+},
+{
+"text": "lelaki",
+"type": "word",
+"start": 0.56,
+"end": 1.04
+},
+{
+"text": "tengah",
+"type": "word",
+"start": 1.12,
+"end": 1.36
+},
+{
+"text": "berjalan",
+"type": "word",
+"start": 1.48,
+"end": 1.92
+},
+{
+"text": "di",
+"type": "word",
+"start": 1.96,
+"end": 2.0
+},
+{
+"text": "tanah",
+"type": "word",
+"start": 2.08,
+"end": 2.24
+},
+{
+"text": "lapang.",
+"type": "word",
+"start": 2.32,
+"end": 2.96
+},
+{
+"text": "Tiba-tiba",
+"type": "word",
+"start": 3.371,
+"end": 3.84
+},
+{
+"text": "dia",
+"type": "word",
+"start": 3.92,
+"end": 4.0
+},
+{
+"text": "dengar",
+"type": "word",
+"start": 4.053,
+"end": 4.32
+},
+{
+"text": "suara",
+"type": "word",
+"start": 4.4,
+"end": 4.72
+},
+{
+"text": "dari",
+"type": "word",
+"start": 4.76,
+"end": 4.96
+},
+{
+"text": "awan,",
+"type": "word",
+"start": 5.04,
+"end": 5.56
+},
+{
+"text": "suruh",
+"type": "word",
+"start": 5.76,
+"end": 6.0
+},
+{
+"text": "siram",
+"type": "word",
+"start": 6.08,
+"end": 6.4
+},
+{
+"text": "kebun",
+"type": "word",
+"start": 6.48,
+"end": 6.72
+},
+{
+"text": "seseorang!",
+"type": "word",
+"start": 6.8,
+"end": 7.6
+}
+]
+},
+{
+"file": "s05_raja",
+"words": [
+{
+"text": "Awan",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "tu",
+"type": "word",
+"start": 0.52,
+"end": 0.64
+},
+{
+"text": "terus",
+"type": "word",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "bergerak.",
+"type": "word",
+"start": 1.12,
+"end": 1.84
+},
+{
+"text": "Dia",
+"type": "word",
+"start": 1.96,
+"end": 2.08
+},
+{
+"text": "pun",
+"type": "word",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "ikut!",
+"type": "word",
+"start": 2.32,
+"end": 3.04
+}
+]
+},
+{
+"file": "s06_raja",
+"words": [
+{
+"text": "Hujan",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "turun",
+"type": "word",
+"start": 0.56,
+"end": 0.96
+},
+{
+"text": "atas",
+"type": "word",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "tanah",
+"type": "word",
+"start": 1.36,
+"end": 1.6
+},
+{
+"text": "berbatu",
+"type": "word",
+"start": 1.68,
+"end": 2.08
+},
+{
+"text": "hitam.",
+"type": "word",
+"start": 2.16,
+"end": 2.84
+},
+{
+"text": "Peliknya,",
+"type": "word",
+"start": 3.307,
+"end": 4.12
+},
+{
+"text": "semua",
+"type": "word",
+"start": 4.4,
+"end": 4.8
+},
+{
+"text": "air",
+"type": "word",
+"start": 4.88,
+"end": 5.04
+},
+{
+"text": "tu",
+"type": "word",
+"start": 5.12,
+"end": 5.28
+},
+{
+"text": "masuk",
+"type": "word",
+"start": 5.4,
+"end": 5.6
+},
+{
+"text": "ke",
+"type": "word",
+"start": 5.64,
+"end": 5.68
+},
+{
+"text": "satu",
+"type": "word",
+"start": 5.76,
+"end": 5.92
+},
+{
+"text": "alur!",
+"type": "word",
+"start": 6.0,
+"end": 6.64
+}
+]
+},
+{
+"file": "s07_raja",
+"words": [
+{
+"text": "Dia",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "ikut",
+"type": "word",
+"start": 0.32,
+"end": 0.72
+},
+{
+"text": "air",
+"type": "word",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "tu,",
+"type": "word",
+"start": 1.04,
+"end": 1.56
+},
+{
+"text": "sampai",
+"type": "word",
+"start": 1.68,
+"end": 2.24
+},
+{
+"text": "ke",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "sebuah",
+"type": "word",
+"start": 2.48,
+"end": 2.72
+},
+{
+"text": "kebun.",
+"type": "word",
+"start": 2.8,
+"end": 3.36
+}
+]
+},
+{
+"file": "s08a_musafir",
+"words": [
+{
+"text": "Wahai",
+"type": "word",
+"start": 1.4,
+"end": 1.68
+},
+{
+"text": "hamba",
+"type": "word",
+"start": 1.72,
+"end": 1.92
+},
+{
+"text": "Allah,",
+"type": "word",
+"start": 2.0,
+"end": 2.88
+},
+{
+"text": "siapa",
+"type": "word",
+"start": 2.96,
+"end": 3.28
+},
+{
+"text": "nama",
+"type": "word",
+"start": 3.4,
+"end": 3.52
+},
+{
+"text": "tuan?",
+"type": "word",
+"start": 3.56,
+"end": 4.24
+}
+]
+},
+{
+"file": "s08b_tani",
+"words": [
+{
+"text": "Nama",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "saya",
+"type": "word",
+"start": 0.4,
+"end": 0.72
+},
+{
+"text": "si",
+"type": "word",
+"start": 0.88,
+"end": 1.04
+},
+{
+"text": "fulan.",
+"type": "word",
+"start": 1.16,
+"end": 1.72
+},
+{
+"text": "Kenapa",
+"type": "word",
+"start": 2.053,
+"end": 2.32
+},
+{
+"text": "tanya?",
+"type": "word",
+"start": 2.4,
+"end": 3.12
+}
+]
+},
+{
+"file": "s09_musafir",
+"words": [
+{
+"text": "Saya",
+"type": "word",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "dengar",
+"type": "word",
+"start": 0.44,
+"end": 0.72
+},
+{
+"text": "nama",
+"type": "word",
+"start": 0.84,
+"end": 0.96
+},
+{
+"text": "tuan",
+"type": "word",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "disebut",
+"type": "word",
+"start": 1.387,
+"end": 1.76
+},
+{
+"text": "dari",
+"type": "word",
+"start": 1.84,
+"end": 2.0
+},
+{
+"text": "awan!",
+"type": "word",
+"start": 2.08,
+"end": 2.72
+},
+{
+"text": "Apa",
+"type": "word",
+"start": 3.1,
+"end": 3.28
+},
+{
+"text": "yang",
+"type": "word",
+"start": 3.32,
+"end": 3.36
+},
+{
+"text": "tuan",
+"type": "word",
+"start": 3.44,
+"end": 3.6
+},
+{
+"text": "buat",
+"type": "word",
+"start": 3.68,
+"end": 3.84
+},
+{
+"text": "dengan",
+"type": "word",
+"start": 3.893,
+"end": 4.0
+},
+{
+"text": "kebun",
+"type": "word",
+"start": 4.08,
+"end": 4.32
+},
+{
+"text": "ni?",
+"type": "word",
+"start": 4.4,
+"end": 4.96
+}
+]
+},
+{
+"file": "s10_tani",
+"words": [
+{
+"text": "Saya",
+"type": "word",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "tengok",
+"type": "word",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "hasilnya.",
+"type": "word",
+"start": 1.0,
+"end": 1.68
+},
+{
+"text": "Satu",
+"type": "word",
+"start": 1.92,
+"end": 2.2
+},
+{
+"text": "pertiga",
+"type": "word",
+"start": 2.24,
+"end": 2.72
+},
+{
+"text": "saya",
+"type": "word",
+"start": 2.88,
+"end": 3.04
+},
+{
+"text": "sedekah.",
+"type": "word",
+"start": 3.12,
+"end": 3.84
+},
+{
+"text": "Satu",
+"type": "word",
+"start": 4.08,
+"end": 4.28
+},
+{
+"text": "pertiga",
+"type": "word",
+"start": 4.32,
+"end": 4.88
+},
+{
+"text": "saya",
+"type": "word",
+"start": 5.04,
+"end": 5.2
+},
+{
+"text": "makan",
+"type": "word",
+"start": 5.28,
+"end": 5.6
+},
+{
+"text": "dengan",
+"type": "word",
+"start": 5.68,
+"end": 5.84
+},
+{
+"text": "keluarga.",
+"type": "word",
+"start": 5.88,
+"end": 6.8
+},
+{
+"text": "Satu",
+"type": "word",
+"start": 6.92,
+"end": 7.08
+},
+{
+"text": "pertiga",
+"type": "word",
+"start": 7.12,
+"end": 7.6
+},
+{
+"text": "saya",
+"type": "word",
+"start": 7.84,
+"end": 8.0
+},
+{
+"text": "pulangkan",
+"type": "word",
+"start": 8.08,
+"end": 8.56
+},
+{
+"text": "pada",
+"type": "word",
+"start": 8.64,
+"end": 8.8
+},
+{
+"text": "kebun.",
+"type": "word",
+"start": 8.88,
+"end": 9.44
+}
+]
+},
+{
+"file": "s11a_ameng",
+"words": [
+{
+"text": "Sembilan",
+"type": "word",
+"start": 0.16,
+"end": 0.56
+},
+{
+"text": "puluh,",
+"type": "word",
+"start": 0.72,
+"end": 1.6
+},
+{
+"text": "bahagi",
+"type": "word",
+"start": 1.68,
+"end": 2.0
+},
+{
+"text": "tiga...",
+"type": "word",
+"start": 2.16,
+"end": 3.36
+},
+{
+"text": "Tiga",
+"type": "word",
+"start": 3.429,
+"end": 3.52
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 3.6,
+"end": 3.76
+},
+{
+"text": "sedekah,",
+"type": "word",
+"start": 3.84,
+"end": 4.56
+},
+{
+"text": "tiga",
+"type": "word",
+"start": 4.6,
+"end": 4.72
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 4.8,
+"end": 4.96
+},
+{
+"text": "makan,",
+"type": "word",
+"start": 5.04,
+"end": 5.68
+},
+{
+"text": "tiga",
+"type": "word",
+"start": 5.733,
+"end": 5.84
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 5.92,
+"end": 6.04
+},
+{
+"text": "modal!",
+"type": "word",
+"start": 6.08,
+"end": 6.88
+}
+]
+},
+{
+"file": "s11b_raja",
+"words": [
+{
+"text": "Haa,",
+"type": "word",
+"start": 0.16,
+"end": 0.88
+},
+{
+"text": "macam",
+"type": "word",
+"start": 1.04,
+"end": 1.52
+},
+{
+"text": "tu!",
+"type": "word",
+"start": 1.68,
+"end": 2.56
+}
+]
+},
+{
+"file": "s12a_ameng",
+"words": [
+{
+"text": "Nah",
+"type": "word",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "dik,",
+"type": "word",
+"start": 0.48,
+"end": 0.92
+},
+{
+"text": "abang",
+"type": "word",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "belanja!",
+"type": "word",
+"start": 1.36,
+"end": 2.32
+}
+]
+},
+{
+"file": "s12b_budak",
+"words": [
+{
+"text": "Kawan",
+"type": "word",
+"start": 0.081,
+"end": 0.321
+},
+{
+"text": "saya",
+"type": "word",
+"start": 0.401,
+"end": 0.641
+},
+{
+"text": "pun",
+"type": "word",
+"start": 0.721,
+"end": 0.801
+},
+{
+"text": "boleh?",
+"type": "word",
+"start": 1.001,
+"end": 1.601
+}
+]
+},
+{
+"file": "s12c_ameng",
+"words": [
+{
+"text": "Eh!",
+"type": "word",
+"start": 0.08,
+"end": 0.52
+},
+{
+"text": "Ramainya",
+"type": "word",
+"start": 0.72,
+"end": 1.28
+},
+{
+"text": "kawan",
+"type": "word",
+"start": 1.32,
+"end": 1.52
+},
+{
+"text": "kau!",
+"type": "word",
+"start": 1.6,
+"end": 2.08
+}
+]
+},
+{
+"file": "s12d_raja",
+"words": [
+{
+"text": "Haa,",
+"type": "word",
+"start": 0.96,
+"end": 1.44
+},
+{
+"text": "sedekah",
+"type": "word",
+"start": 1.84,
+"end": 2.4
+},
+{
+"text": "kau",
+"type": "word",
+"start": 2.44,
+"end": 2.52
+},
+{
+"text": "dah",
+"type": "word",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "jalan!",
+"type": "word",
+"start": 2.72,
+"end": 3.52
+}
+]
+},
+{
+"file": "s13a_ameng",
+"words": [
+{
+"text": "Kalau",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "kau",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "untung",
+"type": "word",
+"start": 0.6,
+"end": 0.8
+},
+{
+"text": "sembilan",
+"type": "word",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 1.2,
+"end": 1.32
+},
+{
+"text": "ringgit,",
+"type": "word",
+"start": 1.36,
+"end": 1.92
+},
+{
+"text": "berapa",
+"type": "word",
+"start": 2.08,
+"end": 2.4
+},
+{
+"text": "kau",
+"type": "word",
+"start": 2.44,
+"end": 2.56
+},
+{
+"text": "bagi?",
+"type": "word",
+"start": 2.68,
+"end": 3.16
+},
+{
+"text": "Komen!",
+"type": "word",
+"start": 3.36,
+"end": 4.08
+}
+]
+},
+{
+"file": "s13b_raja",
+"words": [
+{
+"text": "Yang",
+"type": "word",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "sedekah",
+"type": "word",
+"start": 0.4,
+"end": 0.88
+},
+{
+"text": "tu,",
+"type": "word",
+"start": 0.96,
+"end": 1.56
+},
+{
+"text": "dah",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "tahu",
+"type": "word",
+"start": 1.84,
+"end": 2.0
+},
+{
+"text": "nak",
+"type": "word",
+"start": 2.08,
+"end": 2.24
+},
+{
+"text": "bagi",
+"type": "word",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "ke",
+"type": "word",
+"start": 2.52,
+"end": 2.56
+},
+{
+"text": "mana?",
+"type": "word",
+"start": 2.72,
+"end": 3.12
+}
+]
+},
+{
+"file": "s14a_ameng",
+"words": [
+{
+"text": "Tiga",
+"type": "word",
+"start": 0.072,
+"end": 0.24
+},
+{
+"text": "puluh",
+"type": "word",
+"start": 0.32,
+"end": 0.44
+},
+{
+"text": "ringgit",
+"type": "word",
+"start": 0.48,
+"end": 0.88
+},
+{
+"text": "sedekah",
+"type": "word",
+"start": 0.96,
+"end": 1.28
+},
+{
+"text": "aku,",
+"type": "word",
+"start": 1.36,
+"end": 1.92
+},
+{
+"text": "aku",
+"type": "word",
+"start": 2.08,
+"end": 2.32
+},
+{
+"text": "infaq",
+"type": "word",
+"start": 2.48,
+"end": 2.88
+},
+{
+"text": "ke",
+"type": "word",
+"start": 2.92,
+"end": 2.96
+},
+{
+"text": "Perkampungan",
+"type": "word",
+"start": 3.04,
+"end": 3.44
+},
+{
+"text": "Al-Hijrah!",
+"type": "word",
+"start": 3.52,
+"end": 4.48
+}
+]
+},
+{
+"file": "s14b_raja",
+"words": [
+{
+"text": "Jom",
+"type": "word",
+"start": 0.704,
+"end": 0.8
+},
+{
+"text": "infaq",
+"type": "word",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "sekali.",
+"type": "word",
+"start": 1.2,
+"end": 1.72
+},
+{
+"text": "Imbas",
+"type": "word",
+"start": 1.92,
+"end": 2.24
+},
+{
+"text": "QR",
+"type": "word",
+"start": 2.32,
+"end": 2.64
+},
+{
+"text": "ni,",
+"type": "word",
+"start": 2.72,
+"end": 3.04
+},
+{
+"text": "atau",
+"type": "word",
+"start": 3.12,
+"end": 3.44
+},
+{
+"text": "screenshot",
+"type": "word",
+"start": 3.52,
+"end": 4.0
+},
+{
+"text": "dulu.",
+"type": "word",
+"start": 4.08,
+"end": 4.4
+},
+{
+"text": "Follow",
+"type": "word",
+"start": 4.834,
+"end": 4.88
+},
+{
+"text": "Borak",
+"type": "word",
+"start": 4.92,
+"end": 5.12
+},
+{
+"text": "Hadis!",
+"type": "word",
+"start": 5.24,
+"end": 5.92
+}
+]
+}
+]
